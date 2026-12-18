@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}动态八章报告 · CardBI{% endblock %}
+{% block content %}
+{% if not page.available %}{% include "_unavailable.html" %}{% else %}
+<section class="page-head report-head">
+  <div><h1>动态八章报告</h1><p>所有章节绑定快照 {{ page.snapshot.identity.snapshot_id[:12] }}，不可用能力保留结构并说明原因。</p></div>
+  <button class="button secondary" type="button" data-print>打印当前快照</button>
+</section>
+<nav class="chapter-nav" aria-label="报告章节">
+  {% for chapter in page.model.chapters %}<a href="#chapter-{{ chapter.chapter_id }}"><b>{{ chapter.chapter_id }}</b>{{ chapter.title }}</a>{% endfor %}
+</nav>
+<div class="report-document">
+{% for chapter in page.model.chapters %}
+  <section class="chapter" id="chapter-{{ chapter.chapter_id }}">
+    <header><span>{{ '%02d'|format(chapter.chapter_id) }}</span><div><h2>{{ chapter.title }}</h2><p>{{ chapter.modules|length }} 个分析模块</p></div></header>
+    <div class="module-stack">
+    {% for module in chapter.modules %}
+      <article class="report-module">
+        <div class="panel-head"><div><h3>{{ module.module_id }}</h3><p>{{ module.capability.required_fields|join(' · ') if module.capability.required_fields else '已满足当前证据要求' }}</p></div><span class="state {{ module.capability.state.value }}">{{ capability_label(module.capability.state) }}</span></div>
+        {% if module.rows %}
+        <div class="table-wrap"><table><thead><tr><th>统计窗口</th><th>分组</th><th>指标</th><th>值</th><th>状态</th></tr></thead><tbody>
+        {% for row in module.rows[:12] %}{% for metric in row.metrics %}
+          <tr><td>{{ row.window.start }}{% if row.window.end != row.window.start %} — {{ row.window.end }}{% endif %}</td><td>{{ row.group_by|join(' / ') if row.group_by else '整体' }}</td><td>{{ metric.metric_id }}</td><td>{{ metric|metric }}</td><td>{{ metric.state.value }}</td></tr>
+        {% endfor %}{% endfor %}
+        </tbody></table></div>
+        {% else %}<div class="module-unavailable"><strong>{{ reason_label(module.capability.reason_codes[0]) if module.capability.reason_codes else '当前范围无记录' }}</strong><p>不会根据相近字段推断，也不会把缺失证据显示成零。</p></div>{% endif %}
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+<section class="conclusions"><h2>数据结论</h2>
+  {% for item in page.model.conclusions %}<article><span>{{ item.kind.value }}</span><div><strong>{{ item.conclusion_id }}</strong><p>窗口 {{ item.window.start }} 至 {{ item.window.end }} · 引用 {{ item.metric_references|length }} 个版本化指标</p></div></article>
+  {% else %}<p>当前快照没有可安全生成的结论。</p>{% endfor %}
+</section>
+</div>
+{% endif %}
+{% endblock %}

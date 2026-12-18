@@ -1,0 +1,283 @@
+{
+  "schema": "cardbi.report-source-collection-design.v1",
+  "validation_window": {
+    "start_date": "2026-10-22",
+    "end_date": "2026-10-29",
+    "year_basis": "截图仅显示月日，本轮使用 2026 年核验",
+    "timezone": "Asia/Shanghai"
+  },
+  "source_profiles": {
+    "overseas_card_transactions": {
+      "name": "海外卡交易流水查询",
+      "view_id": "Iff80808101a17d377d371c6c01a1bf6c45e23c1e",
+      "grain": "transaction",
+      "cli_params": {"开始日期": "start_date", "结束日期": "end_date", "受理机构号": "institution_id", "通道编号": "payment_channel_id"},
+      "date_field": "交易日期",
+      "institution_field": "受理机构号",
+      "payment_channel_field": "支付通道ID",
+      "fields": {
+        "system_reference_no": "系统参考号", "system_trace_no": "系统流水号",
+        "third_party_order_no": "第三方订单号", "merchant_id": "商户号", "merchant_name": "商户名称",
+        "institution_id": "受理机构号", "institution_name": "受理机构名称",
+        "payment_channel_id": "支付通道ID", "payment_channel_name": "支付通道",
+        "payment_type_id": "支付类型ID", "business_date": "交易日期", "trade_time": "交易时间",
+        "trade_hour": "交易小时", "merchandise_amount": "商品金额",
+        "channel_product_type": "通道产品类型", "trade_scenario": "交易场景", "upstream_card_processor": "上游卡处理机构",
+        "surcharge_amount": "附加手续费", "tip_amount": "小费", "vat_amount": "VAT", "withholding_tax_amount": "代扣税",
+        "acquirer_reference_no": "收单参考号",
+        "retrieval_reference_no": "检索参考号",
+        "trade_status_code": "交易状态码", "trade_status": "交易状态", "trade_type": "交易类型",
+        "card_type": "卡组织", "currency": "商户币种", "trade_amount": "交易金额",
+        "channel_id": "渠道编号", "channel_name": "渠道名称",
+        "payment_response_code": "响应码", "payment_response_description": "响应描述",
+        "risk_response_code": "风控响应码", "risk_response_description": "风控响应信息",
+        "original_system_reference_no": "原系统参考号", "reversal_flag": "冲正标识"
+      }
+    },
+    "card_orders": {
+      "name": "刷卡交易订单2",
+      "view_id": "Iff80808101836a1f6a1fe2e5018383a6702c4dc0",
+      "grain": "transaction",
+      "cli_params": {"card_trade_time_s": "start_date", "card_trade_time_e": "end_date", "刷卡机构编号": "institution_id"},
+      "date_field": "交易时间",
+      "institution_field": "机构编号",
+      "payment_channel_field": "支付通道id",
+      "channel_id_normalization": "integer_decimal_to_string",
+      "fields": {
+        "trade_time": "交易时间",
+        "system_trace_no": "系统流水号",
+        "system_reference_no": "系统参考号",
+        "third_party_order_no": "第三方订单号",
+        "institution_id": "机构编号",
+        "institution_name": "机构名称",
+        "payment_channel_id": "支付通道id",
+        "payment_channel_name": "支付通道名称",
+        "payment_type_id": "支付类型id",
+        "payment_type_name": "支付类型名称",
+        "channel_id": "所属渠道id",
+        "channel_name": "所属渠道",
+        "merchant_id": "商户号",
+        "merchant_name": "商户名称",
+        "trade_type": "交易类型",
+        "card_type": "卡类型",
+        "currency": "商户币种",
+        "trade_amount": "交易金额",
+        "trade_status": "交易状态",
+        "bin6": "卡号前六位",
+        "amount_band_source": "金额区间",
+        "three_ds_fee": "3DS费用",
+        "three_ds_tag_raw": "3DS交易标签",
+        "payment_response_code": "支付通道响应码",
+        "payment_response_description": "响应信息描述",
+        "risk_response_code": "风控响应码",
+        "risk_response_description": "风控响应描述信息"
+      }
+    },
+    "merchant_summary": {
+      "name": "刷卡交易商户统计_hwsd",
+      "view_id": "Iff808081019fb209b209418501a083f2e6472e33",
+      "grain": "merchant_channel_daily_summary",
+      "cli_params": {"card_trade_time_s": "start_date", "card_trade_time_e": "end_date"},
+      "date_field": "trade_time",
+      "institution_field": null,
+      "payment_channel_field": "pay_center_id",
+      "period_flag_field": "in_period_flag",
+      "source_lookback_days": 60,
+      "fields": {
+        "business_date": "trade_time", "payment_channel_id": "pay_center_id",
+        "payment_channel_name": "pay_center_name", "channel_id": "channel_id", "channel_name": "channel_name",
+        "merchant_type": "merchant_type",
+        "merchant_id": "merchant_id", "merchant_name": "merchant_name",
+        "trade_type": "trade_method", "trade_status": "trade_state",
+        "card_type": "card_type", "currency": "local_currency",
+        "order_count": "order_count", "order_amount": "order_amount",
+        "three_ds_count": "threeds_count", "chargeback_count": "refuse_count",
+        "chargeback_amount": "refuse_amount", "fraud_count": "fake_count",
+        "fraud_amount": "fake_amount", "risk_count": "risk_count",
+        "risk_amount": "risk_amount"
+      }
+    },
+    "chargeback_events": {
+      "name": "刷卡拒付交易订单",
+      "view_id": "Iff8080810182d4c6d4c68a31018364d4606c50ec",
+      "grain": "chargeback_event",
+      "cli_params": {"card_trade_time_s": "start_date", "card_trade_time_e": "end_date"},
+      "date_field": "拒付时间",
+      "institution_field": null,
+      "payment_channel_field": null,
+      "source_lookback_days": 31,
+      "fields": {
+        "event_time": "拒付时间", "original_trade_time": "交易时间",
+        "channel_id": "渠道编号", "channel_name": "所属渠道",
+        "merchant_id": "商户号", "merchant_name": "所属商户", "bin6": "卡号前六位",
+        "card_type": "卡类型", "reason_code": "拒付原因编码", "reason": "拒付原因",
+        "fraud_flag": "是否欺诈行为", "currency": "商户币种",
+        "amount": "拒付交易金额", "status": "拒付处理状态",
+        "three_ds_tag_raw": "3DS交易标签", "three_ds_fee": "3DS费用"
+      }
+    },
+    "fraud_events": {
+      "name": "刷卡欺诈交易订单",
+      "view_id": "Iff80808101836a1f6a1fe2e50183e9e088146cc4",
+      "grain": "fraud_event",
+      "cli_params": {"card_trade_time_s": "start_date", "card_trade_time_e": "end_date"},
+      "date_field": "欺诈文件时间",
+      "institution_field": "受理机构编码",
+      "payment_channel_field": null,
+      "source_lookback_days": 31,
+      "fields": {
+        "event_time": "欺诈文件时间", "original_trade_time": "交易时间",
+        "institution_id": "受理机构编码", "channel_id": "渠道编号",
+        "merchant_id": "商户号", "merchant_name": "商户名称", "bin6": "卡号前六位",
+        "card_type": "卡类型", "currency": "商户币种", "amount": "欺诈交易金额",
+        "fraud_code": "欺诈编码", "fraud_type": "欺诈类型",
+        "original_trade_type": "交易类型", "original_trade_status": "交易状态",
+        "parent_merchant_id": "父商户号",
+        "three_ds_tag_raw": "3DS交易标签", "three_ds_fee": "3DS费用"
+      }
+    }
+  },
+  "validated_dimensions": {
+    "wallet_daily": {
+      "view_id": "Iff808081019fb209b2094185019ff9315332602a",
+      "count_method": "cli_native_scalar",
+      "status": "sample_verified_daily_aggregate",
+      "cli_params": {"开始日期": "start_date", "结束日期": "end_date", "商户编号": "merchant_id"},
+      "fields": {"bill_id": "账单ID", "business_date": "交易日期", "merchant_id": "商户编号", "institution_name": "支付受理机构", "payment_channel_name": "支付通道名称", "wallet_type": "钱包类型", "wallet_type_secondary": "钱包类型2", "success_count": "交易成功笔数", "success_amount": "商户币种成功金额", "net_count": "交易净笔", "net_amount": "商户币种交易净额", "currency": "币种", "refund_count": "退款笔数", "refund_amount": "商户币种退款金额"},
+      "sample_start_date": "2026-10-26",
+      "sample_end_date": "2026-11-05",
+      "sample_scopes": [
+        {"institution_id": "101560001122", "institution_name": "westward", "payment_channel_id": "1388", "payment_channel_name": "MPGS Card Payment", "sample_rows": 19, "wallet_type_values": ["其他"]},
+        {"institution_id": "101590000109", "institution_name": "SwiftPass(HongKong)", "payment_channel_id": "1261", "payment_channel_name": "Swiftpass-Card Payment(WP)", "sample_rows": 11, "wallet_type_values": ["其他"]}
+      ],
+      "brand_breakdown_status": "pending_apple_pay_google_pay_samples"
+    },
+    "merchant": {
+      "view_id": "Iff80808101a17d377d371c6c01a1bf6c479b3c27",
+      "cli_params": {"商户号": "merchant_id", "受理机构号": "institution_id", "开通通道ID": "payment_channel_id"},
+      "fields": {"merchant_id": "商户号", "institution_id": "受理机构号", "payment_channel_id": "开通通道ID", "merchant_name": "商户名称", "parent_merchant_id": "父商户号", "country_code": "商户国家代码", "merchant_city": "城市", "mcc_id": "行业MCC内码", "mcc_code": "行业类别MCC"},
+      "join_keys": ["institution_id", "merchant_id"],
+      "sample_scopes": [
+        {"institution_id": "101560001122", "payment_channel_id": "1388", "matched_merchants": 1, "mcc_code": "5999"},
+        {"institution_id": "101590000109", "payment_channel_id": "1261", "matched_merchants": 1, "mcc_code": "5732"}
+      ]
+    },
+    "mcc": {
+      "view_id": "Iff80808101a17d377d371c6c01a1bf6c4ac43c39",
+      "cli_params": {"行业MCC内码": "mcc_id"},
+      "fields": {"mcc_id": "行业MCC内码", "mcc_code": "行业类别", "mcc_name": "行业类别名称", "channel_family": "通道族"},
+      "join_keys": ["mcc_id"],
+      "verified_codes": ["5999", "5732"]
+    }
+  },
+  "scope_rules": {
+    "business_date_filter": "inclusive_start_and_end_on_source_date_field",
+    "chargeback_date_filter": "caller_supplied_inclusive_range_on_event_time",
+    "order_scope": "institution_id_and_payment_channel_id",
+    "payment_type_handling": "retain_and_classify",
+    "complete_batch_requires": "authoritative_total_equals_parsed_rows_before_local_scope_filter"
+  },
+  "backend_collection": [
+    {"profile": "overseas_card_transactions", "scope": {"institution_id": "101560001122", "payment_channel_id": "1388"}, "max_source_rows": 25000},
+    {"profile": "overseas_card_transactions", "scope": {"institution_id": "101590000109", "payment_channel_id": "1261"}, "max_source_rows": 10000},
+    {"profile": "overseas_card_transactions", "scope": {"institution_id": "101560001122", "payment_channel_id": "1389"}, "max_source_rows": 3000},
+    {"profile": "overseas_card_transactions", "scope": {"institution_id": "101560001122", "payment_channel_id": "1377"}, "max_source_rows": 3000},
+    {"profile": "card_orders", "scope": {"institution_id": "101590000109", "payment_channel_id": "1261"}, "max_source_rows": 25000},
+    {"profile": "card_orders", "scope": {"institution_id": "101560001122", "payment_channel_id": "1388"}, "max_source_rows": 25000},
+    {"profile": "merchant_summary", "scope": {}, "max_source_rows": 10000},
+    {"profile": "chargeback_events", "scope": {}, "max_source_rows": 6000},
+    {"profile": "fraud_events", "scope": {}, "max_source_rows": 3000},
+    {"profile": "wallet_daily", "scope": {"merchant_id": "177540000004"}, "max_source_rows": 1000},
+    {"profile": "wallet_daily", "scope": {"merchant_id": "119560000328"}, "max_source_rows": 1000},
+    {"profile": "merchant", "scope": {"institution_id": "101560001122", "payment_channel_id": "1388", "merchant_id": "177540000004"}, "max_source_rows": 20},
+    {"profile": "mcc", "scope": {"mcc_id": "22039"}, "max_source_rows": 20}
+  ],
+  "metadata_verified_sources": {
+    "chargeback_base_linkage_fields": {
+      "status": "table_fields_confirmed_executable_view_pending",
+      "table_resource_id": "TAB.payment.ods.payinfo_tra_refuse_order",
+      "table_name": "ods.payinfo_tra_refuse_order",
+      "field_mapping": {
+        "original_order_id": "platform_order_id",
+        "institution_id": "accept_org_id",
+        "retrieval_reference_no": "search_refer_num",
+        "acquirer_reference_no": "arn",
+        "chargeback_reference_id": "chargeback_reference_id"
+      },
+      "order_join_candidate": "platform_order_id",
+      "payment_channel_join_status": "pending_order_join_sample_verification",
+      "executable_view_id": null,
+      "evidence": "source-field-followup-20261119-next.md"
+    },
+    "qr_daily_statistics_candidate": {
+      "status": "metadata_only_date_filter_and_target_channel_pending",
+      "view_id": "Iff808081018fdc47dc47ec8601934daccd587ecc",
+      "name": "海外-线上线下交易统计",
+      "output_fields": ["机构编号", "机构名称", "支付通道ID", "支付通道名称", "交易时间", "交易状态", "线上线下", "币种", "交易笔数", "交易金额"],
+      "collection_enabled": false,
+      "evidence": "source-field-followup-20261119-next.md"
+    },
+    "additional_failure_response": {
+      "view_id": "Iff8080810196434843481cd30197c50541ab6742",
+      "cli_params": {"start_date_yesterday": "start_date", "end_date_yesterday": "end_date", "nday": "comparison_days"},
+      "output_fields": {"system_reference_no": "platform_order_id", "business_date": "biz_date", "merchant_id": "merchant_id", "additional_failure_response": "new_trade_msg"},
+      "payment_type_ids": ["10002571", "10002526"],
+      "order_join_status": "pending_target_order_match"
+    }
+  },
+  "metric_source_mapping": {
+    "order_counts_by_status": ["overseas_card_transactions", "card_orders"],
+    "order_status_rates": ["overseas_card_transactions", "card_orders"],
+    "amounts_and_daily_averages": ["overseas_card_transactions", "card_orders", "merchant_summary"],
+    "period_comparison": ["overseas_card_transactions", "card_orders", "merchant_summary"],
+    "daily_hourly_merchant_trends": ["overseas_card_transactions", "card_orders"],
+    "unpaid_and_failed_amount_bands": ["overseas_card_transactions", "card_orders"],
+    "card_group_and_wallet": ["card_orders", "wallet_daily"],
+    "failure_and_3ds_breakdown": ["card_orders", "overseas_card_transactions", "additional_failure_response"],
+    "bin_and_cross_merchant_card_groups": ["card_orders"],
+    "chargeback": ["chargeback_events", "merchant_summary", "card_orders"],
+    "fraud": ["fraud_events", "merchant_summary"],
+    "ordinary_refund_totals_for_rdr_comparison": ["wallet_daily"],
+    "sipay_status_mismatch": ["overseas_card_transactions"]
+  },
+  "data_quality_rules": {
+    "null_count": "per_field_within_requested_scope",
+    "numeric_zero_count": "per_numeric_measure_within_requested_scope",
+    "no_records": "successful_query_with_authoritative_zero_total",
+    "query_failed": "separate_status_without_field_counts",
+    "sample_contains_no_scoped_rows": "separate_from_authoritative_zero_total"
+  },
+  "data_quality_sample_checks": [
+    {"profile": "chargeback_events", "start_date": "2026-10-22", "end_date": "2026-10-29", "limit": 20, "status": "query_timeout", "returned_rows": null, "null_counts": null, "numeric_zero_counts": null},
+    {"profile": "overseas_card_transactions", "payment_channel_id": "1371", "start_date": "2026-10-22", "end_date": "2026-10-29", "limit": 20, "status": "query_timeout", "returned_rows": null, "null_counts": null, "numeric_zero_counts": null},
+    {"profile": "overseas_card_transactions", "institution_id": "101560001122", "payment_channel_id": "1389", "start_date": "2026-10-29", "end_date": "2026-10-29", "limit": 20, "status": "query_timeout", "returned_rows": null, "null_counts": null, "numeric_zero_counts": null}
+  ],
+  "collection_scopes": [
+    {"profile": "card_orders", "institution_id": "101560001122", "payment_channel_id": "1388", "status": "sample_verified", "sample_date": "2026-10-29", "sample_rows": 20, "source_total_rows": 115554},
+    {"profile": "overseas_card_transactions", "institution_id": "101560001122", "payment_channel_id": "1389", "status": "sample_verified", "sample_date": "2026-10-29", "sample_rows": 5, "source_total_rows": 599},
+    {"profile": "overseas_card_transactions", "institution_id": "101560001122", "payment_channel_id": "1377", "status": "sample_verified", "sample_date": "2026-10-29", "sample_rows": 5, "source_total_rows": 21},
+    {"profile": "card_orders", "institution_id": "101590000109", "payment_channel_id": "1261", "status": "sample_verified", "sample_dates": ["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29"], "sample_rows": 20, "source_total_rows": 49775},
+    {"profile": "card_orders", "institution_id": "101590000109", "payment_channel_id": "1381", "status": "pending_transaction_sample"},
+    {"profile": null, "institution_id": "101560001122", "payment_channel_id": "1371", "status": "pending_source", "candidate_view_id": "Iff80808101a17d377d371c6c01a1bf6c45e23c1e"},
+    {"profile": "merchant_summary", "institution_id": null, "payment_channel_ids": ["1261", "1377", "1388", "1389"], "status": "in_period_summary_verified", "days_present_per_channel": 8, "read_rows_including_lookback": 6354, "preview_reported_total_rows": 6354, "export_reported_total_rows": null},
+    {
+      "profile": "merchant_summary",
+      "institution_id": null,
+      "payment_channel_ids": ["1388", "1261"],
+      "status": "fraud_summary_fields_verified_by_channel_date_currency",
+      "sample_date": "2026-10-29",
+      "start_date": "2026-10-22",
+      "end_date": "2026-10-29",
+      "days_present_per_channel": 8,
+      "period_flag_value": 1,
+      "single_day_returned_rows": 5736,
+      "range_returned_rows": 6354,
+      "export_reported_total_rows": null,
+      "range_missing_fraud_field_rows": 3,
+      "missing_fraud_fields_policy": "preserve_null",
+      "reconciliation_status": "pending_report_totals_and_query_scope_consistency"
+    },
+    {"profile": "chargeback_events", "institution_id": null, "payment_channel_id": null, "status": "sample_verified_independent_events", "sample_in_period_dates": ["2026-10-23", "2026-10-28"], "source_total_rows": 1938},
+    {"profile": "fraud_events", "institution_id": null, "payment_channel_id": null, "status": "pending_target_institution_and_period", "sample_rows": 3, "sample_institution_id": "100570000001", "sample_date": "2026-10-17"}
+  ]
+}

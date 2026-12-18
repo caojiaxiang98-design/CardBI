@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}CardBI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">C</span><span>CardBI<small>可信收单分析</small></span></a>
+      <nav aria-label="主导航">
+        <a class="nav-item {{ 'is-active' if active == 'overview' else '' }}" href="/?report={{ report_id }}"><span>总</span>经营总览</a>
+        <a class="nav-item {{ 'is-active' if active == 'report' else '' }}" href="/report?report={{ report_id }}"><span>章</span>动态八章报告</a>
+        {% if principal.role.value in ('analyst','administrator') %}<a class="nav-item {{ 'is-active' if active == 'observations' else '' }}" href="/observations?report={{ report_id }}"><span>察</span>交易与行为观察</a>{% endif %}
+        {% if principal.role.value == 'administrator' %}<a class="nav-item {{ 'is-active' if active == 'center' else '' }}" href="/reports?report={{ report_id }}"><span>档</span>数据与报告中心</a>{% endif %}
+      </nav>
+      <div class="sidebar-note"><strong>可信发布边界</strong><br>页面只读取已发布快照，不读取候选构建或 RAW 文件。</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="product-name">收单交易分析平台</p>
+          <p class="snapshot-line">
+            {% if page.available %}快照 {{ page.snapshot.identity.snapshot_id[:12] }} · 构建序号 {{ page.snapshot.identity.build_sequence }} · 截止 {{ page.model.cutoff_utc.isoformat().replace('+00:00', 'Z') }}{% else %}尚无可展示快照{% endif %}
+          </p>
+        </div>
+        <div class="top-actions"><span class="status-dot {{ 'ok' if page.available else 'muted' }}"></span>{{ '已绑定发布快照' if page.available else '数据暂不可用' }}</div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</body>
+</html>

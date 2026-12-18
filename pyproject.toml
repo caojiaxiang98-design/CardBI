@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cardbi"]
+
+[project]
+name = "cardbi"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "SQLAlchemy==2.0.54",
+  "alembic==1.20.0",
+  "PyMySQL==1.2.3",
+  "pydantic==2.13.5",
+  "fastapi==0.143.0",
+  "Jinja2==3.1.6",
+  "uvicorn==0.54.0",
+  "reportlab==5.0.1",
+  "tzdata==2026.5; sys_platform == 'win32'",
+]
+
+[project.scripts]
+cardbi-smartbi-extract = "cardbi.operations.smartbi_extract:main"
+cardbi-smartbi-probe = "cardbi.operations.smartbi_probe:main"
+cardbi-web = "cardbi.web.cli:main"
+cardbi-export-worker = "cardbi.exporting.cli:main"
+cardbi-local-console = "cardbi.local_validation.cli:main_console"
+cardbi-local-worker = "cardbi.local_validation.cli:main_worker"
+
+[project.optional-dependencies]
+remote = [
+  "httpx==0.28.1",
+]
+dev = [
+  "mypy==1.19.1",
+  "httpx2==2.13.1",
+  "pytest==9.1.1",
+  "ruff==0.15.6",
+  "types-reportlab==5.0.0.20261008",
+]
+
+[dependency-groups]
+dev = [
+  "mypy==1.19.1",
+  "httpx2==2.13.1",
+  "pytest==9.1.1",
+  "ruff==0.15.6",
+  "types-reportlab==5.0.0.20261008",
+]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+  "integration: requires the approved CardBI MySQL integration container",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+packages = ["cardbi"]

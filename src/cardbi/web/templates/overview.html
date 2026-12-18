@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}经营总览 · CardBI{% endblock %}
+{% block content %}
+{% if not page.available %}{% include "_unavailable.html" %}{% else %}
+{% set overview = page.modules.get('overview') %}
+<section class="page-head">
+  <div><h1>经营总览</h1><p>{{ page.model.request.window.start }} 至 {{ page.model.request.window.end }} · {{ page.model.request.filters.institution_ids|length }} 个机构</p></div>
+  <a class="button secondary" href="/report?report={{ report_id }}">进入完整报告</a>
+</section>
+<section class="metric-rail">
+  {% for id, label in [
+    ('consumption.terminal_count','终态消费'),('consumption.success_count','成功消费'),
+    ('consumption.failed_count','失败消费'),('consumption.terminal_success_rate','终态成功率'),
+    ('source.duplicate_ratio','重复率') ] %}
+  {% set value = first_metric(overview, id) %}
+  <article class="metric-cell"><span>{{ label }}</span><strong>{{ value|metric if value else '暂不可用' }}</strong><small>{{ value.state.value if value else 'unavailable' }}</small></article>
+  {% endfor %}
+</section>
+<section class="amount-band">
+  <div><h2>分币种金额</h2><p>金额不跨币种汇总，固定保留两位小数。</p></div>
+  <div class="amount-list">
+  {% for value in money_metrics(overview, 'consumption.attempt_amount') %}
+    <div><span>{{ value.currency }} 尝试金额</span><strong>{{ value|metric }}</strong></div>
+  {% else %}<div><span>尝试金额</span><strong>暂不可用</strong></div>{% endfor %}
+  {% for value in money_metrics(overview, 'consumption.success_amount') %}
+    <div><span>{{ value.currency }} 成功金额</span><strong>{{ value|metric }}</strong></div>
+  {% endfor %}
+  </div>
+</section>
+<section class="overview-grid">
+  <article class="panel span-2">
+    <div class="panel-head"><div><h2>每日趋势</h2><p>终态消费笔数与成功率</p></div><span class="state {{ page.modules['daily'].capability.state.value }}">{{ capability_label(page.modules['daily'].capability.state) }}</span></div>
+    <div class="trend-list">
+      {% for row in page.modules['daily'].rows %}
+      {% set total = row.metrics|selectattr('metric_id','equalto','consumption.terminal_count')|first %}
+      {% set rate = row.metrics|selectattr('metric_id','equalto','consumption.terminal_success_rate')|first %}
+      <div class="trend-row"><time>{{ row.window.start }}</time><div class="bar"><i style="--value:{{ total.value if total and total.value else 0 }}"></i></div><strong>{{ total|metric if total else '—' }}</strong><span>{{ rate|metric if rate else '—' }}</span></div>
+      {% else %}<p class="muted-copy">{{ reason_label(page.modules['daily'].capability.reason_codes[0]) }}</p>{% endfor %}
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><div><h2>数据覆盖</h2><p>按日期 × 机构验证</p></div></div>
+    <div class="coverage-summary"><strong>{{ page.model.coverage.cells|length }}</strong><span>范围单元</span></div>
+    <ul class="plain-list">
+      <li><span>当前周期</span><b>{{ '完整' if page.model.coverage.current_complete else '不完整' }}</b></li>
+      <li><span>连续日期</span><b>{{ '是' if page.model.coverage.continuous else '否' }}</b></li>
+      <li><span>同期对比</span><b>{{ '可用' if page.model.coverage.comparison_complete else '暂不可用' }}</b></li>
+    </ul>
+  </article>
+  {% for module_id, title in [('merchant','商户排行'),('card-brand','卡组织分布'),('raw-failure-code','原始失败响应码')] %}
+  {% set module = page.modules[module_id] %}
+  <article class="panel">
+    <div class="panel-head"><div><h2>{{ title }}</h2><p>固定快照内的统一口径</p></div><span class="state {{ module.capability.state.value }}">{{ capability_label(module.capability.state) }}</span></div>
+    <ol class="rank-list">
+      {% for row in module.rows[:6] %}
+      <li><span>{{ row.dimensions.merchant_id if module_id == 'merchant' else row.dimensions.card_type if module_id == 'card-brand' else row.dimensions.response_code }}</span><strong>{{ row.metrics[0]|metric if row.metrics else '—' }}</strong></li>
+      {% else %}<li class="muted-copy">{{ reason_label(module.capability.reason_codes[0]) if module.capability.reason_codes else '当前范围无记录' }}</li>{% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

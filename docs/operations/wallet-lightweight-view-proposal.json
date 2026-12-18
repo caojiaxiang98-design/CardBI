@@ -1,0 +1,123 @@
+{
+  "name": "CardBI_钱包日结轻量采集_v1",
+  "alias": "CardBI 钱包日结轻量采集 v1",
+  "desc": "Proposal only. Dedicated bounded extraction, same original-currency raw measures. Not yet validated or enabled.",
+  "datasource": "DS.payment_hw",
+  "sql": "-- PROPOSAL ONLY: not executed, not created in SmartBI.\n-- Requires single-day/single-merchant validation, unique bill IDs and source plan review.\n-- Source SQL dialect is DS.payment_hw's dialect; this is not local MySQL SQL.\nSELECT\n  f.id AS bill_id,\n  f.date_value AS date_value,\n  f.merchant_id AS merchant_id,\n  f.pay_accept_name AS pay_accept_name,\n  f.pay_center_name AS pay_center_name,\n  f.bank_type AS bank_type,\n  case f.wallet_type when 1 then '支付宝香港钱包' when 2 then '支付宝跨境钱包' when 3 then '微信跨境钱包' when 4 then '微信香港钱包' when 5 then '恒生FPS-ON-US' when 6 then '恒生FPS-OFF-US' when 7 then 'MasterCard' when 8 then 'VISA' when 9 then 'Alipay(A+)' when 11 then 'AlipayHK' when 12 then 'TNG eWallet' when 13 then 'GCash' when 14 then 'DANA' when 15 then 'Kakao Pay' when 18 then 'Boost' when 23 then 'NAVER Pay' when 24 then 'Toss' when 25 then 'OCBC' when 27 then 'Hipay' when 28 then 'MyPB' when 29 then 'MPay' else cast(f.wallet_type as varchar) end as wallet_type_name,\n  f.success_count AS success_count,\n  (coalesce(f.success_count,0) - coalesce(f.refund_count,0)) AS net_count,\n  f.refund_count AS refund_count,\n  f.mch_fee_type AS currency,\n  f.mch_curr_success_fee AS mch_curr_success_fee,\n  f.mch_curr_refund_fee AS mch_curr_refund_fee,\n  f.mch_curr_pay_net_fee AS mch_curr_pay_net_fee\nFROM haiwai.fact_accbill_hw_new f\nWHERE f.date_value >= ${开始日期}\n  AND f.date_value <= ${结束日期}\n  AND f.merchant_id IN (${商户编号})\n",
+  "customParams": [
+    {
+      "name": "开始日期",
+      "alias": "开始日期",
+      "dataType": "STRING",
+      "componentType": "DATETIMEPICK",
+      "defaultType": "SQL",
+      "defaultValue": "",
+      "display": true,
+      "multSelect": false,
+      "componentDefine": {
+        "width": "175",
+        "noNull": true
+      }
+    },
+    {
+      "name": "结束日期",
+      "alias": "结束日期",
+      "dataType": "STRING",
+      "componentType": "DATETIMEPICK",
+      "defaultType": "SQL",
+      "defaultValue": "",
+      "display": true,
+      "multSelect": false,
+      "componentDefine": {
+        "width": "175",
+        "noNull": true
+      }
+    },
+    {
+      "name": "商户编号",
+      "alias": "商户编号",
+      "dataType": "STRING",
+      "componentType": "TEXTINPUT",
+      "defaultType": "SQL",
+      "defaultValue": "",
+      "display": true,
+      "multSelect": false,
+      "componentDefine": {
+        "width": "175",
+        "noNull": true
+      }
+    }
+  ],
+  "outputFields": [
+    {
+      "match": "bill_id",
+      "alias": "账单ID",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "date_value",
+      "alias": "交易日期",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "merchant_id",
+      "alias": "商户编号",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "pay_accept_name",
+      "alias": "支付受理机构",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "pay_center_name",
+      "alias": "支付通道名称",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "bank_type",
+      "alias": "钱包类型",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "wallet_type_name",
+      "alias": "钱包类型2",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "success_count",
+      "alias": "交易成功笔数",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "net_count",
+      "alias": "交易净笔",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "refund_count",
+      "alias": "退款笔数",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "currency",
+      "alias": "币种",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "mch_curr_success_fee",
+      "alias": "商户币种成功金额",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "mch_curr_refund_fee",
+      "alias": "商户币种退款金额",
+      "aggregateMethod": "NULL"
+    },
+    {
+      "match": "mch_curr_pay_net_fee",
+      "alias": "商户币种交易净额",
+      "aggregateMethod": "NULL"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CardBI 新架构：稳定数据源与可信发布</title>
+  <style>
+    :root {
+      --ink:#132238; --muted:#5d6b7d; --line:#cbd7e6; --blue:#1677ff;
+      --blue2:#eaf3ff; --green:#16a36a; --green2:#eaf8f2; --amber:#d98200;
+      --amber2:#fff5df; --purple:#7657d8; --purple2:#f1edff; --red:#d84a4a;
+      --surface:#fff; --page:#f4f7fb;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--page);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+    main{max-width:1500px;margin:auto;padding:34px}
+    header{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:26px}
+    h1{font-size:30px;margin:0 0 8px}.subtitle{margin:0;color:var(--muted);font-size:15px}
+    .badge{background:#142640;color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;white-space:nowrap}
+    .flow{display:grid;grid-template-columns:1.05fr 56px 1.15fr 56px 1.18fr 56px 1.25fr;align-items:stretch}
+    .stage{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 25px rgba(29,51,84,.07);min-height:360px}
+    .stage h2{font-size:17px;margin:0 0 5px}.stage .role{font-size:12px;color:var(--muted);margin-bottom:18px}
+    .source{border-top:5px solid var(--amber)}.raw{border-top:5px solid var(--blue)}.govern{border-top:5px solid var(--green)}.serve{border-top:5px solid var(--purple)}
+    .node{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:#fbfdff;font-size:13px;line-height:1.45}
+    .source .node{background:var(--amber2)}.raw .node{background:var(--blue2)}.govern .node{background:var(--green2)}.serve .node{background:var(--purple2)}
+    .arrow{display:flex;align-items:center;justify-content:center;color:#8aa0bb;font-size:34px;font-weight:300}
+    .contract{border:2px dashed var(--blue);position:relative}.contract:before{content:"正式输入边界";position:absolute;right:9px;top:-11px;background:var(--blue);color:#fff;border-radius:10px;padding:2px 8px;font-size:11px}
+    .small{font-size:12px;color:var(--muted)}
+    .bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px 22px}
+    .panel h3{font-size:16px;margin:0 0 13px}
+    .two-stage{display:grid;grid-template-columns:1fr 42px 1fr;align-items:center}
+    .step{border-radius:12px;padding:14px;background:#f7fafc;border:1px solid var(--line);font-size:13px;line-height:1.5}
+    .step b{display:block;margin-bottom:5px}.ok{color:var(--green)}
+    ul{padding-left:19px;margin:0}li{margin:7px 0;font-size:13px}
+    .risk{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}
+    footer{margin-top:18px;padding:14px 17px;border-radius:13px;background:#142640;color:#fff;font-size:14px;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:1050px){.flow{grid-template-columns:1fr}.arrow{height:48px;transform:rotate(90deg)}.bottom{grid-template-columns:1fr}header{align-items:start;flex-direction:column}.stage{min-height:0}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>CardBI 新架构</h1><p class="subtitle">让采集工具可替换，让每一份报告都能从不可变数据证据复现</p></div>
+    <div class="badge">T+1 批量分析 · 非实时决策系统</div>
+  </header>
+
+  <section class="flow" aria-label="CardBI数据流">
+    <article class="stage source">
+      <h2>① SmartBI 数据源</h2><div class="role">只读来源</div>
+      <div class="node"><b>刷卡交易订单2</b><br>首版主事实源</div>
+      <div class="node">拒付 / 欺诈视图<br><span class="small">验证通过后条件开放</span></div>
+      <div class="node"><span class="risk">不直接连接 CardBI</span><br>避免把系统绑死在某个工具或个人电脑上</div>
+    </article>
+    <div class="arrow">→</div>
+
+    <article class="stage raw">
+      <h2>② 独立采集节点</h2><div class="role">受管内网服务器，不是开发者电脑</div>
+      <div class="node"><b>可替换 SourceExtractor</b><br>当前 CLI adapter<br>未来官方 API adapter</div>
+      <div class="node">按 视图 × 机构 × 日期 执行<br>版本、有效期、超时、登录状态检查</div>
+      <div class="node contract"><b>RAW 数据包</b><br>CSV + manifest + CLI JSON<br>SHA-256 + COMPLETE 标志</div>
+    </article>
+    <div class="arrow">→</div>
+
+    <article class="stage govern">
+      <h2>③ CardBI 数据治理</h2><div class="role">Docker Compose Worker + 独立 MySQL 8.4</div>
+      <div class="node">校验包完整性、schema、日期、机构、币种和金额</div>
+      <div class="node"><b>Staging → ODS</b><br>去重、冲突版本、空键隔离</div>
+      <div class="node"><b>不可变 input_version</b><br>固定输入清单与完整血缘</div>
+      <div class="node">DWD → DWS → ADS<br><span class="small">全部从固定 input version 构建</span></div>
+    </article>
+    <div class="arrow">→</div>
+
+    <article class="stage serve">
+      <h2>④ 可信报告发布</h2><div class="role">不可变 snapshot，一次指针切换</div>
+      <div class="node"><b>同一个 snapshot_id</b><br>API / Dashboard / HTML / PDF / CSV</div>
+      <div class="node">经营总览 · 八章报告<br>行为观察 · 数据报告中心</div>
+      <div class="node">available / degraded<br>unavailable / genuine zero</div>
+      <div class="node"><span class="good">失败不影响上一版报告</span><br>新快照完整校验后才发布</div>
+    </article>
+  </section>
+
+  <section class="bottom">
+    <article class="panel">
+      <h3>两阶段提交：数据进入系统 ≠ 报告立即发布</h3>
+      <div class="two-stage">
+        <div class="step"><b>阶段 A · 摄取提交</b>ODS + 冲突证据 + 批次台账 + immutable input_version</div>
+        <div class="arrow">→</div>
+        <div class="step"><b>阶段 B · 报告发布</b>固定输入构建并校验 → 冻结 snapshot → 短事务切换指针</div>
+      </div>
+    </article>
+    <article class="panel">
+      <h3>变化的部分与稳定的部分</h3>
+      <ul>
+        <li><span class="risk">可变化：</span>非官方 CLI、官方 API、数据投递方式</li>
+        <li><span class="good">保持稳定：</span>RAW 契约、治理规则、指标、报告快照</li>
+        <li><span class="good">核心结果：</span>生产不依赖个人电脑，工具替换不影响下游</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer><span>上线前硬门槛：解决 CLI 续期，或取得官方 API / 正式内部接口</span><span>样品 HTML 只作视觉与章节参考，不作数据源</span></footer>
+</main>
+</body>
+</html>

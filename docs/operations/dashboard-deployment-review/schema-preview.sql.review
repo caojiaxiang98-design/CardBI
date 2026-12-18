@@ -1,0 +1,760 @@
+-- REVIEW ONLY; do not execute. Use authored Alembic validators, not this preview.
+-- 
+-- CREATE TABLE local_dashboard_dataset (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dataset_version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	scope_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	window_start DATE NOT NULL, 
+-- 	window_end DATE NOT NULL, 
+-- 	comparison_start DATE, 
+-- 	comparison_end DATE, 
+-- 	dataset_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	manifest_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dependency_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	input_count BIGINT UNSIGNED NOT NULL, 
+-- 	member_count BIGINT UNSIGNED NOT NULL, 
+-- 	cell_count BIGINT UNSIGNED NOT NULL, 
+-- 	cutoff_utc DATETIME(6) NOT NULL, 
+-- 	source_time_state VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	amount_distribution_state VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	created_at_utc DATETIME(6) NOT NULL, 
+-- 	expires_at_utc DATETIME(6) NOT NULL, 
+-- 	publication_receipt_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	publication_receipt_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	CONSTRAINT pk_dsh_dataset PRIMARY KEY (snapshot_id), 
+-- 	CONSTRAINT ck_dash_dataset_scope_order CHECK (window_start<=window_end), 
+-- 	CONSTRAINT ck_dash_dataset_scope_comparison CHECK ((comparison_start IS NULL AND comparison_end IS NULL AND TO_DAYS(window_end)-TO_DAYS(window_start)<31) OR (comparison_start IS NOT NULL AND comparison_end IS NOT NULL AND comparison_start<=comparison_end AND comparison_end<window_start AND TO_DAYS(window_end)-TO_DAYS(window_start)=TO_DAYS(comparison_end)-TO_DAYS(comparison_start) AND TO_DAYS(window_end)-TO_DAYS(window_start)<15)), 
+-- 	CONSTRAINT uq_dash_dataset_actor_scope UNIQUE (snapshot_id, actor_ref, scope_sha256), 
+-- 	CONSTRAINT uq_dash_dataset_receipt UNIQUE (publication_receipt_id), 
+-- 	CONSTRAINT ck_dash_dataset_version CHECK (dataset_version='cardbi.dashboard-dataset.v1'), 
+-- 	CONSTRAINT ck_dash_dataset_time_state CHECK (source_time_state='timezone_unconfirmed'), 
+-- 	CONSTRAINT ck_dash_dataset_distribution CHECK (amount_distribution_state IN ('available','degraded','unavailable')), 
+-- 	CONSTRAINT ck_dash_dataset_times CHECK (cutoff_utc<=created_at_utc AND created_at_utc<expires_at_utc), 
+-- 	CONSTRAINT ck_dash_dataset_receipt CHECK ((publication_receipt_id IS NULL AND publication_receipt_sha256 IS NULL) OR (publication_receipt_id IS NOT NULL AND publication_receipt_sha256 IS NOT NULL)), 
+-- 	CONSTRAINT ck_dsh_dataset_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_dataset_scope_sha256_h CHECK (REGEXP_LIKE(scope_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_dataset_dataset_sha256_h CHECK (REGEXP_LIKE(dataset_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_dataset_manifest_sha256_h CHECK (REGEXP_LIKE(manifest_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_dataset_dependency_sha256_h CHECK (REGEXP_LIKE(dependency_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_dataset_input_count_n CHECK (input_count>=0), 
+-- 	CONSTRAINT ck_dsh_dataset_member_count_n CHECK (member_count>=0), 
+-- 	CONSTRAINT ck_dsh_dataset_cell_count_n CHECK (cell_count>=0), 
+-- 	CONSTRAINT ck_dsh_dataset_publication_receipt_sha256_h CHECK (REGEXP_LIKE(publication_receipt_sha256,'^[0-9a-f]{64}$','c'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_dataset_expiry ON local_dashboard_dataset (expires_at_utc);
+-- 
+-- CREATE TABLE local_dashboard_bucket (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	currency VARCHAR(3) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	edge_ordinal BIGINT UNSIGNED NOT NULL, 
+-- 	lower_bound DECIMAL(65, 2) NOT NULL, 
+-- 	definition_version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	approval_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_dsh_bucket PRIMARY KEY (snapshot_id, currency, edge_ordinal), 
+-- 	CONSTRAINT ck_dash_bucket_currency CHECK (REGEXP_LIKE(currency,'^[A-Z]{3}$','c')), 
+-- 	CONSTRAINT ck_dash_bucket_approval CHECK (approval_sha256<>'0000000000000000000000000000000000000000000000000000000000000000'), 
+-- 	CONSTRAINT fk_dsh_bucket_snapshot_id FOREIGN KEY(snapshot_id) REFERENCES local_dashboard_dataset (snapshot_id), 
+-- 	CONSTRAINT ck_dsh_bucket_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_bucket_edge_ordinal_n CHECK (edge_ordinal>=0), 
+-- 	CONSTRAINT ck_dsh_bucket_approval_sha256_h CHECK (REGEXP_LIKE(approval_sha256,'^[0-9a-f]{64}$','c'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_build (
+-- 	build_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	scope_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	window_start DATE NOT NULL, 
+-- 	window_end DATE NOT NULL, 
+-- 	comparison_start DATE, 
+-- 	comparison_end DATE, 
+-- 	state VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	idempotency_key_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	payload_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	expected_generation BIGINT UNSIGNED NOT NULL, 
+-- 	lease_generation BIGINT UNSIGNED NOT NULL, 
+-- 	lease_owner VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	lease_expires_at_utc DATETIME(6), 
+-- 	created_at_utc DATETIME(6) NOT NULL, 
+-- 	expires_at_utc DATETIME(6) NOT NULL, 
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	CONSTRAINT pk_dsh_build PRIMARY KEY (build_id), 
+-- 	CONSTRAINT ck_dash_build_scope_order CHECK (window_start<=window_end), 
+-- 	CONSTRAINT ck_dash_build_scope_comparison CHECK ((comparison_start IS NULL AND comparison_end IS NULL AND TO_DAYS(window_end)-TO_DAYS(window_start)<31) OR (comparison_start IS NOT NULL AND comparison_end IS NOT NULL AND comparison_start<=comparison_end AND comparison_end<window_start AND TO_DAYS(window_end)-TO_DAYS(window_start)=TO_DAYS(comparison_end)-TO_DAYS(comparison_start) AND TO_DAYS(window_end)-TO_DAYS(window_start)<15)), 
+-- 	CONSTRAINT uq_dash_build_actor_key UNIQUE (actor_ref, idempotency_key_sha256), 
+-- 	CONSTRAINT ck_dash_build_state CHECK (state IN ('queued','running','succeeded','failed','expired','unknown')), 
+-- 	CONSTRAINT ck_dash_build_times CHECK (created_at_utc<expires_at_utc), 
+-- 	CONSTRAINT ck_dash_build_lease CHECK ((lease_owner IS NULL AND lease_expires_at_utc IS NULL) OR (lease_owner IS NOT NULL AND lease_expires_at_utc IS NOT NULL)), 
+-- 	CONSTRAINT ck_dash_build_result CHECK (state<>'succeeded' OR snapshot_id IS NOT NULL), 
+-- 	CONSTRAINT fk_dsh_build_snapshot_id FOREIGN KEY(snapshot_id) REFERENCES local_dashboard_dataset (snapshot_id), 
+-- 	CONSTRAINT ck_dsh_build_scope_sha256_h CHECK (REGEXP_LIKE(scope_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_idempotency_key_sha256_h CHECK (REGEXP_LIKE(idempotency_key_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_payload_sha256_h CHECK (REGEXP_LIKE(payload_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_expected_generation_n CHECK (expected_generation>=0), 
+-- 	CONSTRAINT ck_dsh_build_lease_generation_n CHECK (lease_generation>=0), 
+-- 	CONSTRAINT ck_dsh_build_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_build_due ON local_dashboard_build (state, lease_expires_at_utc, created_at_utc);
+-- CREATE INDEX ix_dash_build_snapshot ON local_dashboard_build (snapshot_id);
+-- 
+-- CREATE TABLE local_dashboard_dependency (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	kind VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_dsh_dependency PRIMARY KEY (snapshot_id, kind), 
+-- 	CONSTRAINT fk_dsh_dependency_snapshot_id FOREIGN KEY(snapshot_id) REFERENCES local_dashboard_dataset (snapshot_id), 
+-- 	CONSTRAINT ck_dsh_dependency_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_dependency_sha256_h CHECK (REGEXP_LIKE(sha256,'^[0-9a-f]{64}$','c'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_input (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	input_version_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	source VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	business_date DATE NOT NULL, 
+-- 	run_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	receipt_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	raw_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	accepted_content_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	member_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dependency_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	committed_at_utc DATETIME(6) NOT NULL, 
+-- 	raw_count BIGINT UNSIGNED NOT NULL, 
+-- 	parsed_count BIGINT UNSIGNED NOT NULL, 
+-- 	accepted_count BIGINT UNSIGNED NOT NULL, 
+-- 	duplicate_count BIGINT UNSIGNED NOT NULL, 
+-- 	conflict_count BIGINT UNSIGNED NOT NULL, 
+-- 	quarantined_count BIGINT UNSIGNED NOT NULL, 
+-- 	complete BIGINT UNSIGNED NOT NULL, 
+-- 	CONSTRAINT pk_dsh_input PRIMARY KEY (snapshot_id, input_version_id), 
+-- 	CONSTRAINT uq_dash_input_unit UNIQUE (snapshot_id, institution_id, business_date), 
+-- 	CONSTRAINT uq_dash_input_member_unit UNIQUE (snapshot_id, input_version_id, institution_id, business_date), 
+-- 	CONSTRAINT ck_dash_input_source CHECK (source='card_order2.v1'), 
+-- 	CONSTRAINT ck_dash_input_complete CHECK (complete=1 AND conflict_count=0 AND quarantined_count=0), 
+-- 	CONSTRAINT ck_dash_input_counts CHECK (raw_count=parsed_count AND parsed_count=accepted_count+duplicate_count), 
+-- 	CONSTRAINT fk_dsh_input_snapshot_id FOREIGN KEY(snapshot_id) REFERENCES local_dashboard_dataset (snapshot_id), 
+-- 	CONSTRAINT fk_dsh_input_input_version_id FOREIGN KEY(input_version_id) REFERENCES local_input_version (input_version_id), 
+-- 	CONSTRAINT fk_dsh_input_receipt_id FOREIGN KEY(receipt_id) REFERENCES local_input_version (receipt_id), 
+-- 	CONSTRAINT ck_dsh_input_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_input_input_version_id_h CHECK (REGEXP_LIKE(input_version_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_input_raw_sha256_h CHECK (REGEXP_LIKE(raw_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_input_accepted_content_sha256_h CHECK (REGEXP_LIKE(accepted_content_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_input_member_sha256_h CHECK (REGEXP_LIKE(member_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_input_dependency_sha256_h CHECK (REGEXP_LIKE(dependency_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_input_raw_count_n CHECK (raw_count>=0), 
+-- 	CONSTRAINT ck_dsh_input_parsed_count_n CHECK (parsed_count>=0), 
+-- 	CONSTRAINT ck_dsh_input_accepted_count_n CHECK (accepted_count>=0), 
+-- 	CONSTRAINT ck_dsh_input_duplicate_count_n CHECK (duplicate_count>=0), 
+-- 	CONSTRAINT ck_dsh_input_conflict_count_n CHECK (conflict_count>=0), 
+-- 	CONSTRAINT ck_dsh_input_quarantined_count_n CHECK (quarantined_count>=0), 
+-- 	CONSTRAINT ck_dsh_input_complete_n CHECK (complete>=0), 
+-- 	CONSTRAINT ck_dsh_input_institution CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_input_receipt ON local_dashboard_input (receipt_id);
+-- CREATE INDEX ix_dash_input_version ON local_dashboard_input (input_version_id);
+-- 
+-- CREATE TABLE local_dashboard_pointer (
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	scope_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	generation BIGINT UNSIGNED NOT NULL, 
+-- 	updated_at_utc DATETIME(6) NOT NULL, 
+-- 	CONSTRAINT pk_dsh_pointer PRIMARY KEY (actor_ref, scope_sha256), 
+-- 	CONSTRAINT fk_dash_pointer_target FOREIGN KEY(snapshot_id, actor_ref, scope_sha256) REFERENCES local_dashboard_dataset (snapshot_id, actor_ref, scope_sha256), 
+-- 	CONSTRAINT ck_dsh_pointer_scope_sha256_h CHECK (REGEXP_LIKE(scope_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_pointer_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_pointer_generation_n CHECK (generation>=0)
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_pointer_target ON local_dashboard_pointer (snapshot_id, actor_ref, scope_sha256);
+-- 
+-- CREATE TABLE local_dashboard_build_freeze (
+-- 	build_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	freeze_version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	request_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	planned_snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	payload_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	expected_generation BIGINT UNSIGNED NOT NULL, 
+-- 	input_count BIGINT UNSIGNED NOT NULL, 
+-- 	dependency_count BIGINT UNSIGNED NOT NULL, 
+-- 	bucket_count BIGINT UNSIGNED NOT NULL, 
+-- 	source_time_state VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	cutoff_utc DATETIME(6) NOT NULL, 
+-- 	frozen_at_utc DATETIME(6) NOT NULL, 
+-- 	frozen_by_fence BIGINT UNSIGNED NOT NULL, 
+-- 	CONSTRAINT pk_dsh_build_freeze PRIMARY KEY (build_id), 
+-- 	CONSTRAINT uq_dash_freeze_snapshot UNIQUE (planned_snapshot_id), 
+-- 	CONSTRAINT ck_dash_freeze_version CHECK (freeze_version='cardbi.dashboard-build-freeze.v1'), 
+-- 	CONSTRAINT ck_dash_freeze_inputs CHECK (input_count>=1 AND input_count<=62), 
+-- 	CONSTRAINT ck_dash_freeze_dependencies CHECK (dependency_count>=1 AND dependency_count<=32), 
+-- 	CONSTRAINT ck_dash_freeze_no_buckets CHECK (bucket_count=0), 
+-- 	CONSTRAINT ck_dash_freeze_time_state CHECK (source_time_state='timezone_unconfirmed'), 
+-- 	CONSTRAINT ck_dash_freeze_times CHECK (cutoff_utc<=frozen_at_utc), 
+-- 	CONSTRAINT ck_dash_freeze_fence CHECK (frozen_by_fence>=1), 
+-- 	CONSTRAINT ck_dash_freeze_snapshot_hash CHECK (REGEXP_LIKE(planned_snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT fk_dsh_build_freeze_build_id FOREIGN KEY(build_id) REFERENCES local_dashboard_build (build_id), 
+-- 	CONSTRAINT ck_dsh_build_freeze_build_id_text CHECK (build_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_freeze_freeze_version_text CHECK (freeze_version<>''), 
+-- 	CONSTRAINT ck_dsh_build_freeze_request_sha256_text CHECK (request_sha256<>''), 
+-- 	CONSTRAINT ck_dsh_build_freeze_planned_snapshot_id_text CHECK (planned_snapshot_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_freeze_payload_sha256_text CHECK (payload_sha256<>''), 
+-- 	CONSTRAINT ck_dsh_build_freeze_expected_generation_max CHECK (expected_generation<=18446744073709551615), 
+-- 	CONSTRAINT ck_dsh_build_freeze_input_count_max CHECK (input_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_dsh_build_freeze_dependency_count_max CHECK (dependency_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_dsh_build_freeze_bucket_count_max CHECK (bucket_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_dsh_build_freeze_source_time_state_text CHECK (source_time_state<>''), 
+-- 	CONSTRAINT ck_dsh_build_freeze_frozen_by_fence_max CHECK (frozen_by_fence<=18446744073709551615), 
+-- 	CONSTRAINT ck_dsh_build_freeze_request_sha256_h CHECK (REGEXP_LIKE(request_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_freeze_payload_sha256_h CHECK (REGEXP_LIKE(payload_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_freeze_expected_generation_n CHECK (expected_generation>=0), 
+-- 	CONSTRAINT ck_dsh_build_freeze_input_count_n CHECK (input_count>=0), 
+-- 	CONSTRAINT ck_dsh_build_freeze_dependency_count_n CHECK (dependency_count>=0), 
+-- 	CONSTRAINT ck_dsh_build_freeze_bucket_count_n CHECK (bucket_count>=0), 
+-- 	CONSTRAINT ck_dsh_build_freeze_frozen_by_fence_n CHECK (frozen_by_fence>=0)
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_build_institution (
+-- 	build_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_dsh_build_institution PRIMARY KEY (build_id, institution_id), 
+-- 	CONSTRAINT fk_dsh_build_institution_build_id FOREIGN KEY(build_id) REFERENCES local_dashboard_build (build_id), 
+-- 	CONSTRAINT ck_dsh_build_institution_institution CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_cell (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	cell_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	business_date DATE NOT NULL, 
+-- 	source_hour BIGINT UNSIGNED NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	payment_channel_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	owning_channel_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	merchant_id VARCHAR(255) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	currency VARCHAR(3) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	transaction_type VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	card_type VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	bin6 VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	three_ds_tag VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	payment_type_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	response_code VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	bucket_label VARCHAR(255) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	bucket_version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	success_count BIGINT UNSIGNED NOT NULL, 
+-- 	failed_count BIGINT UNSIGNED NOT NULL, 
+-- 	attempt_amount DECIMAL(65, 2) NOT NULL, 
+-- 	success_amount DECIMAL(65, 2) NOT NULL, 
+-- 	CONSTRAINT pk_dsh_cell PRIMARY KEY (snapshot_id, cell_id), 
+-- 	CONSTRAINT fk_dash_cell_unit FOREIGN KEY(snapshot_id, institution_id, business_date) REFERENCES local_dashboard_input (snapshot_id, institution_id, business_date), 
+-- 	CONSTRAINT ck_dash_cell_hour CHECK (source_hour<=23), 
+-- 	CONSTRAINT ck_dash_cell_money CHECK (attempt_amount>=0 AND success_amount>=0 AND success_amount<=attempt_amount), 
+-- 	CONSTRAINT ck_dash_cell_population CHECK (success_count+failed_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_dash_cell_currency CHECK (REGEXP_LIKE(currency,'^[A-Z]{3}$','c')), 
+-- 	CONSTRAINT fk_dsh_cell_snapshot_id FOREIGN KEY(snapshot_id) REFERENCES local_dashboard_dataset (snapshot_id), 
+-- 	CONSTRAINT ck_dsh_cell_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_cell_cell_id_h CHECK (REGEXP_LIKE(cell_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_cell_source_hour_n CHECK (source_hour>=0), 
+-- 	CONSTRAINT ck_dsh_cell_success_count_n CHECK (success_count>=0), 
+-- 	CONSTRAINT ck_dsh_cell_failed_count_n CHECK (failed_count>=0), 
+-- 	CONSTRAINT ck_dsh_cell_institution CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_cell_scope ON local_dashboard_cell (snapshot_id, business_date, institution_id, currency, payment_channel_id);
+-- CREATE INDEX ix_dash_cell_unit ON local_dashboard_cell (snapshot_id, institution_id, business_date);
+-- 
+-- CREATE TABLE local_dashboard_member (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	input_version_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	row_version_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	canonical_digest VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	business_date DATE NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_dsh_member PRIMARY KEY (snapshot_id, input_version_id, row_version_id), 
+-- 	CONSTRAINT fk_dash_member_input FOREIGN KEY(snapshot_id, input_version_id, institution_id, business_date) REFERENCES local_dashboard_input (snapshot_id, input_version_id, institution_id, business_date), 
+-- 	CONSTRAINT fk_dsh_member_row_version_id FOREIGN KEY(row_version_id) REFERENCES local_ods_row_version (row_version_id), 
+-- 	CONSTRAINT ck_dsh_member_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_member_input_version_id_h CHECK (REGEXP_LIKE(input_version_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_member_row_version_id_h CHECK (REGEXP_LIKE(row_version_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_member_canonical_digest_h CHECK (REGEXP_LIKE(canonical_digest,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_member_institution CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_member_input ON local_dashboard_member (snapshot_id, input_version_id, institution_id, business_date);
+-- CREATE INDEX ix_dash_member_row ON local_dashboard_member (row_version_id);
+-- 
+-- CREATE TABLE local_dashboard_publication (
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	build_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	scope_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	expected_generation BIGINT UNSIGNED NOT NULL, 
+-- 	generation BIGINT UNSIGNED NOT NULL, 
+-- 	lease_generation BIGINT UNSIGNED NOT NULL, 
+-- 	owner_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	receipt_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	receipt_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dataset_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	manifest_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	member_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dependency_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	input_count BIGINT UNSIGNED NOT NULL, 
+-- 	member_count BIGINT UNSIGNED NOT NULL, 
+-- 	cell_count BIGINT UNSIGNED NOT NULL, 
+-- 	dependency_count BIGINT UNSIGNED NOT NULL, 
+-- 	published_at_utc DATETIME(6) NOT NULL, 
+-- 	CONSTRAINT pk_dsh_publication PRIMARY KEY (snapshot_id), 
+-- 	CONSTRAINT uq_dash_publication_build UNIQUE (build_id), 
+-- 	CONSTRAINT uq_dash_publication_receipt UNIQUE (receipt_id), 
+-- 	CONSTRAINT uq_dash_publication_generation UNIQUE (actor_ref, scope_sha256, generation), 
+-- 	CONSTRAINT fk_dash_publication_snapshot FOREIGN KEY(snapshot_id, actor_ref, scope_sha256) REFERENCES local_dashboard_dataset (snapshot_id, actor_ref, scope_sha256), 
+-- 	CONSTRAINT ck_dash_publication_generation CHECK (generation=expected_generation+1), 
+-- 	CONSTRAINT fk_dsh_publication_build_id FOREIGN KEY(build_id) REFERENCES local_dashboard_build (build_id), 
+-- 	CONSTRAINT ck_dsh_publication_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_scope_sha256_h CHECK (REGEXP_LIKE(scope_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_expected_generation_n CHECK (expected_generation>=0), 
+-- 	CONSTRAINT ck_dsh_publication_generation_n CHECK (generation>=0), 
+-- 	CONSTRAINT ck_dsh_publication_lease_generation_n CHECK (lease_generation>=0), 
+-- 	CONSTRAINT ck_dsh_publication_owner_sha256_h CHECK (REGEXP_LIKE(owner_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_receipt_sha256_h CHECK (REGEXP_LIKE(receipt_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_dataset_sha256_h CHECK (REGEXP_LIKE(dataset_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_manifest_sha256_h CHECK (REGEXP_LIKE(manifest_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_member_sha256_h CHECK (REGEXP_LIKE(member_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_dependency_sha256_h CHECK (REGEXP_LIKE(dependency_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_publication_input_count_n CHECK (input_count>=0), 
+-- 	CONSTRAINT ck_dsh_publication_member_count_n CHECK (member_count>=0), 
+-- 	CONSTRAINT ck_dsh_publication_cell_count_n CHECK (cell_count>=0), 
+-- 	CONSTRAINT ck_dsh_publication_dependency_count_n CHECK (dependency_count>=0)
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_publication_snapshot ON local_dashboard_publication (snapshot_id, actor_ref, scope_sha256);
+-- 
+-- CREATE TABLE local_dashboard_build_dependency (
+-- 	build_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	kind VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_dsh_build_dependency PRIMARY KEY (build_id, kind), 
+-- 	CONSTRAINT fk_dsh_build_dependency_build_id FOREIGN KEY(build_id) REFERENCES local_dashboard_build_freeze (build_id), 
+-- 	CONSTRAINT ck_dsh_build_dependency_build_id_text CHECK (build_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_dependency_kind_text CHECK (kind<>''), 
+-- 	CONSTRAINT ck_dsh_build_dependency_version_text CHECK (version<>''), 
+-- 	CONSTRAINT ck_dsh_build_dependency_sha256_text CHECK (sha256<>''), 
+-- 	CONSTRAINT ck_dsh_build_dependency_sha256_h CHECK (REGEXP_LIKE(sha256,'^[0-9a-f]{64}$','c'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_build_input (
+-- 	build_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	input_version_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	source VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	business_date DATE NOT NULL, 
+-- 	receipt_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	receipt_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_dsh_build_input PRIMARY KEY (build_id, input_version_id), 
+-- 	CONSTRAINT uq_dash_build_input_unit UNIQUE (build_id, source, institution_id, business_date), 
+-- 	CONSTRAINT fk_dash_build_input_institution FOREIGN KEY(build_id, institution_id) REFERENCES local_dashboard_build_institution (build_id, institution_id), 
+-- 	CONSTRAINT ck_dash_build_input_source CHECK (source='card_order2.v1'), 
+-- 	CONSTRAINT fk_dsh_build_input_build_id FOREIGN KEY(build_id) REFERENCES local_dashboard_build_freeze (build_id), 
+-- 	CONSTRAINT fk_dsh_build_input_input_version_id FOREIGN KEY(input_version_id) REFERENCES local_input_version (input_version_id), 
+-- 	CONSTRAINT ck_dsh_build_input_build_id_text CHECK (build_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_input_input_version_id_text CHECK (input_version_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_input_source_text CHECK (source<>''), 
+-- 	CONSTRAINT ck_dsh_build_input_institution_id_text CHECK (institution_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_input_receipt_id_text CHECK (receipt_id<>''), 
+-- 	CONSTRAINT ck_dsh_build_input_receipt_sha256_text CHECK (receipt_sha256<>''), 
+-- 	CONSTRAINT ck_dsh_build_input_input_version_id_h CHECK (REGEXP_LIKE(input_version_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_input_receipt_sha256_h CHECK (REGEXP_LIKE(receipt_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_dsh_build_input_institution CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_dash_build_input_institution ON local_dashboard_build_input (build_id, institution_id);
+-- CREATE INDEX ix_dash_build_input_version ON local_dashboard_build_input (input_version_id);
+-- 
+-- CREATE TABLE local_dashboard_worker_health (
+-- 	health_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	worker_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	source VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	account_key VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	generation_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	binding_generation VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	binding_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	schema_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	grants_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	artifact_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	capability_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	policy_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	verified_at_utc DATETIME(6) NOT NULL, 
+-- 	heartbeat_at_utc DATETIME(6) NOT NULL, 
+-- 	expires_at_utc DATETIME(6) NOT NULL, 
+-- 	ready BOOL NOT NULL, 
+-- 	safe_error VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	observed_cli_version VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	CONSTRAINT pk_coll_health PRIMARY KEY (health_id), 
+-- 	CONSTRAINT uq_coll_health_generation UNIQUE (generation_sha256), 
+-- 	CONSTRAINT uq_coll_health_identity UNIQUE (health_id, generation_sha256), 
+-- 	CONSTRAINT ck_coll_health_boolean CHECK (ready IN (0,1)), 
+-- 	CONSTRAINT ck_coll_health_freshness CHECK (verified_at_utc<=heartbeat_at_utc AND heartbeat_at_utc<expires_at_utc AND expires_at_utc<=heartbeat_at_utc+INTERVAL 15 SECOND), 
+-- 	CONSTRAINT ck_coll_health_result CHECK ((ready=1 AND safe_error IS NULL) OR (ready=0 AND safe_error IS NOT NULL)), 
+-- 	CONSTRAINT ck_coll_health_safe_error CHECK (safe_error IN ('UNAUTHORIZED','AUTHENTICATION_REQUIRED','FORMAL_COLLECTION_DISABLED','DIMENSIONS_NOT_READY','TIMEOUT','CLEANUP_UNKNOWN','SOURCE_INCOMPLETE','SCHEMA_DRIFT','QUALITY_FAILED','COMMIT_UNKNOWN','CANCELLED','LEASE_LOST','SOURCE_FAILED','PLAN_EXPIRED','PLAN_STALE','RETRY_CONFIRMATION_REQUIRED','LIMIT_EXCEEDED')), 
+-- 	CONSTRAINT ck_coll_health_health_id_text CHECK (health_id<>''), 
+-- 	CONSTRAINT ck_coll_health_worker_ref_text CHECK (worker_ref<>''), 
+-- 	CONSTRAINT ck_coll_health_source_text CHECK (source<>''), 
+-- 	CONSTRAINT ck_coll_health_account_key_text CHECK (account_key<>''), 
+-- 	CONSTRAINT ck_coll_health_generation_sha256_text CHECK (generation_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_generation_sha256_h CHECK (REGEXP_LIKE(generation_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_binding_generation_text CHECK (binding_generation<>''), 
+-- 	CONSTRAINT ck_coll_health_binding_sha256_text CHECK (binding_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_binding_sha256_h CHECK (REGEXP_LIKE(binding_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_schema_sha256_text CHECK (schema_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_schema_sha256_h CHECK (REGEXP_LIKE(schema_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_grants_sha256_text CHECK (grants_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_grants_sha256_h CHECK (REGEXP_LIKE(grants_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_artifact_sha256_text CHECK (artifact_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_artifact_sha256_h CHECK (REGEXP_LIKE(artifact_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_capability_sha256_text CHECK (capability_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_capability_sha256_h CHECK (REGEXP_LIKE(capability_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_policy_sha256_text CHECK (policy_sha256<>''), 
+-- 	CONSTRAINT ck_coll_health_policy_sha256_h CHECK (REGEXP_LIKE(policy_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_health_safe_error_text CHECK (safe_error<>''), 
+-- 	CONSTRAINT ck_coll_health_observed_cli_version_text CHECK (observed_cli_version<>''), 
+-- 	CONSTRAINT ck_coll_health_source CHECK (source='card_order2.v1'), 
+-- 	CONSTRAINT ck_coll_health_account CHECK (account_key='cardbi-v220')
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_coll_health_fresh ON local_dashboard_worker_health (ready, expires_at_utc, heartbeat_at_utc);
+-- CREATE INDEX ix_coll_health_worker ON local_dashboard_worker_health (worker_ref, heartbeat_at_utc);
+-- 
+-- CREATE TABLE local_dashboard_collection_request (
+-- 	request_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	idempotency_key_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	payload_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	scope_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	window_start DATE NOT NULL, 
+-- 	window_end DATE NOT NULL, 
+-- 	institution_count BIGINT UNSIGNED NOT NULL, 
+-- 	unit_count BIGINT UNSIGNED NOT NULL, 
+-- 	accepted_once BOOL NOT NULL, 
+-- 	submitted_at_utc DATETIME(6) NOT NULL, 
+-- 	consent_expires_at_utc DATETIME(6) NOT NULL, 
+-- 	state VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	correlation_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	safe_error VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	source VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	account_key VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	health_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	health_generation_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	binding_generation VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	binding_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	schema_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	grants_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	artifact_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	capability_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	policy_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	lease_owner VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	lease_generation BIGINT UNSIGNED NOT NULL, 
+-- 	lease_expires_at_utc DATETIME(6), 
+-- 	control_request_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	plan_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	job_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	dashboard_build_id VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	dashboard_snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	receipt_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	receipt_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	CONSTRAINT pk_coll_request PRIMARY KEY (request_id), 
+-- 	CONSTRAINT uq_coll_request_key UNIQUE (actor_ref, idempotency_key_sha256), 
+-- 	CONSTRAINT uq_coll_request_job UNIQUE (job_id), 
+-- 	CONSTRAINT fk_coll_request_health FOREIGN KEY(health_id, health_generation_sha256) REFERENCES local_dashboard_worker_health (health_id, generation_sha256), 
+-- 	CONSTRAINT fk_coll_request_control FOREIGN KEY(control_request_id) REFERENCES local_control_request (request_id), 
+-- 	CONSTRAINT fk_coll_request_plan FOREIGN KEY(plan_id) REFERENCES local_plan (plan_id), 
+-- 	CONSTRAINT fk_coll_request_job FOREIGN KEY(job_id) REFERENCES local_job (job_id), 
+-- 	CONSTRAINT fk_coll_request_build FOREIGN KEY(dashboard_build_id) REFERENCES local_dashboard_build (build_id), 
+-- 	CONSTRAINT fk_coll_request_snapshot FOREIGN KEY(dashboard_snapshot_id, actor_ref, scope_sha256) REFERENCES local_dashboard_dataset (snapshot_id, actor_ref, scope_sha256), 
+-- 	CONSTRAINT ck_coll_request_version CHECK (version='cardbi.dashboard.v1'), 
+-- 	CONSTRAINT ck_coll_request_consent CHECK (accepted_once=1), 
+-- 	CONSTRAINT ck_coll_request_days CHECK (window_start<=window_end AND TO_DAYS(window_end)-TO_DAYS(window_start)<7), 
+-- 	CONSTRAINT ck_coll_request_frozen CHECK (window_end<'2026-08-01' OR window_start>'2026-08-07'), 
+-- 	CONSTRAINT ck_coll_request_units CHECK (institution_count>=1 AND institution_count<=2 AND unit_count>=1 AND unit_count<=14 AND ((institution_count=1 AND unit_count=TO_DAYS(window_end)-TO_DAYS(window_start)+1) OR (institution_count=2 AND unit_count=(TO_DAYS(window_end)-TO_DAYS(window_start)+1)+(TO_DAYS(window_end)-TO_DAYS(window_start)+1)))), 
+-- 	CONSTRAINT ck_coll_request_expiry CHECK (consent_expires_at_utc=submitted_at_utc+INTERVAL 600 SECOND), 
+-- 	CONSTRAINT ck_coll_request_state CHECK (state IN ('queued','planning','confirmed','running','succeeded','failed','expired','unknown')), 
+-- 	CONSTRAINT ck_coll_request_safe_error CHECK (safe_error IN ('UNAUTHORIZED','AUTHENTICATION_REQUIRED','FORMAL_COLLECTION_DISABLED','DIMENSIONS_NOT_READY','TIMEOUT','CLEANUP_UNKNOWN','SOURCE_INCOMPLETE','SCHEMA_DRIFT','QUALITY_FAILED','COMMIT_UNKNOWN','CANCELLED','LEASE_LOST','SOURCE_FAILED','PLAN_EXPIRED','PLAN_STALE','RETRY_CONFIRMATION_REQUIRED','LIMIT_EXCEEDED')), 
+-- 	CONSTRAINT ck_coll_request_lease CHECK ((lease_owner IS NULL AND lease_expires_at_utc IS NULL) OR (lease_owner IS NOT NULL AND lease_expires_at_utc IS NOT NULL AND lease_generation>0 AND submitted_at_utc<lease_expires_at_utc)), 
+-- 	CONSTRAINT ck_coll_request_terminal_lease CHECK (state IN ('queued','planning','confirmed','running') OR lease_owner IS NULL), 
+-- 	CONSTRAINT ck_coll_request_job_link CHECK (job_id IS NULL OR (plan_id IS NOT NULL AND control_request_id IS NOT NULL)), 
+-- 	CONSTRAINT ck_coll_request_confirmed CHECK (state IN ('queued','planning','failed','expired','unknown') OR job_id IS NOT NULL), 
+-- 	CONSTRAINT ck_coll_request_snapshot_pair CHECK (dashboard_snapshot_id IS NULL OR dashboard_build_id IS NOT NULL), 
+-- 	CONSTRAINT ck_coll_request_success CHECK (state<>'succeeded' OR dashboard_snapshot_id IS NOT NULL), 
+-- 	CONSTRAINT ck_coll_request_receipt CHECK ((receipt_id IS NULL AND receipt_sha256 IS NULL) OR (receipt_id IS NOT NULL AND receipt_sha256 IS NOT NULL)), 
+-- 	CONSTRAINT ck_coll_request_request_id_text CHECK (request_id<>''), 
+-- 	CONSTRAINT ck_coll_request_actor_ref_text CHECK (actor_ref<>''), 
+-- 	CONSTRAINT ck_coll_request_version_text CHECK (version<>''), 
+-- 	CONSTRAINT ck_coll_request_idempotency_key_sha256_text CHECK (idempotency_key_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_idempotency_key_sha256_h CHECK (REGEXP_LIKE(idempotency_key_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_payload_sha256_text CHECK (payload_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_payload_sha256_h CHECK (REGEXP_LIKE(payload_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_scope_sha256_text CHECK (scope_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_scope_sha256_h CHECK (REGEXP_LIKE(scope_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_institution_count_n CHECK (institution_count>=0 AND institution_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_coll_request_unit_count_n CHECK (unit_count>=0 AND unit_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_coll_request_state_text CHECK (state<>''), 
+-- 	CONSTRAINT ck_coll_request_correlation_id_text CHECK (correlation_id<>''), 
+-- 	CONSTRAINT ck_coll_request_safe_error_text CHECK (safe_error<>''), 
+-- 	CONSTRAINT ck_coll_request_source_text CHECK (source<>''), 
+-- 	CONSTRAINT ck_coll_request_account_key_text CHECK (account_key<>''), 
+-- 	CONSTRAINT ck_coll_request_health_id_text CHECK (health_id<>''), 
+-- 	CONSTRAINT ck_coll_request_health_generation_sha256_text CHECK (health_generation_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_health_generation_sha256_h CHECK (REGEXP_LIKE(health_generation_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_binding_generation_text CHECK (binding_generation<>''), 
+-- 	CONSTRAINT ck_coll_request_binding_sha256_text CHECK (binding_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_binding_sha256_h CHECK (REGEXP_LIKE(binding_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_schema_sha256_text CHECK (schema_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_schema_sha256_h CHECK (REGEXP_LIKE(schema_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_grants_sha256_text CHECK (grants_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_grants_sha256_h CHECK (REGEXP_LIKE(grants_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_artifact_sha256_text CHECK (artifact_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_artifact_sha256_h CHECK (REGEXP_LIKE(artifact_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_capability_sha256_text CHECK (capability_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_capability_sha256_h CHECK (REGEXP_LIKE(capability_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_policy_sha256_text CHECK (policy_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_policy_sha256_h CHECK (REGEXP_LIKE(policy_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_lease_owner_text CHECK (lease_owner<>''), 
+-- 	CONSTRAINT ck_coll_request_lease_generation_n CHECK (lease_generation>=0 AND lease_generation<=18446744073709551615), 
+-- 	CONSTRAINT ck_coll_request_control_request_id_text CHECK (control_request_id<>''), 
+-- 	CONSTRAINT ck_coll_request_plan_id_text CHECK (plan_id<>''), 
+-- 	CONSTRAINT ck_coll_request_job_id_text CHECK (job_id<>''), 
+-- 	CONSTRAINT ck_coll_request_dashboard_build_id_text CHECK (dashboard_build_id<>''), 
+-- 	CONSTRAINT ck_coll_request_dashboard_snapshot_id_text CHECK (dashboard_snapshot_id<>''), 
+-- 	CONSTRAINT ck_coll_request_dashboard_snapshot_id_h CHECK (REGEXP_LIKE(dashboard_snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_receipt_id_text CHECK (receipt_id<>''), 
+-- 	CONSTRAINT ck_coll_request_receipt_sha256_text CHECK (receipt_sha256<>''), 
+-- 	CONSTRAINT ck_coll_request_receipt_sha256_h CHECK (REGEXP_LIKE(receipt_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_coll_request_source CHECK (source='card_order2.v1'), 
+-- 	CONSTRAINT ck_coll_request_account CHECK (account_key='cardbi-v220')
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_coll_request_build ON local_dashboard_collection_request (dashboard_build_id);
+-- CREATE INDEX ix_coll_request_control ON local_dashboard_collection_request (control_request_id);
+-- CREATE INDEX ix_coll_request_due ON local_dashboard_collection_request (state, lease_expires_at_utc, consent_expires_at_utc);
+-- CREATE INDEX ix_coll_request_health ON local_dashboard_collection_request (health_id, health_generation_sha256);
+-- CREATE INDEX ix_coll_request_plan ON local_dashboard_collection_request (plan_id);
+-- CREATE INDEX ix_coll_request_snapshot ON local_dashboard_collection_request (dashboard_snapshot_id, actor_ref, scope_sha256);
+-- 
+-- CREATE TABLE local_dashboard_health_institution (
+-- 	health_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_coll_health_inst PRIMARY KEY (health_id, institution_id), 
+-- 	CONSTRAINT fk_coll_institution_health FOREIGN KEY(health_id) REFERENCES local_dashboard_worker_health (health_id), 
+-- 	CONSTRAINT ck_coll_health_inst_health_id_text CHECK (health_id<>''), 
+-- 	CONSTRAINT ck_coll_health_inst_institution_id_text CHECK (institution_id<>''), 
+-- 	CONSTRAINT ck_coll_health_inst_allowed CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_collection_institution (
+-- 	request_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_coll_institution PRIMARY KEY (request_id, institution_id), 
+-- 	CONSTRAINT fk_coll_institution_request FOREIGN KEY(request_id) REFERENCES local_dashboard_collection_request (request_id), 
+-- 	CONSTRAINT ck_coll_institution_request_id_text CHECK (request_id<>''), 
+-- 	CONSTRAINT ck_coll_institution_institution_id_text CHECK (institution_id<>''), 
+-- 	CONSTRAINT ck_coll_institution_allowed CHECK (institution_id IN ('100570000001','101590000109'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_archive (
+-- 	archive_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	idempotency_key_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	payload_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	query_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dataset_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	scope_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	window_start DATE NOT NULL, 
+-- 	window_end DATE NOT NULL, 
+-- 	comparison_start DATE, 
+-- 	comparison_end DATE, 
+-- 	institution_count BIGINT UNSIGNED NOT NULL, 
+-- 	filter_count BIGINT UNSIGNED NOT NULL, 
+-- 	state VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	created_at_utc DATETIME(6) NOT NULL, 
+-- 	expires_at_utc DATETIME(6) NOT NULL, 
+-- 	lease_owner VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	lease_generation BIGINT UNSIGNED NOT NULL, 
+-- 	lease_expires_at_utc DATETIME(6), 
+-- 	safe_error VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	renderer_version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	css_version VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	template_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	css_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	chart_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	view_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	artifact_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	artifact_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	byte_count BIGINT UNSIGNED, 
+-- 	receipt_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	receipt_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin, 
+-- 	CONSTRAINT pk_arch_header PRIMARY KEY (archive_id), 
+-- 	CONSTRAINT uq_arch_actor_key UNIQUE (actor_ref, idempotency_key_sha256), 
+-- 	CONSTRAINT uq_arch_audit_identity UNIQUE (archive_id, actor_ref, snapshot_id, query_sha256), 
+-- 	CONSTRAINT uq_arch_artifact UNIQUE (artifact_id), 
+-- 	CONSTRAINT uq_arch_receipt UNIQUE (receipt_id), 
+-- 	CONSTRAINT fk_arch_publication FOREIGN KEY(snapshot_id) REFERENCES local_dashboard_publication (snapshot_id), 
+-- 	CONSTRAINT ck_arch_scope_order CHECK (window_start<=window_end), 
+-- 	CONSTRAINT ck_arch_comparison CHECK ((comparison_start IS NULL AND comparison_end IS NULL AND TO_DAYS(window_end)-TO_DAYS(window_start)<31) OR (comparison_start IS NOT NULL AND comparison_end IS NOT NULL AND comparison_start<=comparison_end AND comparison_end<window_start AND TO_DAYS(window_end)-TO_DAYS(window_start)=TO_DAYS(comparison_end)-TO_DAYS(comparison_start) AND TO_DAYS(window_end)-TO_DAYS(window_start)<15)), 
+-- 	CONSTRAINT ck_arch_cardinality CHECK (institution_count>=1 AND institution_count<=2 AND filter_count<=700), 
+-- 	CONSTRAINT ck_arch_state CHECK (state IN ('queued','building','ready','failed','expired','unknown')), 
+-- 	CONSTRAINT ck_arch_times CHECK (created_at_utc<expires_at_utc), 
+-- 	CONSTRAINT ck_arch_safe_error CHECK (safe_error IN ('UNAUTHORIZED','AUTHENTICATION_REQUIRED','FORMAL_COLLECTION_DISABLED','DIMENSIONS_NOT_READY','TIMEOUT','CLEANUP_UNKNOWN','SOURCE_INCOMPLETE','SCHEMA_DRIFT','QUALITY_FAILED','COMMIT_UNKNOWN','CANCELLED','LEASE_LOST','SOURCE_FAILED','PLAN_EXPIRED','PLAN_STALE','RETRY_CONFIRMATION_REQUIRED','LIMIT_EXCEEDED')), 
+-- 	CONSTRAINT ck_arch_lease CHECK ((lease_owner IS NULL AND lease_expires_at_utc IS NULL) OR (lease_owner IS NOT NULL AND lease_expires_at_utc IS NOT NULL AND lease_generation>0 AND created_at_utc<lease_expires_at_utc AND lease_expires_at_utc<=expires_at_utc)), 
+-- 	CONSTRAINT ck_arch_build_lease CHECK (state<>'building' OR lease_owner IS NOT NULL), 
+-- 	CONSTRAINT ck_arch_terminal_lease CHECK (state IN ('queued','building') OR lease_owner IS NULL), 
+-- 	CONSTRAINT ck_arch_artifact_pair CHECK ((artifact_id IS NULL AND artifact_sha256 IS NULL AND byte_count IS NULL) OR (artifact_id IS NOT NULL AND artifact_sha256 IS NOT NULL AND byte_count IS NOT NULL AND byte_count>0 AND byte_count<=20971520)), 
+-- 	CONSTRAINT ck_arch_receipt_pair CHECK ((receipt_id IS NULL AND receipt_sha256 IS NULL) OR (receipt_id IS NOT NULL AND receipt_sha256 IS NOT NULL)), 
+-- 	CONSTRAINT ck_arch_ready CHECK (state<>'ready' OR (safe_error IS NULL AND template_sha256 IS NOT NULL AND css_sha256 IS NOT NULL AND chart_sha256 IS NOT NULL AND view_sha256 IS NOT NULL AND artifact_id IS NOT NULL AND artifact_sha256 IS NOT NULL AND byte_count IS NOT NULL AND receipt_id IS NOT NULL AND receipt_sha256 IS NOT NULL)), 
+-- 	CONSTRAINT ck_arch_header_archive_id_text CHECK (archive_id<>''), 
+-- 	CONSTRAINT ck_arch_header_actor_ref_text CHECK (actor_ref<>''), 
+-- 	CONSTRAINT ck_arch_header_idempotency_key_sha256_text CHECK (idempotency_key_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_idempotency_key_sha256_h CHECK (REGEXP_LIKE(idempotency_key_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_payload_sha256_text CHECK (payload_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_payload_sha256_h CHECK (REGEXP_LIKE(payload_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_query_sha256_text CHECK (query_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_query_sha256_h CHECK (REGEXP_LIKE(query_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_dataset_sha256_text CHECK (dataset_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_dataset_sha256_h CHECK (REGEXP_LIKE(dataset_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_snapshot_id_text CHECK (snapshot_id<>''), 
+-- 	CONSTRAINT ck_arch_header_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_scope_sha256_text CHECK (scope_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_scope_sha256_h CHECK (REGEXP_LIKE(scope_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_institution_count_n CHECK (institution_count>=0 AND institution_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_arch_header_filter_count_n CHECK (filter_count>=0 AND filter_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_arch_header_state_text CHECK (state<>''), 
+-- 	CONSTRAINT ck_arch_header_lease_owner_text CHECK (lease_owner<>''), 
+-- 	CONSTRAINT ck_arch_header_lease_generation_n CHECK (lease_generation>=0 AND lease_generation<=18446744073709551615), 
+-- 	CONSTRAINT ck_arch_header_safe_error_text CHECK (safe_error<>''), 
+-- 	CONSTRAINT ck_arch_header_renderer_version_text CHECK (renderer_version<>''), 
+-- 	CONSTRAINT ck_arch_header_css_version_text CHECK (css_version<>''), 
+-- 	CONSTRAINT ck_arch_header_template_sha256_text CHECK (template_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_template_sha256_h CHECK (REGEXP_LIKE(template_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_css_sha256_text CHECK (css_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_css_sha256_h CHECK (REGEXP_LIKE(css_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_chart_sha256_text CHECK (chart_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_chart_sha256_h CHECK (REGEXP_LIKE(chart_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_view_sha256_text CHECK (view_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_view_sha256_h CHECK (REGEXP_LIKE(view_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_artifact_id_text CHECK (artifact_id<>''), 
+-- 	CONSTRAINT ck_arch_header_artifact_sha256_text CHECK (artifact_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_artifact_sha256_h CHECK (REGEXP_LIKE(artifact_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_header_byte_count_n CHECK (byte_count>=0 AND byte_count<=18446744073709551615), 
+-- 	CONSTRAINT ck_arch_header_receipt_id_text CHECK (receipt_id<>''), 
+-- 	CONSTRAINT ck_arch_header_receipt_sha256_text CHECK (receipt_sha256<>''), 
+-- 	CONSTRAINT ck_arch_header_receipt_sha256_h CHECK (REGEXP_LIKE(receipt_sha256,'^[0-9a-f]{64}$','c'))
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_arch_due ON local_dashboard_archive (state, lease_expires_at_utc, created_at_utc);
+-- CREATE INDEX ix_arch_expiry ON local_dashboard_archive (expires_at_utc);
+-- CREATE INDEX ix_arch_snapshot ON local_dashboard_archive (snapshot_id);
+-- 
+-- CREATE TABLE local_dashboard_archive_audit (
+-- 	event_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	archive_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	actor_ref VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	snapshot_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	query_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	correlation_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	purpose VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	kind VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	field_policy VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	byte_limit BIGINT UNSIGNED NOT NULL, 
+-- 	occurred_at_utc DATETIME(6) NOT NULL, 
+-- 	expires_at_utc DATETIME(6) NOT NULL, 
+-- 	CONSTRAINT pk_arch_audit PRIMARY KEY (event_id), 
+-- 	CONSTRAINT fk_arch_audit_identity FOREIGN KEY(archive_id, actor_ref, snapshot_id, query_sha256) REFERENCES local_dashboard_archive (archive_id, actor_ref, snapshot_id, query_sha256), 
+-- 	CONSTRAINT ck_arch_audit_policy CHECK (purpose='current_filtered_dashboard' AND kind='download' AND field_policy='aggregate_dashboard.v1' AND byte_limit=20971520), 
+-- 	CONSTRAINT ck_arch_audit_times CHECK (occurred_at_utc<expires_at_utc), 
+-- 	CONSTRAINT ck_arch_audit_event_id_text CHECK (event_id<>''), 
+-- 	CONSTRAINT ck_arch_audit_archive_id_text CHECK (archive_id<>''), 
+-- 	CONSTRAINT ck_arch_audit_actor_ref_text CHECK (actor_ref<>''), 
+-- 	CONSTRAINT ck_arch_audit_snapshot_id_text CHECK (snapshot_id<>''), 
+-- 	CONSTRAINT ck_arch_audit_snapshot_id_h CHECK (REGEXP_LIKE(snapshot_id,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_audit_query_sha256_text CHECK (query_sha256<>''), 
+-- 	CONSTRAINT ck_arch_audit_query_sha256_h CHECK (REGEXP_LIKE(query_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_audit_correlation_id_text CHECK (correlation_id<>''), 
+-- 	CONSTRAINT ck_arch_audit_purpose_text CHECK (purpose<>''), 
+-- 	CONSTRAINT ck_arch_audit_kind_text CHECK (kind<>''), 
+-- 	CONSTRAINT ck_arch_audit_field_policy_text CHECK (field_policy<>''), 
+-- 	CONSTRAINT ck_arch_audit_byte_limit_n CHECK (byte_limit>=0 AND byte_limit<=18446744073709551615)
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_arch_audit_identity ON local_dashboard_archive_audit (archive_id, actor_ref, snapshot_id, query_sha256);
+-- CREATE INDEX ix_arch_audit_lookup ON local_dashboard_archive_audit (archive_id, occurred_at_utc);
+-- 
+-- CREATE TABLE local_dashboard_archive_institution (
+-- 	archive_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	CONSTRAINT pk_arch_institution PRIMARY KEY (archive_id, institution_id), 
+-- 	CONSTRAINT fk_arch_inst_header FOREIGN KEY(archive_id) REFERENCES local_dashboard_archive (archive_id), 
+-- 	CONSTRAINT ck_arch_inst_allowed CHECK (institution_id IN ('100570000001','101590000109')), 
+-- 	CONSTRAINT ck_arch_institution_archive_id_text CHECK (archive_id<>''), 
+-- 	CONSTRAINT ck_arch_institution_institution_id_text CHECK (institution_id<>'')
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- 
+-- CREATE TABLE local_dashboard_archive_filter (
+-- 	archive_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	dimension VARCHAR(32) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	ordinal BIGINT UNSIGNED NOT NULL, 
+-- 	key_sha256 VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, 
+-- 	source_value VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	merchant_institution_id VARCHAR(128) COLLATE utf8mb4_0900_bin, 
+-- 	merchant_id VARCHAR(255) COLLATE utf8mb4_0900_bin, 
+-- 	CONSTRAINT pk_arch_filter PRIMARY KEY (archive_id, dimension, ordinal), 
+-- 	CONSTRAINT uq_arch_filter_key UNIQUE (archive_id, dimension, key_sha256), 
+-- 	CONSTRAINT fk_arch_filter_header FOREIGN KEY(archive_id) REFERENCES local_dashboard_archive (archive_id), 
+-- 	CONSTRAINT fk_arch_filter_merchant FOREIGN KEY(archive_id, merchant_institution_id) REFERENCES local_dashboard_archive_institution (archive_id, institution_id), 
+-- 	CONSTRAINT ck_arch_filter_dimension CHECK (dimension IN ('payment_channel_ids','owning_channel_ids','merchant_keys','currencies','card_types','payment_type_ids','three_ds_tags')), 
+-- 	CONSTRAINT ck_arch_filter_ordinal CHECK (ordinal<100), 
+-- 	CONSTRAINT ck_arch_filter_arity CHECK ((dimension='merchant_keys' AND source_value IS NULL AND merchant_institution_id IS NOT NULL AND merchant_id IS NOT NULL) OR (dimension<>'merchant_keys' AND source_value IS NOT NULL AND merchant_institution_id IS NULL AND merchant_id IS NULL)), 
+-- 	CONSTRAINT ck_arch_filter_currency CHECK (dimension<>'currencies' OR REGEXP_LIKE(source_value,'^[A-Z]{3}$','c')), 
+-- 	CONSTRAINT ck_arch_filter_archive_id_text CHECK (archive_id<>''), 
+-- 	CONSTRAINT ck_arch_filter_dimension_text CHECK (dimension<>''), 
+-- 	CONSTRAINT ck_arch_filter_ordinal_n CHECK (ordinal>=0 AND ordinal<=18446744073709551615), 
+-- 	CONSTRAINT ck_arch_filter_key_sha256_text CHECK (key_sha256<>''), 
+-- 	CONSTRAINT ck_arch_filter_key_sha256_h CHECK (REGEXP_LIKE(key_sha256,'^[0-9a-f]{64}$','c')), 
+-- 	CONSTRAINT ck_arch_filter_source_value_text CHECK (source_value<>''), 
+-- 	CONSTRAINT ck_arch_filter_merchant_institution_id_text CHECK (merchant_institution_id<>''), 
+-- 	CONSTRAINT ck_arch_filter_merchant_id_text CHECK (merchant_id<>'')
+-- )ENGINE=InnoDB CHARSET=utf8mb4 COLLATE utf8mb4_0900_bin
+-- 
+-- ;
+-- CREATE INDEX ix_arch_filter_merchant ON local_dashboard_archive_filter (archive_id, merchant_institution_id);

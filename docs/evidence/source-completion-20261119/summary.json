@@ -1,0 +1,31 @@
+{
+  "business_range": [
+    "2026-10-16",
+    "2026-10-29"
+  ],
+  "order2_new_days": 19,
+  "order2_new_rows": 215459,
+  "same_file_new_rows": 0,
+  "additional_primary_trade_new_rows": 124,
+  "additional_primary_trade_days": 7,
+  "chargeback_source_file_rows": 1559,
+  "chargeback_target_day_rows": 70,
+  "report_id": "3f4b541a4b2a421798b2a6bf85e76848",
+  "chapters": 8,
+  "modules": 65,
+  "tests": {
+    "backend": 134,
+    "frontend": 10
+  },
+  "source_sql_executions": 0,
+  "field_metadata_calls": 43,
+  "blocked_sources": [
+    "wallet_daily:BUSINESSVIEW_IS_EDITING",
+    "fraud_events:BUSINESSVIEW_IS_EDITING"
+  ],
+  "raw_evidence_digests": {
+    "order-backfill-reconciliation.json": "df78e763d89de638ebfe12dbf9b992c31bd6acad14b37ba854e0efda529bce48",
+    "additional-backfill-reconciliation.json": "b0a08b7607c27a4a34f89baea6ed9a9d36b424944a2dd2f3b58b9dac38c97a28",
+    "report-after-backfill-all-currencies.json": "6bea17373f208c2546b51b1ae571ba2414d47395e54d966b32a313c5c164dde5"
+  }
+}

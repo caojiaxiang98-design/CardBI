@@ -1,0 +1,19 @@
+{
+  "status": "checks_completed_with_data_gaps",
+  "response_orders_checked": 213,
+  "merchant_observations_checked": 3,
+  "configured_roles_checked": 2,
+  "runtime_health": 200,
+  "new_bi_requests": 0,
+  "persistent_business_changes": 0,
+  "runtime_configuration_unchanged": true,
+  "evidence_files": {
+    "backend-health.json": "410d1d55733498200de1b603a2d16212c3d6e88841b357f5eb7fb07db89d6f54",
+    "backend-process-evidence.json": "f492cfd2d9669c0a3ba65ac9d24bd326a9c0f042f50e91da335e6eecf1f85d46",
+    "merchant-database-coverage-all-existing.json": "e32f32f6152ca786e3dfaa49bdf280a9e50dbd31f67d7a2cf5f02ea4e898cb83",
+    "merchant-database-coverage.json": "e32f32f6152ca786e3dfaa49bdf280a9e50dbd31f67d7a2cf5f02ea4e898cb83",
+    "merchant-file-audit.json": "54660e246464a1fade49e0b7303ea3dee48487e4549fc4a60be2177580ed527f",
+    "response-comparison.json": "5bb4ebc16e93be8737ef8c059f1295258d2ae38e0bd46dce9a12c8c3f36658eb",
+    "runtime-permissions.json": "fe2dd8d1f399d3a02e50ff72b45e5983d9f444c76a4ac0d4bf5616721037a3dd"
+  }
+}

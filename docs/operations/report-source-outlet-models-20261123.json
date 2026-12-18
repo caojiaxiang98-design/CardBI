@@ -1,0 +1,25 @@
+{
+  "schema": "cardbi.source-outlet-model-verification.v1",
+  "date": "2026-11-23",
+  "purpose": "Offline evidence index, not runtime collection configuration",
+  "previous_registry": "report-source-outlet-followup-20261123.json",
+  "evidence": "source-outlet-models-20261123.md",
+  "raw_root": "raw/source-outlet-models-20261123",
+  "scope": {"themes": 11, "business_objects": 32, "model_nodes": 43, "reports": 2},
+  "reports": [
+    {"id": "Iff80808101836a1f6a1fe2e50183e518e47a7171", "sheets": 7, "field_references": 32, "unresolved_field_references": 0},
+    {"id": "Iff80808101836a1f6a1fe2e50183ea9478ce5ea4", "sheets": 7, "field_references": 28, "unresolved_field_references": 0}
+  ],
+  "items": {
+    "chargeback_original_order_linkage": {"status": "base_fields_exist_existing_outlets_still_missing_keys", "new_outlet_verified": false},
+    "fraud_original_order_linkage": {"status": "base_fields_exist_existing_outlets_still_missing_keys", "new_outlet_verified": false},
+    "unified_failure_categories": {"status": "dictionary_reference_exists_category_output_pending", "new_outlet_verified": false},
+    "rdr_wallet_authentication": {"status": "no_additional_candidate_output_in_scanned_models", "global_absence_proven": false}
+  },
+  "runtime_configuration_changed": false,
+  "new_ingestion_enabled": false,
+  "bi_writes": 0,
+  "queue_writes": 0,
+  "business_queries": 0,
+  "sample_statistics": {"null": "not_sampled", "zero": "not_sampled", "no_records": "not_sampled"}
+}

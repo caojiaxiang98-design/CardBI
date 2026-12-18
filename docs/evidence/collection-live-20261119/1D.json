@@ -1,0 +1,238 @@
+{
+  "reconciliation": {
+    "label": "1D",
+    "job_id": "ee8ca8da52504d1b8054ada33357b711",
+    "start": "2026-11-06",
+    "end": "2026-11-06",
+    "elapsed_seconds": 51,
+    "posts": 1,
+    "console_errors": [],
+    "progress": {
+      "total": 1,
+      "queued": 0,
+      "running": 0,
+      "completed": 1,
+      "no_records": 0,
+      "failed": 0,
+      "needs_review": 0
+    },
+    "rows": 1443,
+    "amounts": {
+      "TRY": "751285.63"
+    },
+    "days": [
+      {
+        "day": "2026-11-06",
+        "status": "committed",
+        "batch_id": 47,
+        "source_rows": 1443,
+        "file_rows": 1443,
+        "unique_rows": 1443,
+        "database_rows": 1443
+      }
+    ],
+    "null_counts": {
+      "currency": 0,
+      "card_type": 0,
+      "channel_id": 0,
+      "tip_amount": 0,
+      "trade_hour": 0,
+      "trade_type": 0,
+      "vat_amount": 0,
+      "merchant_id": 0,
+      "channel_name": 0,
+      "trade_amount": 0,
+      "trade_status": 0,
+      "business_date": 0,
+      "merchant_name": 0,
+      "institution_id": 0,
+      "trade_scenario": 0,
+      "payment_type_id": 0,
+      "system_trace_no": 0,
+      "institution_name": 0,
+      "surcharge_amount": 0,
+      "reversal_flag_raw": 0,
+      "trade_time_source": 0,
+      "merchandise_amount": 0,
+      "payment_channel_id": 0,
+      "risk_response_code": 1443,
+      "source_status_code": 0,
+      "system_reference_no": 0,
+      "channel_product_type": 0,
+      "payment_channel_name": 0,
+      "third_party_order_no": 61,
+      "acquirer_reference_no": 1443,
+      "payment_response_code": 10,
+      "retrieval_reference_no": 1443,
+      "withholding_tax_amount": 0,
+      "upstream_card_processor": 0,
+      "risk_response_description": 1443,
+      "original_system_reference_no": 1442,
+      "payment_response_description": 11
+    },
+    "zero_counts": {
+      "tip_amount": 1443,
+      "vat_amount": 1443,
+      "trade_amount": 0,
+      "surcharge_amount": 1443,
+      "merchandise_amount": 0,
+      "withholding_tax_amount": 1443
+    }
+  },
+  "execution": {
+    "label": "1D",
+    "start": "2026-11-06",
+    "end": "2026-11-06",
+    "submitted": {
+      "job_id": "ee8ca8da52504d1b8054ada33357b711",
+      "planned_units": 1
+    },
+    "http": 202,
+    "postCount": 1,
+    "browserPlugin": "not available",
+    "consoleErrors": [],
+    "observations": [
+      {
+        "elapsedSeconds": 0,
+        "progress": {
+          "total": 1,
+          "queued": 1,
+          "running": 0,
+          "completed": 0,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 2,
+        "progress": {
+          "total": 1,
+          "queued": 0,
+          "running": 1,
+          "completed": 0,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 51,
+        "progress": {
+          "total": 1,
+          "queued": 0,
+          "running": 0,
+          "completed": 1,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      }
+    ],
+    "job": {
+      "id": "ee8ca8da52504d1b8054ada33357b711",
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-06",
+      "config_digest": "dcba250c723d06874ecc8acc2836297ee1cffe8e8bdbdf008bb09da7545985fe",
+      "request_digest": "571b0667bebc78a3e34f0467feca2fe6658e32f50c059986b571a646c31061bb",
+      "created_at": "2026-11-19T02:44:22",
+      "retry_of": null,
+      "units": [
+        {
+          "id": "bdef2be94c1f41a3af5339401a378788",
+          "job_id": "ee8ca8da52504d1b8054ada33357b711",
+          "position": 0,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-11-06",
+            "start_date": "2026-11-06",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-11-06",
+                "sha256": "59a9c28b725e6e3525c494aa3ba9c53191c6857409dd55676a22310d17773672",
+                "status": "committed",
+                "batch_id": 47,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 1443,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 61,
+                  "acquirer_reference_no": 1443,
+                  "payment_response_code": 10,
+                  "retrieval_reference_no": 1443,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 1443,
+                  "original_system_reference_no": 1442,
+                  "payment_response_description": 11
+                },
+                "scoped_rows": 1443,
+                "source_rows": 1443,
+                "zero_counts": {
+                  "tip_amount": 1443,
+                  "vat_amount": 1443,
+                  "trade_amount": 0,
+                  "surcharge_amount": 1443,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 1443
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-6954063d085e41bca8751ea81985d4ec",
+                "database_rows": 1443,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 1443,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:45:11"
+        }
+      ],
+      "progress": {
+        "total": 1,
+        "queued": 0,
+        "running": 0,
+        "completed": 1,
+        "no_records": 0,
+        "failed": 0,
+        "needs_review": 0
+      }
+    },
+    "elapsedSeconds": 51
+  }
+}

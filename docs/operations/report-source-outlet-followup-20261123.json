@@ -1,0 +1,55 @@
+{
+  "schema": "cardbi.source-outlet-verification.v1",
+  "date": "2026-11-23",
+  "purpose": "Offline verification registry, not runtime configuration",
+  "prior_registry": "report-source-field-search-20261123.json",
+  "evidence": "source-outlet-followup-20261123.md",
+  "new_business_queries": 0,
+  "bi_writes": 0,
+  "queue_writes": 0,
+  "runtime_configuration_changed": false,
+  "items": {
+    "raw_failure_response": {
+      "status": "existing_output_validated_in_existing_single_day_files",
+      "view_id": "Iff80808101a17d377d371c6c01a1bf6c45e23c1e",
+      "fields": {"raw_code": "响应码", "raw_message": "响应描述"},
+      "verified_date": "2026-10-29",
+      "verified_order2_join_rows": {"1388": 16995, "1261": 5210},
+      "matched_nonempty_raw_message_rows": 22205,
+      "new_ingestion_enabled": false,
+      "unified_business_category_verified": false
+    },
+    "order2_dictionary_response": {
+      "status": "output_exists_but_blank_in_verified_population",
+      "view_id": "Iff80808101836a1f6a1fe2e5018383a6702c4dc0",
+      "field": "响应信息描述",
+      "cached_sql_join_keys": ["thi_code=code", "card_type=decode(type,6,MasterCard,7,Visa)"],
+      "verified_date": "2026-10-29",
+      "scoped_rows": 22205,
+      "blank_rows": 22205,
+      "failed_rows": 6736,
+      "failed_blank_rows": 6736,
+      "matched_response_codes_equal": 22205,
+      "root_cause_in_dictionary_rows_proven": false,
+      "runtime_ingestion_changed": false
+    },
+    "fraud_original_order_linkage": {
+      "status": "source_column_exists_executable_output_missing",
+      "existing_view_id": "Iff80808101836a1f6a1fe2e50183e9e088146cc4",
+      "original_order_key_in_existing_output": false,
+      "daily_monthly_lineage_reveals_new_view": false,
+      "payment_channel_attribution_verified": false,
+      "business_event_deduplication_verified": false,
+      "ingestion_enabled": false
+    },
+    "qr_1371": {
+      "status": "date_filter_and_target_coverage_pending",
+      "candidate_view_id": "Iff808081018fdc47dc47ec8601934daccd587ecc",
+      "bounded_source_predicate_proven": false,
+      "state_enums_verified": false,
+      "target_1371_coverage_verified": false,
+      "merchant_failure_fields_in_candidate_output": false,
+      "ingestion_enabled": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{% extends "local_validation/base.html" %}
+{% block content %}
+<section class="page-head"><div><h1>本机任务工作台</h1><p>本地任务与固定快照 · 采集和报告分别记录</p></div><a class="button" href="/local-validation/new">新建任务</a></section>
+<section class="local-panel local-readiness"><h2>运行状态</h2><p>账号 cardbi-v220</p><p>Worker 状态未知</p><p>来源就绪状态未知</p><p>本地预检详情暂不可用；配置存在不证明来源已登录或可以全量采集。</p><button type="button" id="formal-collection" disabled aria-describedby="formal-reason">正式采集</button><p id="formal-reason">首版本机模式只允许非正式验证，正式采集已禁用。</p></section>
+<section class="local-panel"><h2>最近任务</h2><p>排队 / 执行总数暂不可用；下表为分页记录。终态耗时暂不可用。</p><div id="job-list" data-limit="{{ jobs.limit }}" data-offset="{{ jobs.offset }}" aria-live="polite">
+{% if not jobs.items %}<p id="empty-jobs">尚无本地任务。选择机构日期后先查看零来源预览，再明确确认。</p>{% else %}
+<div class="table-wrap"><table><thead><tr><th>任务 / 创建时间</th><th>范围 / 机构</th><th>状态 / 阶段</th><th>类型</th><th>报告</th></tr></thead><tbody>
+{% for item in jobs.items %}<tr><td><a href="/local-validation/jobs/{{ item.job_id }}">{{ item.job_id }}</a><br>{{ item.created_at_utc.isoformat() }}</td><td>{{ item.window.start }} — {{ item.window.end }}<br>{{ item.institution_ids|join(' / ') }}</td><td>{{ item.state.value }} / {{ item.stage.value }}{% if item.safe_error %}<br>{{ item.safe_error.value }}{% endif %}</td><td>{{ '只生成报告' if item.report_only else '采集 + 报告' }}</td><td>{% if item.snapshot_id %}<a href="/local-validation/reports/{{ item.snapshot_id }}">打开固定报告</a>{% else %}暂不可用{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+</div>
+<nav class="local-actions" aria-label="任务分页">{% if jobs.offset %}<a href="/local-validation?limit={{ jobs.limit }}&amp;offset={{ [0, jobs.offset-jobs.limit]|max }}">上一页</a>{% endif %}{% if jobs.has_more %}<a href="/local-validation?limit={{ jobs.limit }}&amp;offset={{ jobs.offset+jobs.limit }}">下一页</a>{% endif %}</nav>
+</section>
+{% endblock %}

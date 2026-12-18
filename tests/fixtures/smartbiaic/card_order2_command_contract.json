@@ -1,0 +1,25 @@
+{
+  "evidence": "synthetic sanitized command contract; no captured values; legacy entry point retained until Task 7",
+  "command_contract": "business-view-query-v1",
+  "full_export_contract": "explicit-limit-zero-v1",
+  "source_alias": "card_order2.v1",
+  "command_family": ["businessView", "query"],
+  "options": {
+    "resource_id": "--id",
+    "parameter": "--param",
+    "output": "--output",
+    "account_key": "--account-key",
+    "limit": "--limit"
+  },
+  "resource_id": "Iff80808101836a1f6a1fe2e5018383a6702c4dc0",
+  "parameters": {
+    "institution": "刷卡机构编号",
+    "start_date": "card_trade_time_s",
+    "end_date": "card_trade_time_e"
+  },
+  "option_order": ["--id", "--param", "--param", "--param", "--output", "--account-key", "--limit"],
+  "managed_limit": 0,
+  "probe_limit_bounds": [1, 1000],
+  "legacy_omitted_options": ["--account-key", "--limit"],
+  "forbidden_options": ["--cli-home", "--username", "--password", "--server-url"]
+}

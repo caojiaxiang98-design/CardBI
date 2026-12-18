@@ -1,0 +1,14 @@
+{% extends "local_validation/base.html" %}
+{% block title %}本机登录 · CardBI 非正式验证{% endblock %}
+{% block content %}
+<section class="local-panel local-login">
+  <h1>登录本机控制台</h1>
+  <p>从本机终端取得一次性登录码，仅用于建立本机会话。</p>
+  <form id="login-form" method="post" action="/api/v1/local-validation/auth/session" autocomplete="off">
+    <label for="bootstrap-code">一次性本机登录码</label>
+    <input id="bootstrap-code" name="bootstrap_code" type="password" required maxlength="128" autocomplete="off">
+    <button class="button" type="submit">登录本机控制台</button>
+  </form>
+  <p>登录码不进入地址、浏览器存储或日志。刷新后若需恢复写操作，请重启本机控制台并用新的终端登录码登录。</p>
+</section>
+{% endblock %}

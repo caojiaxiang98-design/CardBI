@@ -1,0 +1,49 @@
+{
+  "units": 10,
+  "inserted_source_fact_rows": 13,
+  "by_channel": {
+    "1388": {
+      "units": 3,
+      "rows": 6
+    },
+    "1261": {
+      "units": 7,
+      "rows": 7
+    }
+  },
+  "coverage": [
+    {
+      "channel": "1388",
+      "covered_days": 14,
+      "expected_days": 14,
+      "source_fact_rows": 27
+    },
+    {
+      "channel": "1261",
+      "covered_days": 14,
+      "expected_days": 14,
+      "source_fact_rows": 14
+    }
+  ],
+  "native_schema": "v3",
+  "http_timeout_seconds": 60,
+  "query_row_limit": 1001,
+  "cli_elapsed_ms_min": 5072,
+  "cli_elapsed_ms_max": 5702,
+  "business_query_calls": 10,
+  "independent_export_calls": 0,
+  "cli_disk_unchanged": true,
+  "global_config_unchanged": true,
+  "old_wallet_queue_snapshot_equal": true,
+  "queue_writes_by_recovery": 0,
+  "bi_resource_writes": 0,
+  "new_source_sql": 0,
+  "tests_passed": 202,
+  "ruff_passed": true,
+  "quality": {
+    "wallet_type_secondary_null_rows": 13,
+    "refund_count_zero_rows": 8,
+    "refund_amount_zero_rows": 8,
+    "no_record_units": 0
+  }
+}

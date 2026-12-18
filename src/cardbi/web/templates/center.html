@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}数据与报告中心 · CardBI{% endblock %}
+{% block content %}
+<section class="page-head"><div><h1>数据与报告中心</h1><p>查看已发布报告、覆盖证据、依赖版本和当前可用状态。</p></div></section>
+{% if not page.available %}{% include "_unavailable.html" %}{% else %}
+<section class="export-bar" data-export-base="/api/v1/reports/{{ report_id }}/exports">
+  <div><strong>固定快照导出</strong><span>HTML、CSV、PDF 均绑定当前 snapshot_id</span></div>
+  <div><button class="button secondary" data-export-format="html">HTML</button><button class="button secondary" data-export-format="csv">CSV</button><button class="button secondary" data-export-format="pdf">PDF</button></div>
+  <p data-export-status></p>
+</section>
+<section class="center-grid">
+  <article class="snapshot-hero"><span>当前已发布</span><h2>{{ page.snapshot.identity.snapshot_id }}</h2><dl><div><dt>报告</dt><dd>{{ page.snapshot.identity.report_id }}</dd></div><div><dt>构建序号</dt><dd>{{ page.snapshot.identity.build_sequence }}</dd></div><div><dt>统计截止</dt><dd>{{ page.model.cutoff_utc.isoformat().replace('+00:00', 'Z') }}</dd></div><div><dt>内容摘要</dt><dd>{{ page.snapshot.content_sha256 }}</dd></div><div><dt>输入清单</dt><dd>{{ page.snapshot.identity.manifest_sha256 }}</dd></div></dl></article>
+  <article class="panel"><div class="panel-head"><div><h2>依赖版本</h2><p>指标、映射与批准依赖均冻结于本快照</p></div></div><ul class="version-list">{% for item in page.model.dependency_versions %}<li><span>{{ item.kind }}</span><b>{{ item.version }}</b><code>{{ item.sha256[:12] }}</code></li>{% endfor %}</ul></article>
+  <article class="panel span-2"><div class="panel-head"><div><h2>覆盖单元</h2><p>缺失和降级不会被解释为零</p></div></div><div class="table-wrap"><table><thead><tr><th>业务日期</th><th>机构</th><th>数据源</th><th>输入版本</th><th>状态</th></tr></thead><tbody>{% for cell in page.model.coverage.cells %}<tr><td>{{ cell.batch_identity.business_date }}</td><td>{{ cell.batch_identity.institution_id }}</td><td>{{ cell.batch_identity.source_resource_id[:12] }}</td><td>{{ cell.input_version_id[:12] if cell.input_version_id else '—' }}</td><td><span class="state {{ cell.state.value }}">{{ capability_label(cell.state) }}</span></td></tr>{% endfor %}</tbody></table></div></article>
+</section>
+{% endif %}
+{% endblock %}

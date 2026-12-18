@@ -1,0 +1,66 @@
+{
+  "schema": "cardbi.source-field-discovery.v1",
+  "date": "2026-11-23",
+  "purpose": "Offline candidate registry, not runtime collection configuration",
+  "prior_registry": "report-source-field-verification-20261120.json",
+  "evidence": "source-field-search-20261123.md",
+  "business_queries": 0,
+  "bi_writes": 0,
+  "runtime_configuration_changed": false,
+  "queue_writes": 0,
+  "items": {
+    "fraud_order_linkage": {
+      "status": "catalogue_fields_confirmed_outlet_and_rows_pending",
+      "table_resource_id": "TAB.payment.ods.payinfo_tra_fake_order",
+      "field_mapping_candidates": {
+        "physical_row_id": "id",
+        "original_platform_order_id": "platform_order_id",
+        "institution_id": "accept_org_id",
+        "validity": "physics_flag",
+        "file_received_date": "fake_file_time"
+      },
+      "validity_metadata_enums": {"1": "normal", "2": "discarded"},
+      "channel_id_is_verified_payment_channel_id": false,
+      "physical_id_is_verified_business_event_key": false,
+      "row_values_verified": false,
+      "ingestion_enabled": false
+    },
+    "error_code_translation": {
+      "status": "catalogue_semantics_confirmed_target_population_and_outlet_pending",
+      "table_resource_id": "TAB.payment_hw.ods.payinfo_cms_error_code_msg",
+      "fields": ["code", "code_des", "err_code", "err_msg", "type", "unified_err_key", "status"],
+      "type_semantics": "error_code_provider_not_verified_payment_channel",
+      "unified_err_key_semantics": "reference_to_unified_error_dictionary_primary_key",
+      "target_dictionary_confirmed": false,
+      "mpgs_wp_coverage_verified": false,
+      "business_failure_category_mapping_verified": false,
+      "ingestion_enabled": false
+    },
+    "qr_source_candidate": {
+      "status": "catalogue_fields_confirmed_target_1371_coverage_pending",
+      "table_resource_id": "TAB.hwhd.APP_HWHD.PAY_ORDER",
+      "fields": ["ORDER_NO", "MCH_ID", "MCH_NAME", "TRADE_STATE", "CENTER_ID", "MODIFY_TIME", "MESSAGE_ID"],
+      "center_id_metadata_description": "payment_center_id",
+      "cross_source_key_equivalence_verified": false,
+      "trade_state_enums_verified": false,
+      "upstream_final_status_verified": false,
+      "failure_reason_field_verified": false,
+      "direct_select_permission_verified": false,
+      "ingestion_enabled": false
+    },
+    "prepay_token_not_card_identity": {
+      "status": "name_only_semantics_unconfirmed",
+      "field_resource_id": "FIELD.hwhd.APP_HWHD.PAY_ORDER_PREPAY_PARTITION.TOKENID",
+      "stable_card_identity_verified": false,
+      "ingestion_enabled": false
+    }
+  },
+  "sample_statistics": {
+    "new_business_samples": "not_requested",
+    "null_values": "not_sampled",
+    "zero_values": "not_sampled",
+    "no_records": "not_sampled",
+    "existing_csv_rows_checked_for_allowlisted_json_keys": 36664,
+    "allowlisted_key_matches": 0
+  }
+}

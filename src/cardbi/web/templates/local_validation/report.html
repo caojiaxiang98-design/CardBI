@@ -1,0 +1,7 @@
+{% extends "local_validation/base.html" %}
+{% block content %}
+<section class="page-head"><div><h1>固定八章报告</h1><p>快照 {{ envelope.snapshot_id }}</p></div><a class="button" href="/api/v1/local-validation/reports/{{ envelope.snapshot_id }}/html" download>下载同一快照 HTML</a></section>
+<section class="local-panel"><h2>范围与版本</h2><dl class="local-metadata"><dt>机构日期</dt><dd>{{ envelope.request.window.start }} — {{ envelope.request.window.end }} · {{ envelope.request.institution_ids|join(' / ') }}</dd><dt>范围、对比期与筛选</dt><dd><pre>{{ report_scope|tojson(indent=2) }}</pre></dd><dt>生成时间 UTC</dt><dd>{{ envelope.provenance.generated_at_utc.isoformat() }}</dd><dt>输入 manifest</dt><dd>{{ envelope.model.manifest_sha256 }}</dd><dt>输入版本</dt><dd>{% for receipt in envelope.provenance.receipts %}<p>{{ receipt.input_version_id }}</p>{% endfor %}</dd><dt>指标 / 映射版本</dt><dd>{% for item in envelope.provenance.dependencies %}<p>{{ item.kind }} · {{ item.version }}</p>{% endfor %}</dd></dl><p>币种、覆盖、来源质量、不可用原因及全部指标均在下面的原始冻结 HTML 中。钱包、发卡行、BIN 国家、欺诈关联等缺少证据时保留不可用状态。</p></section>
+<nav class="local-panel local-chapters" aria-label="八章结构">{% for chapter in envelope.model.chapters %}<span data-chapter="{{ chapter.chapter_id }}">{{ chapter.chapter_id }} · {{ chapter.title }}</span>{% endfor %}</nav>
+<iframe class="local-report-frame" title="非正式验证固定八章快照" sandbox="" src="/api/v1/local-validation/reports/{{ envelope.snapshot_id }}/preview" referrerpolicy="no-referrer"></iframe>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}交易与行为观察 · CardBI{% endblock %}
+{% block content %}
+{% if not page.available %}{% include "_unavailable.html" %}{% else %}
+<section class="page-head"><div><h1>交易与脱敏卡组行为观察</h1><p>只用于事后观察和人工核查，不用于自动拦截或识别真实持卡人。</p></div></section>
+{% if not scope %}
+<section class="access-boundary"><div class="lock">锁</div><div><h2>需要明细访问授权</h2><p>当前会话没有服务端签发的机构范围和明细权限。页面不会接收客户端自报角色，也不会降级展示受保护卡组。</p></div></section>
+{% else %}
+<section class="panel"><div class="panel-head"><div><h2>授权范围</h2><p>{{ scope.institution_ids|join('、') }}</p></div><span class="state available">明细已授权</span></div>
+<div class="data-loader" data-transactions="/api/v1/reports/{{ report_id }}/transactions"><p>正在读取已发布快照的受控分页明细…</p></div></section>
+<section class="panel" style="margin-top:22px"><div class="panel-head"><div><h2>脱敏卡组观察</h2><p>按脱敏分组展示充分统计量，不代表唯一物理卡</p></div></div>
+<div class="data-loader" data-card-groups="/api/v1/reports/{{ report_id }}/card-groups"><p>正在读取受控卡组观察…</p></div></section>
+{% endif %}
+<section class="observation-notes">
+  <article><h3>脱敏卡组不是唯一卡</h3><p>BIN6 加后四位可能对应多张实际卡，只能作为受控观察分组。</p></article>
+  <article><h3>规则结果不做自动决策</h3><p>高频、高失败集中和短时间重复尝试仅提示人工复核。</p></article>
+  <article><h3>原始码不猜测含义</h3><p>响应描述缺失时只展示原始响应码，等待批准字典补充。</p></article>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+<section class="section" id="chapter-{{ chapter_number }}" data-chapter="{{ chapter_number }}">
+  <h2>{{ '一二三四五六七八'[(chapter_number - 1)] }}、{{ title }}</h2>
+  {% if chapter_number == 1 %}
+  <div class="kpi-row">{% for label, color in [('消费交易笔数','blue'),('成功交易笔数','green'),('消费成功率','orange'),('成功金额（分币种）','purple')] %}<div class="kpi {{ color }}"><div class="label">{{ label }}</div><div class="value">暂不可用</div><div class="sub">等待已验证的固定快照</div></div>{% endfor %}</div>
+  {% endif %}
+  {% if slots %}<div class="charts-2col">{% for identity, label in slots %}<div><h3>{{ label }}</h3><div id="{{ identity }}" class="chart{% if identity != 'chartDay' %} chart-sm{% endif %}" role="img" aria-label="{{ label }}：分析数据集尚未接入"><p class="empty-chart">暂不可用 · 分析数据集尚未接入</p></div></div>{% endfor %}</div>{% endif %}
+  {% if chapter_number == 1 %}<h3>卡类型 × 原始支付类型</h3><table><caption>成功金额按币种独立展示</caption><thead><tr><th scope="col">卡类型</th><th scope="col">原始支付类型</th><th scope="col">消费交易</th><th scope="col">成功金额 / 币种</th></tr></thead><tbody><tr><td colspan="4">暂不可用 · 等待固定快照，不将支付类型推断为钱包</td></tr></tbody></table>{% endif %}
+  {% if chapter_number == 2 %}<p class="note">历史欺诈追溯、拒付及跨视图关联暂不可用：缺少字段和已验证关联证据。对比期覆盖完整后才可计算。</p>{% endif %}
+  {% if chapter_number == 3 %}<p class="note">3DS 标签等待数据集。Apple Pay / Google Pay 钱包分析需要明确的钱包字段；MADA 识别另需批准的 BIN 字典。不从支付类型推断钱包。</p>{% endif %}
+  {% if chapter_number == 4 %}<p class="note">BIN6 排名不代表国家或发卡行。脱敏卡组不是唯一物理卡；本页不下发卡号、明细或卡组标识。</p>{% endif %}
+  {% if chapter_number == 5 %}<p class="note">发卡行排名、平均金额及时段暂不可用：需要批准的版本化 BIN 字典和匹配覆盖证据。</p>{% endif %}
+  {% if chapter_number == 6 %}<p class="note">仅展示原始响应码；原因分类字典未批准，不猜测失败归因。</p>{% endif %}
+  {% if chapter_number == 7 %}<p class="note">时间按 Asia/Shanghai 作本地解释；金额桶须绑定币种与版本，不能跨币种比较名义金额。</p>{% endif %}
+  {% if chapter_number == 8 %}<table class="conclusion-table"><thead><tr><th scope="col">结论</th><th scope="col">证据与限制</th></tr></thead><tbody><tr><td>暂不可用</td><td>等待后端事实描述及指标引用；不作因果、欺诈或正常业务判断。</td></tr></tbody></table>{% endif %}
+</section>

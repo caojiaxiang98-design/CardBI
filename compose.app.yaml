@@ -1,0 +1,49 @@
+services:
+  cardbi-web:
+    build:
+      context: .
+    image: cardbi:${CARDBI_IMAGE_TAG:?required}
+    command: ["cardbi-web"]
+    env_file: [.env.app]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1770
+    volumes:
+      - cardbi_exports:/var/lib/cardbi/exports
+      - ${CARDBI_PDF_FONT_HOST_PATH:?required}:/opt/cardbi/fonts/approved-cjk.ttf:ro
+    ports:
+      - 127.0.0.1:8080:8080
+    networks: [cardbi_mysql84_network]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/ready',timeout=3)"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 15s
+
+  cardbi-export-worker:
+    image: cardbi:${CARDBI_IMAGE_TAG:?required}
+    command: ["cardbi-export-worker"]
+    env_file: [.env.app]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1770
+    volumes:
+      - cardbi_exports:/var/lib/cardbi/exports
+      - ${CARDBI_PDF_FONT_HOST_PATH:?required}:/opt/cardbi/fonts/approved-cjk.ttf:ro
+    networks: [cardbi_mysql84_network]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+volumes:
+  cardbi_exports:
+    name: cardbi_exports
+
+networks:
+  cardbi_mysql84_network:
+    external: true
+    name: cardbi_mysql84_network

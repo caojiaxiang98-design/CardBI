@@ -1,0 +1,70 @@
+{
+  "name": "CardBI dashboard UI dependencies",
+  "files": [
+    {
+      "file": "tabler.min.css",
+      "package": "@tabler/core",
+      "version": "1.7.3",
+      "license": "MIT",
+      "source_url": "https://registry.npmjs.org/@tabler/core/-/core-1.7.3.tgz",
+      "archive_member": "package/dist/css/tabler.min.css",
+      "archive_integrity": "sha512-9PDS6U69svI987zIpd0AVLF4Gw9Uxfq1aypceVMNxye9Jp4QWYZEtzTL7z60L8qLyVQupHA+ug1AIA8gGAnYRA==",
+      "upstream_sha256": "00601301716c0bd97acbec6c2b6cb98f257d148063ef168aa06f902b1e7d9ea5",
+      "sha256": "4fe0876add7f07cb72abc49ece1cf95aeea077c41e84031949f4a4a94178935f",
+      "bytes": 685967,
+      "modifications": [
+        "Removed unused source map reference."
+      ]
+    },
+    {
+      "file": "tom-select.min.css",
+      "package": "tom-select",
+      "version": "2.6.2",
+      "license": "Apache-2.0",
+      "source_url": "https://registry.npmjs.org/tom-select/-/tom-select-2.6.2.tgz",
+      "archive_member": "package/dist/css/tom-select.bootstrap5.min.css",
+      "archive_integrity": "sha512-eiXIkk82XzzUTOVQDFpy+ZGejuqdTvMukyUyeZBQaKnqW42UoTiTZnrod/eX0rkqJEc4rZY9DZ3zdjV07i29wQ==",
+      "upstream_sha256": "ce467598f8953044ddfc0ff9fd4b7e2f6cced549001737d6b712a14f8b9a6599",
+      "sha256": "03b3fd2695d34ba7a84ce7cbb560e239cfe8b31339be817e4cdd8dbb071c4b88",
+      "bytes": 15606,
+      "modifications": [
+        "Removed unused source map reference."
+      ]
+    },
+    {
+      "file": "tom-select.min.js",
+      "package": "tom-select",
+      "version": "2.6.2",
+      "license": "Apache-2.0",
+      "source_url": "https://registry.npmjs.org/tom-select/-/tom-select-2.6.2.tgz",
+      "archive_member": "package/dist/js/tom-select.complete.min.js",
+      "archive_integrity": "sha512-eiXIkk82XzzUTOVQDFpy+ZGejuqdTvMukyUyeZBQaKnqW42UoTiTZnrod/eX0rkqJEc4rZY9DZ3zdjV07i29wQ==",
+      "upstream_sha256": "8f9d7d3420e938c2c9817818b56df43ea46feae5bf1f5a2e828863c034df0e37",
+      "sha256": "47232d490276d78f3582ff25349485962468876744f0cb501d1ef039c185834c",
+      "bytes": 51753,
+      "modifications": [
+        "Removed unused source map reference."
+      ]
+    },
+    {
+      "file": "tom-select.LICENSE",
+      "package": "tom-select",
+      "version": "2.6.2",
+      "license": "Apache-2.0",
+      "source_url": "https://registry.npmjs.org/tom-select/-/tom-select-2.6.2.tgz",
+      "archive_member": "package/LICENSE",
+      "archive_integrity": "sha512-eiXIkk82XzzUTOVQDFpy+ZGejuqdTvMukyUyeZBQaKnqW42UoTiTZnrod/eX0rkqJEc4rZY9DZ3zdjV07i29wQ==",
+      "upstream_sha256": "f15dc64ea1f373c8af0ee7c020064360497addf335c9c2bcf27c3a6f56a6f0bd",
+      "sha256": "f15dc64ea1f373c8af0ee7c020064360497addf335c9c2bcf27c3a6f56a6f0bd",
+      "bytes": 11350,
+      "modifications": []
+    },
+    {
+      "file": "tabler.LICENSE",
+      "source_url": "https://raw.githubusercontent.com/tabler/tabler/dev/LICENSE",
+      "git_blob_sha": "aa69649cde83c2d6517ec2498a9c10f5bb3bf54c",
+      "sha256": "4f88a82d13be3c5c63a12c5631eae914aa4381b6dc17641bf1ab85f3f8f6c8a5",
+      "bytes": 1090
+    }
+  ]
+}

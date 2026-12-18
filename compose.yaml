@@ -1,0 +1,40 @@
+services:
+  cardbi-mysql-84:
+    container_name: cardbi-mysql-84
+    image: mysql:8.4
+    command:
+      - mysqld
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_as_cs
+      - --sql-mode=STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ZERO_DATE,NO_ZERO_IN_DATE,NO_ENGINE_SUBSTITUTION
+    environment:
+      MYSQL_ROOT_PASSWORD: ${CARDBI_MYSQL_ROOT_PASSWORD:?required}
+      CARDBI_MYSQL_ROOT_PASSWORD: ${CARDBI_MYSQL_ROOT_PASSWORD:?required}
+      CARDBI_MYSQL_MIGRATION_PASSWORD: ${CARDBI_MYSQL_MIGRATION_PASSWORD:?required}
+      CARDBI_MYSQL_INGESTION_PASSWORD: ${CARDBI_MYSQL_INGESTION_PASSWORD:?required}
+      CARDBI_MYSQL_COLLECTOR_PASSWORD: ${CARDBI_MYSQL_COLLECTOR_PASSWORD:?required}
+      CARDBI_MYSQL_OPERATOR_PASSWORD: ${CARDBI_MYSQL_OPERATOR_PASSWORD:?required}
+      CARDBI_MYSQL_API_READ_PASSWORD: ${CARDBI_MYSQL_API_READ_PASSWORD:?required}
+      CARDBI_MYSQL_TEST_PASSWORD: ${CARDBI_MYSQL_TEST_PASSWORD:?required}
+    ports:
+      - 127.0.0.1:3307:3306
+    volumes:
+      - cardbi_mysql84_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+      - ./docker/mysql/post-migration:/cardbi-post-migration:ro
+    networks:
+      - cardbi_mysql84_network
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping --host=127.0.0.1 --user=root --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  cardbi_mysql84_data:
+    name: cardbi_mysql84_data
+
+networks:
+  cardbi_mysql84_network:
+    name: cardbi_mysql84_network

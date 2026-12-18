@@ -1,0 +1,11 @@
+{
+  "fixtureProvenance": "Synthetic contract data; not retained evidence from the deleted 2026-10-13 probe",
+  "ok": true,
+  "data": {
+    "outputPath": "SYNTHETIC_HELD_OUTPUT",
+    "rowCount": 7
+  },
+  "meta": {
+    "totalRows": 7
+  }
+}

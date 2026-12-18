@@ -1,0 +1,5 @@
+interface:
+  display_name: "CardBI Development"
+  short_description: "Keep CardBI architecture, metrics, code, and security consistent"
+  brand_color: "#1E88E5"
+  default_prompt: "Use $cardbi-development to implement or review this CardBI change without violating project architecture and data contracts."

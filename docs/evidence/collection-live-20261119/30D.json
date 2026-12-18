@@ -1,0 +1,3225 @@
+{
+  "reconciliation": {
+    "label": "30D",
+    "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+    "start": "2026-09-01",
+    "end": "2026-09-30",
+    "elapsed_seconds": 360,
+    "posts": 1,
+    "console_errors": [],
+    "progress": {
+      "total": 30,
+      "queued": 0,
+      "running": 0,
+      "completed": 29,
+      "no_records": 0,
+      "failed": 1,
+      "needs_review": 0
+    },
+    "rows": 440,
+    "amounts": {
+      "TRY": "787269.73"
+    },
+    "days": [
+      {
+        "day": "2026-09-01",
+        "status": "committed",
+        "batch_id": 55,
+        "source_rows": 56,
+        "file_rows": 56,
+        "unique_rows": 56,
+        "database_rows": 56
+      },
+      {
+        "day": "2026-09-02",
+        "status": "committed",
+        "batch_id": 56,
+        "source_rows": 29,
+        "file_rows": 29,
+        "unique_rows": 29,
+        "database_rows": 29
+      },
+      {
+        "day": "2026-09-03",
+        "status": "committed",
+        "batch_id": 57,
+        "source_rows": 35,
+        "file_rows": 35,
+        "unique_rows": 35,
+        "database_rows": 35
+      },
+      {
+        "day": "2026-09-04",
+        "status": "committed",
+        "batch_id": 58,
+        "source_rows": 15,
+        "file_rows": 15,
+        "unique_rows": 15,
+        "database_rows": 15
+      },
+      {
+        "day": "2026-09-05",
+        "status": "committed",
+        "batch_id": 59,
+        "source_rows": 20,
+        "file_rows": 20,
+        "unique_rows": 20,
+        "database_rows": 20
+      },
+      {
+        "day": "2026-09-06",
+        "status": "committed",
+        "batch_id": 60,
+        "source_rows": 13,
+        "file_rows": 13,
+        "unique_rows": 13,
+        "database_rows": 13
+      },
+      {
+        "day": "2026-09-07",
+        "status": "committed",
+        "batch_id": 61,
+        "source_rows": 11,
+        "file_rows": 11,
+        "unique_rows": 11,
+        "database_rows": 11
+      },
+      {
+        "day": "2026-09-08",
+        "status": "committed",
+        "batch_id": 62,
+        "source_rows": 17,
+        "file_rows": 17,
+        "unique_rows": 17,
+        "database_rows": 17
+      },
+      {
+        "day": "2026-09-09",
+        "status": "committed",
+        "batch_id": 63,
+        "source_rows": 4,
+        "file_rows": 4,
+        "unique_rows": 4,
+        "database_rows": 4
+      },
+      {
+        "day": "2026-09-10",
+        "status": "committed",
+        "batch_id": 64,
+        "source_rows": 6,
+        "file_rows": 6,
+        "unique_rows": 6,
+        "database_rows": 6
+      },
+      {
+        "day": "2026-09-11",
+        "status": "committed",
+        "batch_id": 65,
+        "source_rows": 7,
+        "file_rows": 7,
+        "unique_rows": 7,
+        "database_rows": 7
+      },
+      {
+        "day": "2026-09-12",
+        "status": "committed",
+        "batch_id": 66,
+        "source_rows": 8,
+        "file_rows": 8,
+        "unique_rows": 8,
+        "database_rows": 8
+      },
+      {
+        "day": "2026-09-13",
+        "status": "committed",
+        "batch_id": 67,
+        "source_rows": 14,
+        "file_rows": 14,
+        "unique_rows": 14,
+        "database_rows": 14
+      },
+      {
+        "day": "2026-09-14",
+        "status": "committed",
+        "batch_id": 68,
+        "source_rows": 10,
+        "file_rows": 10,
+        "unique_rows": 10,
+        "database_rows": 10
+      },
+      {
+        "day": "2026-09-15",
+        "status": "committed",
+        "batch_id": 69,
+        "source_rows": 5,
+        "file_rows": 5,
+        "unique_rows": 5,
+        "database_rows": 5
+      },
+      {
+        "day": "2026-09-16",
+        "status": "committed",
+        "batch_id": 70,
+        "source_rows": 15,
+        "file_rows": 15,
+        "unique_rows": 15,
+        "database_rows": 15
+      },
+      {
+        "day": "2026-09-17",
+        "status": "committed",
+        "batch_id": 71,
+        "source_rows": 19,
+        "file_rows": 19,
+        "unique_rows": 19,
+        "database_rows": 19
+      },
+      {
+        "day": "2026-09-18",
+        "status": "committed",
+        "batch_id": 72,
+        "source_rows": 19,
+        "file_rows": 19,
+        "unique_rows": 19,
+        "database_rows": 19
+      },
+      {
+        "day": "2026-09-19",
+        "status": "committed",
+        "batch_id": 73,
+        "source_rows": 6,
+        "file_rows": 6,
+        "unique_rows": 6,
+        "database_rows": 6
+      },
+      {
+        "day": "2026-09-20",
+        "status": "committed",
+        "batch_id": 74,
+        "source_rows": 9,
+        "file_rows": 9,
+        "unique_rows": 9,
+        "database_rows": 9
+      },
+      {
+        "day": "2026-09-21",
+        "status": "committed",
+        "batch_id": 75,
+        "source_rows": 16,
+        "file_rows": 16,
+        "unique_rows": 16,
+        "database_rows": 16
+      },
+      {
+        "day": "2026-09-22",
+        "status": "committed",
+        "batch_id": 76,
+        "source_rows": 19,
+        "file_rows": 19,
+        "unique_rows": 19,
+        "database_rows": 19
+      },
+      {
+        "day": "2026-09-23",
+        "status": "committed",
+        "batch_id": 77,
+        "source_rows": 8,
+        "file_rows": 8,
+        "unique_rows": 8,
+        "database_rows": 8
+      },
+      {
+        "day": "2026-09-24",
+        "status": "committed",
+        "batch_id": 78,
+        "source_rows": 20,
+        "file_rows": 20,
+        "unique_rows": 20,
+        "database_rows": 20
+      },
+      {
+        "day": "2026-09-25",
+        "status": "committed",
+        "batch_id": 79,
+        "source_rows": 9,
+        "file_rows": 9,
+        "unique_rows": 9,
+        "database_rows": 9
+      },
+      {
+        "day": "2026-09-26",
+        "status": "committed",
+        "batch_id": 80,
+        "source_rows": 16,
+        "file_rows": 16,
+        "unique_rows": 16,
+        "database_rows": 16
+      },
+      {
+        "day": "2026-09-27",
+        "status": "committed",
+        "batch_id": 81,
+        "source_rows": 15,
+        "file_rows": 15,
+        "unique_rows": 15,
+        "database_rows": 15
+      },
+      {
+        "day": "2026-09-28",
+        "status": "committed",
+        "batch_id": 82,
+        "source_rows": 12,
+        "file_rows": 12,
+        "unique_rows": 12,
+        "database_rows": 12
+      },
+      {
+        "day": "2026-09-29",
+        "status": "committed",
+        "batch_id": 83,
+        "source_rows": 7,
+        "file_rows": 7,
+        "unique_rows": 7,
+        "database_rows": 7
+      }
+    ],
+    "null_counts": {
+      "currency": 0,
+      "card_type": 0,
+      "channel_id": 0,
+      "tip_amount": 0,
+      "trade_hour": 0,
+      "trade_type": 0,
+      "vat_amount": 0,
+      "merchant_id": 0,
+      "channel_name": 0,
+      "trade_amount": 0,
+      "trade_status": 0,
+      "business_date": 0,
+      "merchant_name": 0,
+      "institution_id": 0,
+      "trade_scenario": 0,
+      "payment_type_id": 0,
+      "system_trace_no": 0,
+      "institution_name": 0,
+      "surcharge_amount": 0,
+      "reversal_flag_raw": 0,
+      "trade_time_source": 0,
+      "merchandise_amount": 0,
+      "payment_channel_id": 0,
+      "risk_response_code": 440,
+      "source_status_code": 0,
+      "system_reference_no": 0,
+      "channel_product_type": 0,
+      "payment_channel_name": 0,
+      "third_party_order_no": 124,
+      "acquirer_reference_no": 440,
+      "payment_response_code": 2,
+      "retrieval_reference_no": 440,
+      "withholding_tax_amount": 0,
+      "upstream_card_processor": 0,
+      "risk_response_description": 440,
+      "original_system_reference_no": 438,
+      "payment_response_description": 2
+    },
+    "zero_counts": {
+      "tip_amount": 440,
+      "vat_amount": 440,
+      "trade_amount": 0,
+      "surcharge_amount": 440,
+      "merchandise_amount": 0,
+      "withholding_tax_amount": 440
+    }
+  },
+  "execution": {
+    "label": "30D",
+    "start": "2026-09-01",
+    "end": "2026-09-30",
+    "submitted": {
+      "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+      "planned_units": 30
+    },
+    "http": 202,
+    "postCount": 1,
+    "browserPlugin": "not available",
+    "consoleErrors": [],
+    "observations": [
+      {
+        "elapsedSeconds": 0,
+        "progress": {
+          "total": 30,
+          "queued": 30,
+          "running": 0,
+          "completed": 0,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 2,
+        "progress": {
+          "total": 30,
+          "queued": 29,
+          "running": 1,
+          "completed": 0,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 10,
+        "progress": {
+          "total": 30,
+          "queued": 28,
+          "running": 1,
+          "completed": 1,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 21,
+        "progress": {
+          "total": 30,
+          "queued": 27,
+          "running": 1,
+          "completed": 2,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 33,
+        "progress": {
+          "total": 30,
+          "queued": 26,
+          "running": 1,
+          "completed": 3,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 43,
+        "progress": {
+          "total": 30,
+          "queued": 25,
+          "running": 1,
+          "completed": 4,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 53,
+        "progress": {
+          "total": 30,
+          "queued": 24,
+          "running": 1,
+          "completed": 5,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 63,
+        "progress": {
+          "total": 30,
+          "queued": 23,
+          "running": 1,
+          "completed": 6,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 76,
+        "progress": {
+          "total": 30,
+          "queued": 22,
+          "running": 1,
+          "completed": 7,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 98,
+        "progress": {
+          "total": 30,
+          "queued": 21,
+          "running": 1,
+          "completed": 8,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 121,
+        "progress": {
+          "total": 30,
+          "queued": 20,
+          "running": 1,
+          "completed": 9,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 133,
+        "progress": {
+          "total": 30,
+          "queued": 19,
+          "running": 1,
+          "completed": 10,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 144,
+        "progress": {
+          "total": 30,
+          "queued": 18,
+          "running": 1,
+          "completed": 11,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 156,
+        "progress": {
+          "total": 30,
+          "queued": 17,
+          "running": 1,
+          "completed": 12,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 170,
+        "progress": {
+          "total": 30,
+          "queued": 16,
+          "running": 1,
+          "completed": 13,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 188,
+        "progress": {
+          "total": 30,
+          "queued": 15,
+          "running": 1,
+          "completed": 14,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 200,
+        "progress": {
+          "total": 30,
+          "queued": 14,
+          "running": 1,
+          "completed": 15,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 209,
+        "progress": {
+          "total": 30,
+          "queued": 13,
+          "running": 1,
+          "completed": 16,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 219,
+        "progress": {
+          "total": 30,
+          "queued": 13,
+          "running": 0,
+          "completed": 17,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 221,
+        "progress": {
+          "total": 30,
+          "queued": 12,
+          "running": 1,
+          "completed": 17,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 229,
+        "progress": {
+          "total": 30,
+          "queued": 11,
+          "running": 1,
+          "completed": 18,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 239,
+        "progress": {
+          "total": 30,
+          "queued": 10,
+          "running": 1,
+          "completed": 19,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 249,
+        "progress": {
+          "total": 30,
+          "queued": 9,
+          "running": 1,
+          "completed": 20,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 266,
+        "progress": {
+          "total": 30,
+          "queued": 8,
+          "running": 1,
+          "completed": 21,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 276,
+        "progress": {
+          "total": 30,
+          "queued": 7,
+          "running": 1,
+          "completed": 22,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 286,
+        "progress": {
+          "total": 30,
+          "queued": 6,
+          "running": 1,
+          "completed": 23,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 298,
+        "progress": {
+          "total": 30,
+          "queued": 5,
+          "running": 1,
+          "completed": 24,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 308,
+        "progress": {
+          "total": 30,
+          "queued": 4,
+          "running": 1,
+          "completed": 25,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 320,
+        "progress": {
+          "total": 30,
+          "queued": 3,
+          "running": 1,
+          "completed": 26,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 331,
+        "progress": {
+          "total": 30,
+          "queued": 2,
+          "running": 1,
+          "completed": 27,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 343,
+        "progress": {
+          "total": 30,
+          "queued": 1,
+          "running": 1,
+          "completed": 28,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 356,
+        "progress": {
+          "total": 30,
+          "queued": 0,
+          "running": 1,
+          "completed": 29,
+          "no_records": 0,
+          "failed": 0,
+          "needs_review": 0
+        }
+      },
+      {
+        "elapsedSeconds": 360,
+        "progress": {
+          "total": 30,
+          "queued": 0,
+          "running": 0,
+          "completed": 29,
+          "no_records": 0,
+          "failed": 1,
+          "needs_review": 0
+        }
+      }
+    ],
+    "job": {
+      "id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+      "start_date": "2026-09-01",
+      "end_date": "2026-09-30",
+      "config_digest": "dcba250c723d06874ecc8acc2836297ee1cffe8e8bdbdf008bb09da7545985fe",
+      "request_digest": "1dff965c6d80469101718cf3180a85ed7b3d879be1d11df83e22382e9d7f07a9",
+      "created_at": "2026-11-19T02:48:25",
+      "retry_of": null,
+      "units": [
+        {
+          "id": "f556ae799b4b458db0616904bc419ec6",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 0,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-01",
+            "start_date": "2026-09-01",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-01",
+                "sha256": "265bcaf78cc2614b6bb7c77064003924e53f861a151f215610c958c6f248e0e1",
+                "status": "committed",
+                "batch_id": 55,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 56,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 35,
+                  "acquirer_reference_no": 56,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 56,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 56,
+                  "original_system_reference_no": 54,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 56,
+                "source_rows": 56,
+                "zero_counts": {
+                  "tip_amount": 56,
+                  "vat_amount": 56,
+                  "trade_amount": 0,
+                  "surcharge_amount": 56,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 56
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-aeb658da83644b90a484419935f0cedc",
+                "database_rows": 56,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 56,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:48:35"
+        },
+        {
+          "id": "fe229f4d99274ed98b66ea45e342c0f9",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 1,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-02",
+            "start_date": "2026-09-02",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-02",
+                "sha256": "c8a3ac0068942a155e4831f52a6f764d7ca4a80a2ad529794c1b2491e119f0d5",
+                "status": "committed",
+                "batch_id": 56,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 29,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 2,
+                  "acquirer_reference_no": 29,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 29,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 29,
+                  "original_system_reference_no": 29,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 29,
+                "source_rows": 29,
+                "zero_counts": {
+                  "tip_amount": 29,
+                  "vat_amount": 29,
+                  "trade_amount": 0,
+                  "surcharge_amount": 29,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 29
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-518ba5177a024519bcde0a467ebafcd0",
+                "database_rows": 29,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 29,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:48:45"
+        },
+        {
+          "id": "daa01b2d682f4fc2b60a6add3bf5f3e3",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 2,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-03",
+            "start_date": "2026-09-03",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-03",
+                "sha256": "238e576d571e8a1e9425a299035d5f9ab50c2b3a974a803fc9b3e65011b67df0",
+                "status": "committed",
+                "batch_id": 57,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 35,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 9,
+                  "acquirer_reference_no": 35,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 35,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 35,
+                  "original_system_reference_no": 35,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 35,
+                "source_rows": 35,
+                "zero_counts": {
+                  "tip_amount": 35,
+                  "vat_amount": 35,
+                  "trade_amount": 0,
+                  "surcharge_amount": 35,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 35
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-08bef422e4794862afbf7f398c5adf7f",
+                "database_rows": 35,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 35,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:48:56"
+        },
+        {
+          "id": "9eb053c86a564f7d8bc1dd74f896b1db",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 3,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-04",
+            "start_date": "2026-09-04",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-04",
+                "sha256": "cb60a11f65f5341a56cb006d58eaf1efa745deef983d1f3cf5ed4039bbeb002b",
+                "status": "committed",
+                "batch_id": 58,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 15,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 5,
+                  "acquirer_reference_no": 15,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 15,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 15,
+                  "original_system_reference_no": 15,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 15,
+                "source_rows": 15,
+                "zero_counts": {
+                  "tip_amount": 15,
+                  "vat_amount": 15,
+                  "trade_amount": 0,
+                  "surcharge_amount": 15,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 15
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-f189713cf46a4cc8be247865573d5a29",
+                "database_rows": 15,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 15,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:49:06"
+        },
+        {
+          "id": "0e9a99813b8141e994e926b4c7980cb6",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 4,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-05",
+            "start_date": "2026-09-05",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-05",
+                "sha256": "a78b7762e6d5bf1de3637015bdf4ee5e1d12d44e24ec765c25a2dccc0fbcc43e",
+                "status": "committed",
+                "batch_id": 59,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 20,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 9,
+                  "acquirer_reference_no": 20,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 20,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 20,
+                  "original_system_reference_no": 20,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 20,
+                "source_rows": 20,
+                "zero_counts": {
+                  "tip_amount": 20,
+                  "vat_amount": 20,
+                  "trade_amount": 0,
+                  "surcharge_amount": 20,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 20
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-47ab30a966a84796b1f0acda13cd4728",
+                "database_rows": 20,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 20,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:49:17"
+        },
+        {
+          "id": "a27c0b86698946e48cacc926c7dff0c3",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 5,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-06",
+            "start_date": "2026-09-06",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-06",
+                "sha256": "0b8ecb684eec402b81954daf2d62d70ed5c8556b484498a178dd984988576ab1",
+                "status": "committed",
+                "batch_id": 60,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 13,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 9,
+                  "acquirer_reference_no": 13,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 13,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 13,
+                  "original_system_reference_no": 13,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 13,
+                "source_rows": 13,
+                "zero_counts": {
+                  "tip_amount": 13,
+                  "vat_amount": 13,
+                  "trade_amount": 0,
+                  "surcharge_amount": 13,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 13
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-c03daa490eeb4f809d398b8c7633c784",
+                "database_rows": 13,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 13,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:49:27"
+        },
+        {
+          "id": "54c79dcd13304f02bd3468f0aae7b352",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 6,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-07",
+            "start_date": "2026-09-07",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-07",
+                "sha256": "62a2a47acdfe3ca6db916b751430a43b2377bbe4f3be231a3d7f96e6246df639",
+                "status": "committed",
+                "batch_id": 61,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 11,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 4,
+                  "acquirer_reference_no": 11,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 11,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 11,
+                  "original_system_reference_no": 11,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 11,
+                "source_rows": 11,
+                "zero_counts": {
+                  "tip_amount": 11,
+                  "vat_amount": 11,
+                  "trade_amount": 0,
+                  "surcharge_amount": 11,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 11
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-94b9cbaf8438456e99cf06701303c4ca",
+                "database_rows": 11,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 11,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:49:38"
+        },
+        {
+          "id": "8aaf6c9e74d84a97b3041d9090f4a8a4",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 7,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-08",
+            "start_date": "2026-09-08",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-08",
+                "sha256": "8ae36596ee8d73c7aab7c9345f348897939f42bf8dd686f2398ff662f568c931",
+                "status": "committed",
+                "batch_id": 62,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 17,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 9,
+                  "acquirer_reference_no": 17,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 17,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 17,
+                  "original_system_reference_no": 17,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 17,
+                "source_rows": 17,
+                "zero_counts": {
+                  "tip_amount": 17,
+                  "vat_amount": 17,
+                  "trade_amount": 0,
+                  "surcharge_amount": 17,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 17
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-fcb486e5c85448938ff93da349d1482d",
+                "database_rows": 17,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 17,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:50:02"
+        },
+        {
+          "id": "f49630bba7ed40fcb87f1ef9464b8d2a",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 8,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-09",
+            "start_date": "2026-09-09",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-09",
+                "sha256": "95bea70bd7fc56c185e736a90dfb1d71651f3c6d86610fc193174508d1e4c731",
+                "status": "committed",
+                "batch_id": 63,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 4,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 4,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 4,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 4,
+                  "original_system_reference_no": 4,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 4,
+                "source_rows": 4,
+                "zero_counts": {
+                  "tip_amount": 4,
+                  "vat_amount": 4,
+                  "trade_amount": 0,
+                  "surcharge_amount": 4,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 4
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-986c2f02a6334dbdb91d3c715b407111",
+                "database_rows": 4,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 4,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:50:25"
+        },
+        {
+          "id": "1203962b963f4a7b9caff45060e1d762",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 9,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-10",
+            "start_date": "2026-09-10",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-10",
+                "sha256": "cab54a63393dd3859684e9df4e5f6f4be2357b01698cd12d2e4bbeb228e76865",
+                "status": "committed",
+                "batch_id": 64,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 6,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 1,
+                  "acquirer_reference_no": 6,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 6,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 6,
+                  "original_system_reference_no": 6,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 6,
+                "source_rows": 6,
+                "zero_counts": {
+                  "tip_amount": 6,
+                  "vat_amount": 6,
+                  "trade_amount": 0,
+                  "surcharge_amount": 6,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 6
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-f54f38034f0841048110dfbc22a334a1",
+                "database_rows": 6,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 6,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:50:37"
+        },
+        {
+          "id": "3153fbcc75d84763866c344b3fb8aa26",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 10,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-11",
+            "start_date": "2026-09-11",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-11",
+                "sha256": "79e66a1e09a6912563c80a296cb4a4d932f8c311c07d95abce669b6a6d53465e",
+                "status": "committed",
+                "batch_id": 65,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 7,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 3,
+                  "acquirer_reference_no": 7,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 7,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 7,
+                  "original_system_reference_no": 7,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 7,
+                "source_rows": 7,
+                "zero_counts": {
+                  "tip_amount": 7,
+                  "vat_amount": 7,
+                  "trade_amount": 0,
+                  "surcharge_amount": 7,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 7
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-662b26f313d3435c9ef9bde0c577a781",
+                "database_rows": 7,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 7,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:50:48"
+        },
+        {
+          "id": "5db42245b3184f8cb20221c7556abda5",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 11,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-12",
+            "start_date": "2026-09-12",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-12",
+                "sha256": "04bdb7547c2eb209cfbc4aef86531950934af8350a5d649e79efd5aa9b2023ad",
+                "status": "committed",
+                "batch_id": 66,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 8,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 1,
+                  "acquirer_reference_no": 8,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 8,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 8,
+                  "original_system_reference_no": 8,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 8,
+                "source_rows": 8,
+                "zero_counts": {
+                  "tip_amount": 8,
+                  "vat_amount": 8,
+                  "trade_amount": 0,
+                  "surcharge_amount": 8,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 8
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-335dae3a1f7242039273e5d8540a80b0",
+                "database_rows": 8,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 8,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:50:59"
+        },
+        {
+          "id": "13c4ced790b44676a3cbf307643bfde2",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 12,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-13",
+            "start_date": "2026-09-13",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-13",
+                "sha256": "5274147b332b622b3b31c3dd8093c15881864ebe83854be50d461bb1f72f11ff",
+                "status": "committed",
+                "batch_id": 67,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 14,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 12,
+                  "acquirer_reference_no": 14,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 14,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 14,
+                  "original_system_reference_no": 14,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 14,
+                "source_rows": 14,
+                "zero_counts": {
+                  "tip_amount": 14,
+                  "vat_amount": 14,
+                  "trade_amount": 0,
+                  "surcharge_amount": 14,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 14
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-6bae35dfed3d4a34893509cfc674c12f",
+                "database_rows": 14,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 14,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:51:13"
+        },
+        {
+          "id": "8e52004704264f30b726be2a3d044fdb",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 13,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-14",
+            "start_date": "2026-09-14",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-14",
+                "sha256": "b6cece27e635e3dfe71fa9d040675d6578a4b895f8c19e0fd2b00b4951bc49dc",
+                "status": "committed",
+                "batch_id": 68,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 10,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 1,
+                  "acquirer_reference_no": 10,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 10,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 10,
+                  "original_system_reference_no": 10,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 10,
+                "source_rows": 10,
+                "zero_counts": {
+                  "tip_amount": 10,
+                  "vat_amount": 10,
+                  "trade_amount": 0,
+                  "surcharge_amount": 10,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 10
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-8778d5086d784bf580fee2eeaa15f95d",
+                "database_rows": 10,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 10,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:51:32"
+        },
+        {
+          "id": "b3cbc8d5c4c847efbccc58afd9ada44f",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 14,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-15",
+            "start_date": "2026-09-15",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-15",
+                "sha256": "0636f9fe4611e9591526fd05f5622ee9bc78a91f69494e45787f9b749059d3f1",
+                "status": "committed",
+                "batch_id": 69,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 5,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 5,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 5,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 5,
+                  "original_system_reference_no": 5,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 5,
+                "source_rows": 5,
+                "zero_counts": {
+                  "tip_amount": 5,
+                  "vat_amount": 5,
+                  "trade_amount": 0,
+                  "surcharge_amount": 5,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 5
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-8244715022234009a7bcddf998c68e81",
+                "database_rows": 5,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 5,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:51:43"
+        },
+        {
+          "id": "39d0cccfdde64c37a16670514e18493f",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 15,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-16",
+            "start_date": "2026-09-16",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-16",
+                "sha256": "0e7b06956be4b54570c497959fca5e9339bfa869b70f76b2c6cb365e31290324",
+                "status": "committed",
+                "batch_id": 70,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 15,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 2,
+                  "acquirer_reference_no": 15,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 15,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 15,
+                  "original_system_reference_no": 15,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 15,
+                "source_rows": 15,
+                "zero_counts": {
+                  "tip_amount": 15,
+                  "vat_amount": 15,
+                  "trade_amount": 0,
+                  "surcharge_amount": 15,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 15
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-8a6b77c0301742f7a4424ee8b88ff296",
+                "database_rows": 15,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 15,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:51:53"
+        },
+        {
+          "id": "155ff7a1faf64005b494e419ce079d39",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 16,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-17",
+            "start_date": "2026-09-17",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-17",
+                "sha256": "5566524e642bfef970b61bdd5b39aab0abe2ec38acd9da8684d24822729a6d46",
+                "status": "committed",
+                "batch_id": 71,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 19,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 4,
+                  "acquirer_reference_no": 19,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 19,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 19,
+                  "original_system_reference_no": 19,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 19,
+                "source_rows": 19,
+                "zero_counts": {
+                  "tip_amount": 19,
+                  "vat_amount": 19,
+                  "trade_amount": 0,
+                  "surcharge_amount": 19,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 19
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-181075b4ce1042b99ccc4d11f83c3319",
+                "database_rows": 19,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 19,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:52:03"
+        },
+        {
+          "id": "e2ef10c521bb47ed888838d6a9b34626",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 17,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-18",
+            "start_date": "2026-09-18",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-18",
+                "sha256": "6ce9b1457a1c63acee34e9acea52e5fc51d4c9f21bf5434abe528d4673d59d93",
+                "status": "committed",
+                "batch_id": 72,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 19,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 7,
+                  "acquirer_reference_no": 19,
+                  "payment_response_code": 2,
+                  "retrieval_reference_no": 19,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 19,
+                  "original_system_reference_no": 19,
+                  "payment_response_description": 2
+                },
+                "scoped_rows": 19,
+                "source_rows": 19,
+                "zero_counts": {
+                  "tip_amount": 19,
+                  "vat_amount": 19,
+                  "trade_amount": 0,
+                  "surcharge_amount": 19,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 19
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-a6c2821b57f44ed1b21ab35bdebbd4a9",
+                "database_rows": 19,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 19,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:52:13"
+        },
+        {
+          "id": "f61a97adbbee4a32a1ece71089b3229e",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 18,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-19",
+            "start_date": "2026-09-19",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-19",
+                "sha256": "f933deca9d3e816dffaa5de2e112ad85100e87594896fc1ccfe92a6e8d1790c1",
+                "status": "committed",
+                "batch_id": 73,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 6,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 2,
+                  "acquirer_reference_no": 6,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 6,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 6,
+                  "original_system_reference_no": 6,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 6,
+                "source_rows": 6,
+                "zero_counts": {
+                  "tip_amount": 6,
+                  "vat_amount": 6,
+                  "trade_amount": 0,
+                  "surcharge_amount": 6,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 6
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-a93238536368454e946ffc1e42a9e763",
+                "database_rows": 6,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 6,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:52:23"
+        },
+        {
+          "id": "39d2414cade943c5831c99ca6cd319e2",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 19,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-20",
+            "start_date": "2026-09-20",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-20",
+                "sha256": "42e12bd740ba3aa778736417b9e1710ebd2d36db5e94df20e8163c72c71b262c",
+                "status": "committed",
+                "batch_id": 74,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 9,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 9,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 9,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 9,
+                  "original_system_reference_no": 9,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 9,
+                "source_rows": 9,
+                "zero_counts": {
+                  "tip_amount": 9,
+                  "vat_amount": 9,
+                  "trade_amount": 0,
+                  "surcharge_amount": 9,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 9
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-f4099e90fbb7427bb77235da81e00730",
+                "database_rows": 9,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 9,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:52:34"
+        },
+        {
+          "id": "7c9493d2d03c486cae62adf2d63c4d0e",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 20,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-21",
+            "start_date": "2026-09-21",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-21",
+                "sha256": "bf95e285151643d6491927f6dd02d661bd3e2849719abb087c8282c735e02c37",
+                "status": "committed",
+                "batch_id": 75,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 16,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 16,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 16,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 16,
+                  "original_system_reference_no": 16,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 16,
+                "source_rows": 16,
+                "zero_counts": {
+                  "tip_amount": 16,
+                  "vat_amount": 16,
+                  "trade_amount": 0,
+                  "surcharge_amount": 16,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 16
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-a234efd232f74b7d9681807d10321a26",
+                "database_rows": 16,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 16,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:52:49"
+        },
+        {
+          "id": "9a2fce7bb5284cb5a3b5aedb1d245556",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 21,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-22",
+            "start_date": "2026-09-22",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-22",
+                "sha256": "b4c4543c4e3b0a7d954b9c73980a072a6ee41e51bee269f81386eeb2bbda7ea0",
+                "status": "committed",
+                "batch_id": 76,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 19,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 1,
+                  "acquirer_reference_no": 19,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 19,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 19,
+                  "original_system_reference_no": 19,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 19,
+                "source_rows": 19,
+                "zero_counts": {
+                  "tip_amount": 19,
+                  "vat_amount": 19,
+                  "trade_amount": 0,
+                  "surcharge_amount": 19,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 19
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-dc7a2ce3cde64c7e9ba514fc905e1026",
+                "database_rows": 19,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 19,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:52:59"
+        },
+        {
+          "id": "f39fc121ed784785a137e9cfc84bddfe",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 22,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-23",
+            "start_date": "2026-09-23",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-23",
+                "sha256": "3609b97fa95b6c893fb61bba9df1bf189c814989f4d6d28f65a7b93025d25622",
+                "status": "committed",
+                "batch_id": 77,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 8,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 1,
+                  "acquirer_reference_no": 8,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 8,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 8,
+                  "original_system_reference_no": 8,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 8,
+                "source_rows": 8,
+                "zero_counts": {
+                  "tip_amount": 8,
+                  "vat_amount": 8,
+                  "trade_amount": 0,
+                  "surcharge_amount": 8,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 8
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-d101b773fa2f444a90515b206be02494",
+                "database_rows": 8,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 8,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:53:09"
+        },
+        {
+          "id": "c59c98e012db4c2da4b5b6d0e9ad9e3d",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 23,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-24",
+            "start_date": "2026-09-24",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-24",
+                "sha256": "f7705f8aee76a93c5ecebd52cdb2315ef3ec42eee624f6c759392eb27d1c396f",
+                "status": "committed",
+                "batch_id": 78,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 20,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 5,
+                  "acquirer_reference_no": 20,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 20,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 20,
+                  "original_system_reference_no": 20,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 20,
+                "source_rows": 20,
+                "zero_counts": {
+                  "tip_amount": 20,
+                  "vat_amount": 20,
+                  "trade_amount": 0,
+                  "surcharge_amount": 20,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 20
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-d47c7ef7f14a4077a2d67e8c7f8e13ac",
+                "database_rows": 20,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 20,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:53:21"
+        },
+        {
+          "id": "2377b19802a1413a847bd6997654a28e",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 24,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-25",
+            "start_date": "2026-09-25",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-25",
+                "sha256": "b32bdbee0345a42010f4c06e5c1d3bd640d5127a167a5306696b9dbcebfa877e",
+                "status": "committed",
+                "batch_id": 79,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 9,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 9,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 9,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 9,
+                  "original_system_reference_no": 9,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 9,
+                "source_rows": 9,
+                "zero_counts": {
+                  "tip_amount": 9,
+                  "vat_amount": 9,
+                  "trade_amount": 0,
+                  "surcharge_amount": 9,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 9
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-f46091c5c3b444fbbee7fd8b589f08f7",
+                "database_rows": 9,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 9,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:53:32"
+        },
+        {
+          "id": "08d411fa5a094eec920732bd2f2ac1b5",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 25,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-26",
+            "start_date": "2026-09-26",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-26",
+                "sha256": "32f9e41315dc1c509a7bbcb0f5e611c12320df0406631f181b60dde911837dbe",
+                "status": "committed",
+                "batch_id": 80,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 16,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 16,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 16,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 16,
+                  "original_system_reference_no": 16,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 16,
+                "source_rows": 16,
+                "zero_counts": {
+                  "tip_amount": 16,
+                  "vat_amount": 16,
+                  "trade_amount": 0,
+                  "surcharge_amount": 16,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 16
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-a6abd46e9eda4f36b6be10f3e11c20a4",
+                "database_rows": 16,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 16,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:53:43"
+        },
+        {
+          "id": "41cfeb6fa7f44415aaa9b3cd2d2443eb",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 26,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-27",
+            "start_date": "2026-09-27",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-27",
+                "sha256": "f4aa852b48c7a604c4c0e56fca9eeb5a058d38c0ab2732e7a38b129d311b0dca",
+                "status": "committed",
+                "batch_id": 81,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 15,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 15,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 15,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 15,
+                  "original_system_reference_no": 15,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 15,
+                "source_rows": 15,
+                "zero_counts": {
+                  "tip_amount": 15,
+                  "vat_amount": 15,
+                  "trade_amount": 0,
+                  "surcharge_amount": 15,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 15
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-b0081106b26541cb8636ea8d598706b6",
+                "database_rows": 15,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 15,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:53:55"
+        },
+        {
+          "id": "3bf1a486b11a4849910f4a7f0cc4c319",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 27,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-28",
+            "start_date": "2026-09-28",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-28",
+                "sha256": "967cb99a192594ce3cd6440f50e4fc36f15a06a0840ff2cd85ebe7a37a121f11",
+                "status": "committed",
+                "batch_id": 82,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 12,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 0,
+                  "acquirer_reference_no": 12,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 12,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 12,
+                  "original_system_reference_no": 12,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 12,
+                "source_rows": 12,
+                "zero_counts": {
+                  "tip_amount": 12,
+                  "vat_amount": 12,
+                  "trade_amount": 0,
+                  "surcharge_amount": 12,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 12
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-d652e0c93b3948848f28a30d0d8088a4",
+                "database_rows": 12,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 12,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:54:07"
+        },
+        {
+          "id": "d5ad8bace1e644dcaa23d8242bdf5ff0",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 28,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-29",
+            "start_date": "2026-09-29",
+            "max_source_rows": 3000
+          },
+          "status": "completed",
+          "result": {
+            "days": [
+              {
+                "day": "2026-09-29",
+                "sha256": "7fcb573e092d30983b34a6c422d847bd9884aff8dcecef997653b71ffeac64e8",
+                "status": "committed",
+                "batch_id": 83,
+                "duplicates": 0,
+                "null_counts": {
+                  "currency": 0,
+                  "card_type": 0,
+                  "channel_id": 0,
+                  "tip_amount": 0,
+                  "trade_hour": 0,
+                  "trade_type": 0,
+                  "vat_amount": 0,
+                  "merchant_id": 0,
+                  "channel_name": 0,
+                  "trade_amount": 0,
+                  "trade_status": 0,
+                  "business_date": 0,
+                  "merchant_name": 0,
+                  "institution_id": 0,
+                  "trade_scenario": 0,
+                  "payment_type_id": 0,
+                  "system_trace_no": 0,
+                  "institution_name": 0,
+                  "surcharge_amount": 0,
+                  "reversal_flag_raw": 0,
+                  "trade_time_source": 0,
+                  "merchandise_amount": 0,
+                  "payment_channel_id": 0,
+                  "risk_response_code": 7,
+                  "source_status_code": 0,
+                  "system_reference_no": 0,
+                  "channel_product_type": 0,
+                  "payment_channel_name": 0,
+                  "third_party_order_no": 2,
+                  "acquirer_reference_no": 7,
+                  "payment_response_code": 0,
+                  "retrieval_reference_no": 7,
+                  "withholding_tax_amount": 0,
+                  "upstream_card_processor": 0,
+                  "risk_response_description": 7,
+                  "original_system_reference_no": 7,
+                  "payment_response_description": 0
+                },
+                "scoped_rows": 7,
+                "source_rows": 7,
+                "zero_counts": {
+                  "tip_amount": 7,
+                  "vat_amount": 7,
+                  "trade_amount": 0,
+                  "surcharge_amount": 7,
+                  "merchandise_amount": 0,
+                  "withholding_tax_amount": 7
+                },
+                "evidence_ref": "scoped-overseas_card_transactions-ea767b415c6f48ba8c0a62767639d639",
+                "database_rows": 7,
+                "enriched_rows": 0,
+                "existing_rows": 0,
+                "inserted_rows": 7,
+                "source_count_basis": "source_total"
+              }
+            ]
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:54:18"
+        },
+        {
+          "id": "034d1473a0d149489a2768cd4559f1c2",
+          "job_id": "5d5509ac4dc04ceabf290eaca9b7bf38",
+          "position": 29,
+          "parameters": {
+            "scope": {
+              "institution_id": "101560001122",
+              "payment_channel_id": "1389"
+            },
+            "profile": "overseas_card_transactions",
+            "end_date": "2026-09-30",
+            "start_date": "2026-09-30",
+            "max_source_rows": 3000
+          },
+          "status": "failed",
+          "result": {
+            "days": [],
+            "error": "source_failed",
+            "stage": "count"
+          },
+          "resolved_at": null,
+          "updated_at": "2026-11-19T02:54:24"
+        }
+      ],
+      "progress": {
+        "total": 30,
+        "queued": 0,
+        "running": 0,
+        "completed": 29,
+        "no_records": 0,
+        "failed": 1,
+        "needs_review": 0
+      }
+    },
+    "elapsedSeconds": 360
+  }
+}

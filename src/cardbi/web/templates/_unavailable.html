@@ -1,0 +1,6 @@
+<section class="empty-state">
+  <div class="empty-symbol">—</div>
+  <h1>当前没有可展示的已发布报告</h1>
+  <p>{{ reason_label(page.reason_code or 'NOT_PUBLISHED') }}。系统不会使用构建中的数据，也不会把缺失证据显示为零。</p>
+  {% if principal.role.value == 'administrator' %}<a href="/reports?report={{ report_id }}">查看数据与报告中心</a>{% endif %}
+</section>

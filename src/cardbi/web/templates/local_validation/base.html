@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}本机非正式验证 · CardBI{% endblock %}</title>
+  <link rel="stylesheet" href="/local-validation/assets/app.css">
+  <link rel="stylesheet" href="/local-validation/assets/local-validation.css">
+  <script src="/local-validation/assets/local-validation.js" defer></script>
+</head>
+<body>
+<div class="app-shell local-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/local-validation"><span class="brand-mark">C</span><span>CardBI<small>本机验证控制台</small></span></a>
+    <nav aria-label="本机导航">
+      <a class="nav-item" href="/local-validation">任务工作台</a>
+      <a class="nav-item" href="/local-validation/new">新建任务</a>
+    </nav>
+    <div class="sidebar-note">固定账号 cardbi-v220<br>local_nonformal<br>来源 card_order2.v1</div>
+  </aside>
+  <main class="main local-main" id="local-main" data-view="{{ view }}">
+    <header class="local-banner"><strong>非正式验证 / 本机个人 CLI</strong><span>账号 cardbi-v220 · 不证明正式 P0 或生产就绪</span></header>
+    {% if actor %}<a href="/local-validation/dashboard">返回交易分析看板</a>{% endif %}
+    <div class="local-session"><span id="session-note">刷新或新标签页仅可读取；写操作需在本次登录页面中进行。</span>{% if actor %}<button type="button" id="logout" data-write disabled>退出本机会话</button>{% endif %}</div>
+    <p id="local-status" class="local-status" role="status" aria-live="polite"></p>
+    {% block content %}{% endblock %}
+    <footer class="local-foot">来源时间仅按 Asia/Shanghai 作本地解释，未证明受管时区资格。金额按币种展示。</footer>
+  </main>
+</div>
+<noscript>请启用 JavaScript 完成本机登录和明确确认。页面读取不提交任务。</noscript>
+</body>
+</html>

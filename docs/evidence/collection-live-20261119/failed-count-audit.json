@@ -1,0 +1,11 @@
+{
+  "records": [
+    {
+      "cmd": "businessView query",
+      "startedAt": "2026-11-19T10:54:18.9843723+08:00",
+      "elapsedMs": 4375,
+      "outcome": "ok"
+    }
+  ],
+  "source_response_retained": false
+}

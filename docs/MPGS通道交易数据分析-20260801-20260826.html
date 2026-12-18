@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPGS通道交易数据分析（2026.08.01-08.26）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","Segoe UI",sans-serif; background:#f0f2f5; color:#333; padding:24px; }
+  .container { max-width:1400px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#1565C0,#1E88E5); color:#fff; border-radius:12px; padding:32px 40px; margin-bottom:24px; }
+  .header h1 { font-size:26px; margin-bottom:10px; }
+  .header p { font-size:14px; opacity:.9; line-height:1.8; }
+  .section { background:#fff; border-radius:12px; padding:28px 32px; margin-bottom:24px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .section h2 { font-size:20px; color:#1565C0; border-left:4px solid #1E88E5; padding-left:12px; margin-bottom:20px; }
+  .section h3 { font-size:16px; color:#333; margin:22px 0 12px; padding-bottom:8px; border-bottom:1px solid #e8e8e8; }
+  .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:20px; }
+  .kpi { border-radius:10px; padding:20px; color:#fff; }
+  .kpi .label { font-size:13px; opacity:.85; margin-bottom:8px; }
+  .kpi .value { font-size:26px; font-weight:700; }
+  .kpi .sub { font-size:12px; opacity:.8; margin-top:6px; }
+  .kpi.blue { background:linear-gradient(135deg,#1565C0,#1E88E5); }
+  .kpi.green { background:linear-gradient(135deg,#2E7D32,#43A047); }
+  .kpi.orange { background:linear-gradient(135deg,#EF6C00,#FF8F00); }
+  .kpi.red { background:linear-gradient(135deg,#C62828,#e53935); }
+  .kpi.purple { background:linear-gradient(135deg,#6A1B9A,#8E24AA); }
+  .kpi.teal { background:linear-gradient(135deg,#00695C,#00897B); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+  th { background:#E3F2FD; color:#1565C0; padding:10px 8px; text-align:center; border:1px solid #bbdefb; font-weight:600; }
+  td { padding:9px 8px; border:1px solid #e0e0e0; text-align:center; }
+  tr:nth-child(even) td { background:#fafafa; }
+  tr:hover td { background:#E3F2FD; }
+  .note { background:#FFF8E1; border-left:4px solid #FF8F00; padding:12px 16px; border-radius:6px; font-size:13px; color:#795548; margin:12px 0; line-height:1.8; }
+  .chart { width:100%; height:380px; margin:16px 0; }
+  .chart-sm { width:100%; height:320px; margin:16px 0; }
+  .charts-2col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .conclusion-table td:first-child { font-weight:600; color:#1565C0; width:160px; }
+  .tag { display:inline-block; padding:2px 10px; border-radius:10px; font-size:12px; margin:2px; }
+  .tag-red { background:#FFEBEE; color:#C62828; }
+  .tag-green { background:#E8F5E9; color:#2E7D32; }
+  .tag-orange { background:#FFF3E0; color:#EF6C00; }
+  @media (max-width:900px){ .charts-2col{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>MPGS通道交易数据分析报告（2026.08.01 - 2026.08.26）</h1>
+  <p>数据周期：2026年8月1日 - 8月26日（26天）｜ 商户：BEACLOT PTE. LTD.、PRECLOT PTE（同一业务主体，PRECLOT为8月11日新增MID）｜ 支付通道：MPGS Card Payment｜ 币种：USD<br>
+  分析维度：月度汇总、历史对比、卡组细分（含3DS/手机钱包Apple Pay、Google Pay）、商户行为（卡BIN归属地/交易监控指标）、发卡行用户行为（金额/时段）、失败原因</p>
+</div>
+
+<!-- 一、总体汇总 -->
+<div class="section">
+  <h2>一、总体汇总</h2>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="label">总交易（笔数 / 金额USD）</div><div class="value">98,843 笔</div><div class="sub">2,342,505.14<br>含成功+失败+处理中</div></div>
+    <div class="kpi green"><div class="label">成功交易（笔数 / 金额USD）</div><div class="value">65,877 笔</div><div class="sub">1,521,733.00<br>日均 2,534 笔 / 58,528 USD</div></div>
+    <div class="kpi orange"><div class="label">交易成功率</div><div class="value">66.65%</div><div class="sub">成功笔数/总笔数</div></div>
+    <div class="kpi red"><div class="label">拒付欺诈（笔数 / 金额USD）</div><div class="value">19 笔</div><div class="sub">992.29<br>拒付率0.029%（另7月订单3笔/52.79）</div></div>
+  </div>
+  <p style="font-size:12px;color:#999;margin-top:-8px;margin-bottom:16px;">拒付欺诈口径：8月全月拒付19笔/992.29 USD（本期新增14笔/438.10 + 上期8/1-8/9已标记8507卡5笔/554.19），涉及5张卡，拒付率0.029%（19/成功65,877笔）、金额占比0.065%；另收到7月拒付订单3笔/52.79 USD（卡484783******1555），7月拒付累计7笔/250.72 USD。详见2.3节。</p>
+
+  <h3>1.1 日度交易趋势</h3>
+  <div id="chartDay" class="chart"></div>
+  <h3>1.2 卡组×支付方式汇总（卡号支付 / Apple Pay / Google Pay）</h3>
+  <table>
+    <tr><th rowspan="2">卡组</th><th colspan="2">卡号支付（输入卡号）</th><th colspan="2">Apple Pay</th><th colspan="2">Google Pay</th><th rowspan="2">钱包占该卡组<br>笔数占比</th></tr>
+    <tr><th>笔数</th><th>成功率</th><th>笔数</th><th>成功率</th><th>笔数</th><th>成功率</th></tr>
+    <tr><td>MADA Visa</td><td>71,075</td><td>66.18%</td><td>9,045</td><td class="tag-green">86.36%</td><td>3,633</td><td>51.53%</td><td>15.1%</td></tr>
+    <tr><td>MADA MC</td><td>5,450</td><td>66.48%</td><td>1,273</td><td class="tag-green">85.23%</td><td>715</td><td>58.04%</td><td>26.7%</td></tr>
+    <tr><td>MADA Other</td><td>196</td><td>72.45%</td><td>0</td><td>—</td><td>8</td><td>0.00%</td><td>3.9%</td></tr>
+    <tr><td>VISA</td><td>3,384</td><td class="tag-red">29.99%</td><td>833</td><td class="tag-green">85.71%</td><td>203</td><td class="tag-red">12.81%</td><td>23.4%</td></tr>
+    <tr><td>MasterCard</td><td>2,142</td><td>66.62%</td><td>824</td><td class="tag-green">86.41%</td><td>62</td><td class="tag-red">1.61%</td><td>29.3%</td></tr>
+    <tr><td><b>合计</b></td><td><b>82,247</b></td><td><b>64.73%</b></td><td><b>11,975</b></td><td><b>86.20%</b></td><td><b>4,621</b></td><td><b>50.08%</b></td><td><b>16.8%</b></td></tr>
+  </table>
+  <p style="font-size:12px;color:#999;">注：手机钱包交易按其绑定卡计入对应卡组；钱包合计16,596笔占卡支付总笔数16.79%，贡献成功金额26.95%（410,106 USD），钱包成功均单32.45 USD为卡号支付（20.89 USD）的1.55倍。</p>
+  <div class="note">
+    <b>分析结论：</b>① 8月10日后日均交易笔数为上旬的2.47倍、日均成功金额为2.35倍，增量来自原MID（BEACLOT）放量与新MID（PRECLOT，8月11日启用，贡献21,122笔）两方面，业务处于快速上量阶段；② 日度成功率在58.2%-70.5%区间波动，8月15日为全月最低（58.2%，当日失败2,059笔），8月26日回升至70.5%，未出现持续性成功率异常；③ 日均成功金额自8月20日起稳定在6万USD以上，8月25日达全月峰值11.3万USD。
+  </div>
+</div>
+
+<!-- 二、历史对比 -->
+<div class="section">
+  <h2>二、历史数据对比分析</h2>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="label">8月日均笔数 vs 7月</div><div class="value">7.2倍</div><div class="sub">3,802 vs 527 笔/日</div></div>
+    <div class="kpi green"><div class="label">8月成功金额 vs 7月全月</div><div class="value">5.1倍</div><div class="sub">1,521,733 vs 298,358 USD</div></div>
+    <div class="kpi orange"><div class="label">成功率变化</div><div class="value">-2.49pct</div><div class="sub">66.65% vs 7月69.14%</div></div>
+  </div>
+  <div class="charts-2col">
+    <div id="chartHistAmt" class="chart-sm"></div>
+    <div id="chartHistRate" class="chart-sm"></div>
+  </div>
+  <table>
+    <tr><th>指标</th><th>6月（试运行）</th><th>7月</th><th>8月上旬(1-9日)</th><th>8月下旬(10-26日)</th><th>8月全期日均对比7月日均</th></tr>
+    <tr><td>总交易笔数</td><td>63</td><td>16,324</td><td>17,428</td><td>81,415</td><td>3,802 vs 527（7.2倍）</td></tr>
+    <tr><td>日均交易笔数</td><td>2</td><td>527</td><td>1,936</td><td>4,789</td><td rowspan="5" style="background:#E8F5E9;">交易量大幅放量<br>成功率小幅下降2.49pct<br>主因3DS认证类失败占比升高<br>（详见失败原因分析）</td></tr>
+    <tr><td>成功率</td><td>53.97%</td><td>69.14%</td><td>67.76%</td><td>66.41%</td></tr>
+    <tr><td>总交易金额(USD)</td><td>1,384.97</td><td>427,270.31</td><td>420,769.36</td><td>1,921,735.78</td></tr>
+    <tr><td>成功交易金额(USD)</td><td>834.00</td><td>298,357.86</td><td>279,971.16</td><td>1,241,761.84</td></tr>
+    <tr><td>日均成功金额(USD)</td><td>28</td><td>9,624</td><td>31,108</td><td>73,045</td></tr>
+  </table>
+  <h3>2.1 卡组数据对比（7月 vs 8月1-26日）</h3>
+  <table>
+    <tr><th rowspan="2">卡组</th><th colspan="2">7月（31天）</th><th colspan="2">8月1-26日（26天）</th><th rowspan="2">成功率变化</th></tr>
+    <tr><th>总交易<br>（笔数 / 金额USD）</th><th>成功<br>（笔数 / 金额USD / 成功率）</th><th>总交易<br>（笔数 / 金额USD）</th><th>成功<br>（笔数 / 金额USD / 成功率）</th></tr>
+    <tr><td>MADA Visa</td><td>14,468 笔<br>365,339.85</td><td>10,380 笔<br>266,392.49<br>71.74%</td><td>83,753 笔<br>1,868,425.69</td><td>56,717 笔<br>1,228,223.49<br>67.72%</td><td class="tag-red">-4.02pct</td></tr>
+    <tr><td>MADA MC</td><td>1,243 笔<br>36,956.45</td><td>814 笔<br>25,526.09<br>65.49%</td><td>7,438 笔<br>242,960.79</td><td>5,123 笔<br>172,592.01<br>68.88%</td><td class="tag-green">+3.39pct</td></tr>
+    <tr><td>MADA Other</td><td>62 笔<br>3,246.03</td><td>49 笔<br>2,546.69<br>79.03%</td><td>204 笔<br>13,609.63</td><td>142 笔<br>11,408.54<br>69.61%</td><td class="tag-red">-9.42pct</td></tr>
+    <tr><td>VISA</td><td>476 笔<br>15,563.15</td><td>22 笔<br>1,583.43<br>4.62%</td><td>4,420 笔<br>137,009.96</td><td>1,755 笔<br>60,250.44<br>39.71%</td><td class="tag-green">+35.09pct</td></tr>
+    <tr><td>MasterCard</td><td>75 笔<br>6,164.83</td><td>22 笔<br>2,309.16<br>29.33%</td><td>3,028 笔<br>80,499.07</td><td>2,140 笔<br>49,258.52<br>70.67%</td><td class="tag-green">+41.34pct</td></tr>
+    <tr><td><b>合计</b></td><td><b>16,324 笔</b><br><b>427,270.31</b></td><td><b>11,287 笔</b><br><b>298,357.86</b><br><b>69.14%</b></td><td><b>98,843 笔</b><br><b>2,342,505.14</b></td><td><b>65,877 笔</b><br><b>1,521,733.00</b><br><b>66.65%</b></td><td class="tag-red">-2.49pct</td></tr>
+  </table>
+  <div class="note">卡组结构基本稳定（MADA合计占比7月96.6%→8月92.4%）。MADA Visa成功率由71.74%降至67.72%（-4.02pct），为整体成功率下降主因（占比84.7%）；VISA成功率由4.62%升至39.71%（+35.09pct）、MasterCard由29.33%升至70.67%（+41.34pct），大幅改善。归因分解（按支付方式加权，数据见1.2汇总表）：上升主因为<b>卡号支付自身成功率改善</b>——VISA卡号支付29.99%（较7月+25.37pct，占提升72%）、MasterCard卡号支付66.62%（+37.29pct，占提升90%）；<b>Apple Pay放量</b>为次要拉动（VISA +10.50pct、MC +5.39pct）；Google Pay成功率低于卡号基线，小幅拖累（VISA -0.79pct、MC -1.33pct）。笔数绝对值8月（26天）为7月（31天）的6.1倍，日均口径见上方汇总表。</div>
+  <h3>2.2 历史欺诈卡本期追溯</h3>
+  <p style="font-size:13px;line-height:1.9;">上期2张欺诈卡：<b>484783******6769</b> 本期无交易；<b>484783******8507</b> 本期13笔（成功6笔/567.39 USD，其中5笔554.19为上期已标记拒付，已并入2.3），8月3日后6笔尝试全部失败，该卡已被拦截或止付；另有1笔成功（8/1，13.20 USD）存在后续拒付可能。另收到7月拒付订单3笔（同一张卡 <b>484783******1555</b>，52.79 USD，7/14-7/31），未含在上期统计中，该卡本期无交易。</p>
+  <h3>2.3 8月拒付数据统计</h3>
+  <div class="kpi-row">
+    <div class="kpi red"><div class="label">8月拒付笔数 / 金额</div><div class="value">19 笔</div><div class="sub">992.29 USD</div></div>
+    <div class="kpi blue"><div class="label">欺诈卡（同一张卡多次盗刷）</div><div class="value">5 张</div><div class="sub">均为MADA Visa</div></div>
+    <div class="kpi orange"><div class="label">拒付率（笔数）</div><div class="value">0.029%</div><div class="sub">19 / 成功65,877笔</div></div>
+    <div class="kpi green"><div class="label">欺诈金额占比<br>+7月订单</div><div class="value">0.065%</div><div class="sub">992.29 / 1,521,733 USD；另7月订单3笔/52.79 USD</div></div>
+  </div>
+  <table>
+    <tr><th>卡号（脱敏）</th><th>拒付笔数</th><th>拒付金额(USD)</th><th>拒付交易日期</th><th>全周期交易（笔数 / 成功 / 成功金额USD）</th><th>活跃区间</th><th>涉及MID</th></tr>
+    <tr><td>484783******4390</td><td>4</td><td>303.49</td><td>8/23×3、8/24×1</td><td>65 笔 / 38 笔 / 1,596.66</td><td>8/16-8/24</td><td>两个MID均有</td></tr>
+    <tr><td>484783******2347</td><td>8</td><td>50.16</td><td>8/13×7、8/15×1</td><td>8 笔 / 8 笔 / 50.16（全部交易均被拒付）</td><td>8/13-8/15</td><td>BEACLOT</td></tr>
+    <tr><td>484783******8432</td><td>1</td><td>5.28</td><td>8/17</td><td>7 笔 / 2 笔 / 10.56</td><td>8/16-8/23</td><td>BEACLOT</td></tr>
+    <tr><td>444494******8114</td><td>1</td><td>79.17</td><td>8/20（Apple Pay）</td><td>5 笔 / 1 笔 / 79.17</td><td>8/20-8/25</td><td>两个MID均有</td></tr>
+    <tr><td>484783******8507<br><span style="color:#999;font-size:12px;">（上期8/1-8/9已标记）</span></td><td>5</td><td>554.19</td><td>8/2×2、8/3×3</td><td>13 笔 / 6 笔 / 567.39（1笔成功13.20未在拒付清单，存在滞后拒付可能）</td><td>8/1-8/16</td><td>BEACLOT</td></tr>
+    <tr><td>484783******1555<br><span style="color:#999;font-size:12px;">（7月订单，3笔同一张卡）</span></td><td>3</td><td>52.79</td><td>7/14、7/29、7/31</td><td>本期（8月）无交易，7月明细已归档未统计</td><td>7/14-7/31</td><td>BEACLOT</td></tr>
+  </table>
+  <div class="note">
+    <b>分析结论：</b>① 8月拒付19笔/992.29 USD（含上期已标记8507的5笔/554.19），拒付率0.029%、金额占比0.065%，整体风险低；7月拒付订单累计7笔/250.72 USD；② <b>484783 BIN段连续性风险</b>：7-8月共7张欺诈卡，其中6张属该BIN段，疑似发卡行卡片存在泄露源头，建议列入BIN段重点监控、新卡首笔加强核验；③ <b>484783******4390 重点关注</b>：成功1,596.66 USD中已拒付仅303.49，其余34笔成功存在滞后拒付风险，建议提前与收单行沟通处置；④ 1笔拒付来自Apple Pay交易（444494******8114），说明钱包支付同样存在拒付风险，风控规则需覆盖钱包渠道。
+  </div>
+  <h3>2.4 业务形态对比：8月放量是否为正常业务形态</h3>
+  <p style="font-size:13px;color:#666;margin-bottom:8px;">方法说明：卡BIN结构、成功率、均单以7月为基线直接对比；7月无交易明细（仅汇总报告），时段与金额档位采用8月内部对比——上旬（1-9日，放量前，日均量级与7月相当）vs 下旬（10-26日，放量后，日均4,789笔），检验放量前后交易形态是否漂移。</p>
+  <table>
+    <tr><th>形态维度</th><th>7月（基线）</th><th>8月上旬（放量前）</th><th>8月下旬（放量后）</th><th>形态判断</th></tr>
+    <tr><td>卡BIN结构（MADA占比）</td><td>96.6%</td><td>94.3%</td><td>92.0%</td><td>基本稳定，国际卡占比小幅上升（新MID PRECLOT带来）</td></tr>
+    <tr><td>金额档位（&lt;30 USD占比）</td><td>无明细</td><td>87.2%</td><td>87.7%</td><td>一致；30-50区间两段均为0笔，固定价格档位特征保持</td></tr>
+    <tr><td>时段分布（00-06时占比）</td><td>无明细</td><td>31.7%</td><td>33.7%</td><td>一致，沙特晚间消费时段特征未漂移</td></tr>
+    <tr><td>成功均单（USD）</td><td>26.43</td><td>23.71</td><td>22.97</td><td>较7月下降约13%，放量前后自身稳定（-3%）</td></tr>
+    <tr><td>成功率</td><td>69.14%</td><td>67.76%</td><td>66.41%</td><td>缓降1-2pct，无断崖式异常</td></tr>
+    <tr><td>卡均笔数</td><td>无明细</td><td>3.4 笔/卡</td><td>5.4 笔/卡</td><td>上升，老卡复购增多（正常业务成长特征，需持续观察）</td></tr>
+  </table>
+  <div class="note">
+    <b>分析结论：</b>8月放量（日均笔数为7月的7.2倍）<b>符合业务正常形态</b>，依据：① 卡BIN结构与7月基本一致（MADA主导、国际卡小幅上升可由PRECLOT上线解释）；② 金额档位分布放量前后几乎重合，且30-50 USD区间持续0笔——固定商品定价特征明显，人工刷量难以模拟该分布；③ 时段曲线放量前后一致，均呈沙特晚间高峰特征，非程序化匀速刷单形态；④ 成功率仅缓降2.49pct且可由3DS认证挂起增加解释。需持续关注两点：卡均笔数由3.4升至5.4笔/卡（老卡高频复购，若异常攀升需核查），及4.3中343张全失败卡（占失败笔数8.8%）的盗卡测试行为。
+  </div>
+</div>
+
+<!-- 三、卡组细分 -->
+<div class="section">
+  <h2>三、卡组细分分析</h2>
+  <p style="font-size:13px;color:#666;">数据统计周期：2026年8月1日-8月26日（26天）。MADA卡按BIN段细分：BIN 4开头 = MADA Visa，BIN 5开头 = MADA MC</p>
+  <table>
+    <tr><th>卡组</th><th>总交易（笔数 / 金额USD）</th><th>成功（笔数 / 金额USD / 成功率）</th><th>失败笔数</th><th>成功金额占比</th></tr>
+    <tr><td>MADA Visa</td><td>83,753 笔<br>1,868,425.69</td><td>56,717 笔<br>1,228,223.49<br>67.72%</td><td>26,393</td><td>80.7%</td></tr>
+    <tr><td>MADA MC</td><td>7,438 笔<br>242,960.79</td><td>5,123 笔<br>172,592.01<br>68.88%</td><td>2,270</td><td>11.3%</td></tr>
+    <tr><td>MADA Other</td><td>204 笔<br>13,609.63</td><td>142 笔<br>11,408.54<br>69.61%</td><td>62</td><td>0.7%</td></tr>
+    <tr><td>VISA</td><td>4,420 笔<br>137,009.96</td><td>1,755 笔<br>60,250.44<br>39.71%</td><td>2,617</td><td>4.0%</td></tr>
+    <tr><td>MasterCard</td><td>3,028 笔<br>80,499.07</td><td>2,140 笔<br>49,258.52<br>70.67%</td><td>880</td><td>3.2%</td></tr>
+    <tr><td><b>合计</b></td><td><b>98,843 笔</b><br><b>2,342,505.14</b></td><td><b>65,877 笔</b><br><b>1,521,733.00</b><br><b>66.65%</b></td><td><b>32,222</b></td><td>100%</td></tr>
+  </table>
+  <p style="font-size:12px;color:#999;">注：另有处理中（3DS认证未返回最终结果）744笔未计入上表成功/失败，明细见失败原因分析。</p>
+  <div class="charts-2col">
+    <div id="chartGrpAmt" class="chart-sm"></div>
+    <div id="chartGrpPie" class="chart-sm"></div>
+  </div>
+  <div id="chartGrpRate" class="chart-sm"></div>
+  <h3>3.1 3DS交易标签细分</h3>
+  <table>
+    <tr><th>3DS标签</th><th>总笔数</th><th>成功笔数</th><th>成功率</th><th>说明</th></tr>
+    <tr><td>on 3DS</td><td>86,645</td><td>55,463</td><td>64.01%</td><td>占比87.7%，MADA卡组强制3DS</td></tr>
+    <tr><td>non 3DS</td><td>12,198</td><td>10,414</td><td>85.37%</td><td>占比12.3%，以国际VISA/MC为主</td></tr>
+  </table>
+  <div class="note">
+    <b>分析结论：</b>① 收入高度集中于MADA Visa单一卡组（笔数84.7%、金额80.7%），MADA MC与其成功率接近（67.72% vs 68.88%），两者差异不构成优化点；② VISA为明显短板（成功率39.71%，低于整体27pct），但环比7月（4.62%）已大幅改善；VISA失败集中在3DS认证环节——on 3DS成功率64.01% vs non 3DS 85.37%相差21pct，说明3DS认证流程流失了大量可成交交易，建议评估VISA国际卡的低风险小额交易exemptions免验申请（减少进入发卡行认证页），配合收银台认证中断后的重试引导，预计可提升整体成功率2-3pct；③ MasterCard（70.67%）已与MADA卡组持平。
+  </div>
+  <h3>3.2 手机钱包支付分析（Apple Pay / Google Pay）</h3>
+  <p style="font-size:13px;color:#666;margin-bottom:10px;">卡组×支付方式数据见1.2汇总表，本节为维度分析结论。</p>
+  <div class="note">
+    <b>分析结论：</b>① 手机钱包（Apple Pay + Google Pay）占卡支付总笔数16.79%，但贡献成功金额的26.95%，钱包成功均单为卡号支付的1.55倍，属高价值支付入口；② 各卡组内 Apple Pay 成功率均显著高于卡号支付（整体86.20% vs 64.73%），其中VISA最为突出——卡号支付仅29.99%，Apple Pay达85.71%（+55.72pct），钱包卡经设备绑定与Token化验证，可绕开手输卡号的3DS认证流失，说明VISA短板在卡号支付流程而非卡组本身；③ Google Pay整体成功率仅50.08%，MADA卡51.53%-58.04%尚可，但VISA（12.81%）与MasterCard（1.61%）几乎全部失败，失败高度集中于国际卡，建议排查Google Pay国际卡通道配置/发卡行侧限制，并在收银台引导国际卡用户优先使用Apple Pay。
+  </div>
+</div>
+
+<!-- 四、商户维度 -->
+<div class="section">
+  <h2>四、商户维度分析</h2>
+  <h3>4.1 商户交易概览</h3>
+  <table>
+    <tr><th>商户（商户号 / MCC / 注册地）</th><th>交易区间</th><th>总交易（笔数 / 金额USD / 笔数占比）</th><th>成功（笔数 / 金额USD / 成功率 / 成功金额占比）</th><th>用卡数</th></tr>
+    <tr><td>BEACLOT PTE. LTD.<br>177530000002 / 5999 零售 / 新加坡</td><td>8/1-8/26<br>（全周期26天）</td><td>77,721 笔<br>1,819,216.40<br>78.6%</td><td>51,309 笔<br>1,163,156.89<br>66.02%<br>76.4%</td><td>15,027</td></tr>
+    <tr><td>PRECLOT PTE<br>177520000004 / 5999 零售 / 中国香港</td><td>8/11上线-8/26<br>（16天）</td><td>21,122 笔<br>523,288.74<br>21.4%</td><td>14,568 笔<br>358,576.11<br>68.97%<br>23.6%</td><td>6,196</td></tr>
+  </table>
+  <div id="chartMerch" class="chart-sm"></div>
+  <table>
+    <tr><th rowspan="2">卡组</th><th colspan="2">BEACLOT（8/1-8/26）</th><th colspan="2">PRECLOT（8/11-8/26）</th><th rowspan="2">合计笔数</th></tr>
+    <tr><th>笔数 / 成功率</th><th>成功金额(USD)</th><th>笔数 / 成功率</th><th>成功金额(USD)</th></tr>
+    <tr><td>MADA Visa</td><td>68,040 / 67.25%</td><td>981,702.89</td><td>15,713 / 69.73%</td><td>246,520.60</td><td>83,753</td></tr>
+    <tr><td>MADA MC</td><td>4,711 / 69.03%</td><td>105,100.07</td><td>2,727 / 68.61%</td><td>67,491.94</td><td>7,438</td></tr>
+    <tr><td>MADA Other</td><td>155 / 67.74%</td><td>8,600.59</td><td>49 / 75.51%</td><td>2,807.95</td><td>204</td></tr>
+    <tr><td>VISA</td><td>3,553 / <span style="color:#C62828;">36.53%</span></td><td>46,873.28</td><td>867 / 52.71%</td><td>13,377.16</td><td>4,420</td></tr>
+    <tr><td>MasterCard</td><td>1,262 / 70.84%</td><td>20,880.06</td><td>1,766 / 70.55%</td><td>28,378.46</td><td>3,028</td></tr>
+    <tr><td><b>合计</b></td><td><b>77,721 / 66.02%</b></td><td><b>1,163,156.89</b></td><td><b>21,122 / 68.97%</b></td><td><b>358,576.11</b></td><td><b>98,843</b></td></tr>
+  </table>
+  <div class="note">
+    <b>分析结论：</b>① 两MID卡组结构一致（MADA占比约92%）、共用持卡人卡池（见4.3），交易形态同源——两MID同属一个业务主体（PRECLOT为业务方在我方系统新开的MID，用于分流交易）；② PRECLOT启用16天贡献21.3%交易量与23.6%成功金额，爬坡速度快；③ PRECLOT成功率68.97%高于BEACLOT的66.02%，差异主要在VISA卡（52.71% vs 36.53%），建议与业务方确认两MID的卡组路由策略是否一致。
+  </div>
+
+  <h3>4.2 卡BIN归属地分析</h3>
+  <table>
+    <tr><th>卡BIN归属地</th><th>总笔数</th><th>占比</th><th>成功笔数</th><th>成功率</th><th>总金额(USD)</th><th>成功金额(USD)</th></tr>
+    <tr><td>沙特阿拉伯（MADA卡组）</td><td>91,395</td><td>92.5%</td><td>61,982</td><td>67.82%</td><td>2,124,996.11</td><td>1,412,224.04</td></tr>
+    <tr><td>阿联酋 UAE</td><td>3,761</td><td>3.8%</td><td>3,322</td><td>88.33%</td><td>105,310.69</td><td>90,691.71</td></tr>
+    <tr><td>日本</td><td>281</td><td>0.3%</td><td>256</td><td>91.10%</td><td>4,693.81</td><td>3,947.03</td></tr>
+    <tr><td>巴基斯坦</td><td>194</td><td>0.2%</td><td>90</td><td>46.39%</td><td>11,495.65</td><td>5,845.47</td></tr>
+    <tr><td>美国</td><td>98</td><td>0.1%</td><td>61</td><td>62.24%</td><td>4,808.72</td><td>1,122.28</td></tr>
+    <tr><td>印度</td><td>47</td><td>0.05%</td><td>31</td><td>65.96%</td><td>3,937.59</td><td>1,822.82</td></tr>
+    <tr><td>其他25个国家/地区</td><td>766</td><td>0.8%</td><td>395</td><td>51.57%</td><td>52,062.57</td><td>6,302.65</td></tr>
+  </table>
+  <div id="chartCountry" class="chart-sm"></div>
+  <div class="note">
+    <b>分析结论：</b>① 交易卡BIN高度集中于沙特（92.5%，MADA本地卡），与商户线上零售业务定位一致，属单一市场依赖结构；② 其中20,267笔（20.5%）因交易在3DS认证环节中断、发卡行信息未能返回，该部分成功率仅27.88%，拖累MADA整体成功率11.38pct——若剔除该部分，MADA卡实际成功率为79.20%；③ 非沙特卡中UAE卡量最大（3.8%）且成功率88.33%最高，为可扩展市场；④ 巴基斯坦卡成功率46.39%偏低，量小（194笔）暂不具优化优先级。
+  </div>
+
+  <h3>4.3 商户交易监控指标汇总（可用于风控监控的数据项）</h3>
+  <table>
+    <tr><th>监控类别</th><th>BEACLOT</th><th>PRECLOT</th><th>监控建议</th></tr>
+    <tr><td>商户质量：成功率 / 用卡数 / 卡均笔数</td><td>66.02% / 15,027张 / 5.2笔</td><td>68.97% / 6,196张 / 3.4笔</td><td>成功率低于阈值告警</td></tr>
+    <tr><td>商户关联：跨MID共用卡</td><td colspan="2">3,665 张（占总卡数20.9%）</td><td>两MID同属一个业务主体，卡池共用属正常业务形态，无需作异常关联信号；风控监控建议按业务主体合并两MID统一视图</td></tr>
+    <tr><td>异常行为：全失败卡 / 单卡单日高频</td><td colspan="2">≥5笔全失败卡343张（2,827笔）；单卡单日＞50笔7个、21-50笔132个</td><td>同卡日失败≥10次拦截、日笔数＞50拦截（拦截=实时阻断）；单卡周期累计金额≥5,000 USD标记（标记=放行+人工核实）</td></tr>
+  </table>
+
+  <h3>4.3.1 单卡号维度分析（卡号支付行为正常/异常判定）</h3>
+  <p style="font-size:13px;color:#666;">将全周期 <b>17,558</b> 张卡（98,843笔交易）逐张判定，从上到下按优先级命中规则（每张卡只归入一类，三类合计=全部卡）：</p>
+  <table>
+    <tr><th>行为判定</th><th>判断规则 / 卡号（脱敏）</th><th>规则说明 / 卡组</th><th>卡数（占卡池）<br>代表卡行=该卡笔数</th><th>笔数（占比）<br>代表卡行=该卡成功率</th><th>尝试金额(USD)</th><th>笔均金额(USD)</th><th>对全通道的影响 / 活跃区间</th><th>高峰时段 / 短时重试（代表卡行）</th></tr>
+    <tr><td class="tag-red">异常：疑似盗卡测试</td><td>① 总笔数≥10笔 且 成功率&lt;20%——高频尝试+极低成功率，共175张；<br>② 总笔数≥20笔 且 成功率&lt;30%——高频尝试+低成功率，共36张</td><td>两条规则为"或"关系、任一命中即归入异常</td><td>211（1.2%）</td><td>5,398（5.5%）</td><td>162,224.65</td><td>30.05</td><td>共失败4,609笔，占全通道失败总数（32,222笔）的<b>14.3%</b>，即每7笔失败就有1笔来自这1.2%的卡</td><td>—</td></tr>
+    <tr style="background:#fafafa;"><td rowspan="15" style="font-size:13px;color:#666;">代表卡<br>（从上行211张中<br>按笔数取Top15，<br>合计1,626笔，<br>占该类30.1%）</td><td>432328******3400</td><td>MADA Visa</td><td>295</td><td class="tag-red">9.5%</td><td>15,612.46</td><td>52.92</td><td>8/22-8/26（5天，单日峰值79笔）</td><td>05时（62笔）<br>最短间隔4秒，10分钟内最多9笔</td></tr>
+    <tr style="background:#fafafa;"><td>476215******0685</td><td>VISA</td><td>222</td><td class="tag-red">22.1%</td><td>12,622.44</td><td>56.86</td><td>8/1-8/22（21天，单日峰值32笔）</td><td>18时（19笔）<br>最短间隔34秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******5686</td><td>MADA Visa</td><td>218</td><td class="tag-red">17.9%</td><td>13,535.54</td><td>62.09</td><td>8/4-8/26（18天，单日峰值45笔）</td><td>16时（19笔）<br>最短间隔25秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******3138</td><td>MADA Visa</td><td>119</td><td class="tag-red">16.8%</td><td>3,760.71</td><td>31.60</td><td>8/2-8/21（11天，单日峰值38笔）</td><td>05时（16笔）<br>最短间隔34秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>540375******9333</td><td>MasterCard</td><td>107</td><td class="tag-red">19.6%</td><td>11,313.45</td><td>105.73</td><td>8/9-8/22（9天，单日峰值39笔）</td><td>04时（14笔）<br>最短间隔64秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******2740</td><td>MADA Visa</td><td>84</td><td class="tag-red">2.4%</td><td>572.88</td><td>6.82</td><td>8/23-8/26（4天，单日峰值36笔）</td><td>10时（13笔）<br>最短间隔55秒，10分钟内最多6笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******2674</td><td>MADA Visa</td><td>74</td><td class="tag-red">23.0%</td><td>1,765.67</td><td>23.86</td><td>8/4-8/22（9天，单日峰值22笔）</td><td>09时（15笔）<br>最短间隔69秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******7598</td><td>MADA Visa</td><td>69</td><td class="tag-red">20.3%</td><td>987.19</td><td>14.31</td><td>8/2-8/26（20天，单日峰值12笔）</td><td>11时（9笔）<br>最短间隔38秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******6263</td><td>MADA Visa</td><td>69</td><td class="tag-red">21.7%</td><td>971.31</td><td>14.08</td><td>8/13-8/26（4天，单日峰值59笔）</td><td>09时（13笔）<br>最短间隔20秒，10分钟内最多9笔</td></tr>
+    <tr style="background:#fafafa;"><td>455017******2463</td><td>MADA Visa</td><td>68</td><td class="tag-red">19.1%</td><td>517.44</td><td>7.61</td><td>8/17-8/22（6天，单日峰值27笔）</td><td>03时（10笔）<br>最短间隔64秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>516138******9922</td><td>MADA MC</td><td>64</td><td class="tag-red">10.9%</td><td>1,309.04</td><td>20.45</td><td>8/16-8/25（8天，单日峰值19笔）</td><td>03时（17笔）<br>最短间隔55秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******6547</td><td>MADA Visa</td><td>63</td><td class="tag-red">11.1%</td><td>411.84</td><td>6.54</td><td>8/16-8/24（7天，单日峰值31笔）</td><td>10时（8笔）<br>最短间隔64秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>420132******0947</td><td>MADA Visa</td><td>59</td><td class="tag-red">1.7%</td><td>477.84</td><td>8.10</td><td>8/13-8/24（8天，单日峰值26笔）</td><td>02时（12笔）<br>最短间隔29秒，10分钟内最多7笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******9080</td><td>MADA Visa</td><td>58</td><td class="tag-red">25.9%</td><td>1,174.47</td><td>20.25</td><td>8/21-8/26（5天，单日峰值37笔）</td><td>20时（11笔）<br>最短间隔48秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******0506</td><td>MADA Visa</td><td>57</td><td class="tag-red">22.8%</td><td>5,557.77</td><td>97.50</td><td>8/10-8/25（5天，单日峰值44笔）</td><td>07时（18笔）<br>最短间隔27秒，10分钟内最多10笔</td></tr>
+    <tr style="background:#fafafa;"><td colspan="9" style="font-size:13px;text-align:left;">1、<b>合计成功率：</b>211张合计 <b class="tag-red">12.9%</b>（699/5,398）；Top15代表卡合计 16.1%<br>2、<b>失败原因分布：</b>4,609笔失败中——3DS认证类57.6%（2,657笔）｜发卡行拒绝21.8%（1,005笔）｜余额不足17.6%（809笔）｜过期卡3.0%（138笔）；Top15失败中3DS认证类占<b>74.6%</b>（高频试卡以反复触发3DS认证失败为主）<br>3、<b>短时重试：</b>15张卡最短间隔4-69秒、10分钟窗口内最多4-10笔，存在分钟级连续重试，无"每秒多笔"的机器级轰炸<br>4、<b>逐日形态（非每天等量重复）：</b>①长周期渗透型——476215******0685、484783******7598等连续20天每天1-30笔，高峰小时逐日漂移；②单日爆发型——432328******3400两天86+93笔占六成（高峰固定05时）、484783******6263两天占94%、484783******0506单日35笔（10分钟内10笔）</td></tr>
+    <tr><td class="tag-red">关注：需人工核实</td><td>① 任一单日交易&gt;50笔——满足此规则的卡共3张，单日交易量异常但成功率合计64.9%（3张卡分别为43.4%/66.2%/92.1%，均未触发上行异常规则）；<br>② 总笔数≥5笔 且 全部失败（未命中上行异常规则）——满足此规则的卡共259张，多为持卡人余额不足反复重试</td><td>命中任意一条即进入本类（按①优先归类、每卡只计一次）；本期无卡同时命中①②</td><td>262（1.5%）</td><td>1,987（2.0%）</td><td>57,030.04</td><td>28.70</td><td>规模小，标记观察、不做拦截，人工核实3张高频卡即可</td><td>—</td></tr>
+    <tr style="background:#fafafa;"><td rowspan="10" style="font-size:13px;color:#666;">代表卡<br>（从上行262张中<br>按笔数取Top10，<br>合计442笔，<br>占该类22.3%）</td><td>489022******5210</td><td>MADA Visa</td><td>142</td><td class="tag-green">66.2%</td><td>5,103.95</td><td>35.94</td><td>8/1-8/26（13天，单日峰值53笔）</td><td>00时（17笔）<br>最短间隔53秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******8888</td><td>MADA Visa</td><td>136</td><td class="tag-red">43.4%</td><td>7,479.08</td><td>54.99</td><td>8/2-8/26（20天，单日峰值52笔）</td><td>03时（13笔）<br>最短间隔35秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>482406******4924</td><td>MADA Visa</td><td>101</td><td class="tag-green">92.1%</td><td>1,433.27</td><td>14.19</td><td>8/17-8/26（6天，单日峰值74笔）</td><td>10时（20笔）<br>最短间隔36秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>449725******5737</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>137.25</td><td>15.25</td><td>8/15-8/26（5天，单日峰值3笔）</td><td>13时（3笔）<br>最短间隔127秒，10分钟内最多2笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******8108</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>395.85</td><td>43.98</td><td>8/25-8/25（1天，单日峰值9笔）</td><td>16时（9笔）<br>最短间隔47秒，10分钟内最多7笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******1405</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>435.46</td><td>48.38</td><td>8/21-8/25（4天，单日峰值4笔）</td><td>23时（4笔）<br>最短间隔115秒，10分钟内最多2笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******6151</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>47.52</td><td>5.28</td><td>8/21-8/25（5天，单日峰值3笔）</td><td>06时（2笔）<br>最短间隔166秒，10分钟内最多2笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******7486</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>52.80</td><td>5.87</td><td>8/13-8/24（5天，单日峰值4笔）</td><td>14时（2笔）<br>最短间隔253秒，10分钟内最多2笔</td></tr>
+    <tr style="background:#fafafa;"><td>432328******7446</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>47.52</td><td>5.28</td><td>8/23-8/24（2天，单日峰值7笔）</td><td>00时（5笔）<br>最短间隔332秒，10分钟内最多2笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******8841</td><td>MADA Visa</td><td>9</td><td class="tag-red">0.0%</td><td>60.72</td><td>6.75</td><td>8/5-8/23（4天，单日峰值5笔）</td><td>02时（2笔）<br>最短间隔124秒，10分钟内最多2笔</td></tr>
+    <tr style="background:#fafafa;"><td colspan="9" style="font-size:13px;text-align:left;">1、<b>合计成功率：</b>262张合计 12.4%（246/1,987）<br>2、<b>失败原因分布：</b>1,641笔失败中——3DS认证类50.4%（827笔）｜发卡行拒绝34.1%（560笔）｜余额不足12.0%（197笔）｜过期卡2.1%（34笔）｜其他1.4%（23笔）<br>3、<b>短时重试：</b>3张高频卡最短间隔35-53秒、10分钟内最多4-5笔，存在分钟级重试，强度低于异常卡Top15<br>4、<b>逐日形态：</b>①3张高频卡为长周期渗透型——489022******5210持续13天142笔、484783******8888持续20天136笔、482406******4924六天101笔且单日峰值74笔；②259张全失败卡多为一次性少量尝试（2-9笔打完即止，如484783******8108单日9笔后未再现）</td></tr>
+    <tr><td class="tag-green">正常</td><td>未命中以上任一规则——交易行为无异常，共17,085张</td><td>其中535张高活跃高成功率卡（总笔数≥20笔 且 成功率≥80%）贡献全通道<b>32.1%</b>成功金额，是收入基本盘</td><td>17,085（97.4%）</td><td>91,458（92.5%）</td><td>2,123,250.45</td><td>23.22</td><td>—</td><td>—</td></tr>
+    <tr style="background:#fafafa;"><td rowspan="15" style="font-size:13px;color:#666;">代表卡<br>（从上行535张高活跃<br>高成功率卡中<br>按笔数取Top15，<br>合计1,943笔，<br>占该组9.7%）</td><td>445309******4092</td><td>MADA Visa</td><td>251</td><td class="tag-green">93.6%</td><td>9,134.03</td><td>36.39</td><td>8/5-8/25（18天，单日峰值30笔）</td><td>07时（28笔）<br>最短间隔22秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>529415******1997</td><td>MADA MC</td><td>245</td><td class="tag-green">93.1%</td><td>5,695.16</td><td>23.25</td><td>8/3-8/26（20天，单日峰值48笔）</td><td>16时（32笔）<br>最短间隔21秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>454887******4670</td><td>MADA Visa</td><td>164</td><td class="tag-green">89.6%</td><td>5,238.65</td><td>31.94</td><td>8/20-8/26（7天，单日峰值43笔）</td><td>18时（18笔）<br>最短间隔78秒，10分钟内最多3笔</td></tr>
+    <tr style="background:#fafafa;"><td>557812******5682</td><td>MADA MC</td><td>133</td><td class="tag-green">92.5%</td><td>13,585.75</td><td>102.15</td><td>8/5-8/26（19天，单日峰值16笔）</td><td>01时（13笔）<br>最短间隔139秒，10分钟内最多3笔</td></tr>
+    <tr style="background:#fafafa;"><td>454887******8307</td><td>MADA Visa</td><td>119</td><td class="tag-green">93.3%</td><td>1,169.40</td><td>9.83</td><td>8/14-8/25（10天，单日峰值28笔）</td><td>04时（13笔）<br>最短间隔109秒，10分钟内最多3笔</td></tr>
+    <tr style="background:#fafafa;"><td>223379******8218</td><td>MADA MC</td><td>114</td><td class="tag-green">90.4%</td><td>11,825.42</td><td>103.73</td><td>8/6-8/26（19天，单日峰值11笔）</td><td>06时（31笔）<br>最短间隔13秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>490980******3854</td><td>MADA Visa</td><td>113</td><td class="tag-green">83.2%</td><td>770.86</td><td>6.82</td><td>8/1-8/26（23天，单日峰值17笔）</td><td>04时（14笔）<br>最短间隔44秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>411515******5850</td><td>MADA Visa</td><td>111</td><td class="tag-green">98.2%</td><td>1,404.47</td><td>12.65</td><td>8/4-8/26（17天，单日峰值17笔）</td><td>22时（12笔）<br>最短间隔26秒，10分钟内最多3笔</td></tr>
+    <tr style="background:#fafafa;"><td>428671******3862</td><td>MADA Visa</td><td>110</td><td class="tag-green">89.1%</td><td>7,310.03</td><td>66.45</td><td>8/17-8/26（7天，单日峰值29笔）</td><td>21时（18笔）<br>最短间隔53秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>484783******9735</td><td>MADA Visa</td><td>110</td><td class="tag-green">90.9%</td><td>4,739.79</td><td>43.09</td><td>8/15-8/25（10天，单日峰值24笔）</td><td>20时（11笔）<br>最短间隔26秒，10分钟内最多5笔</td></tr>
+    <tr style="background:#fafafa;"><td>438877******4513</td><td>MADA Visa</td><td>101</td><td class="tag-green">95.0%</td><td>1,436.02</td><td>14.22</td><td>8/4-8/25（18天，单日峰值17笔）</td><td>06时（13笔）<br>最短间隔18秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>420132******4863</td><td>MADA Visa</td><td>97</td><td class="tag-green">80.4%</td><td>1,939.88</td><td>20.00</td><td>8/4-8/26（19天，单日峰值26笔）</td><td>00时（12笔）<br>最短间隔58秒，10分钟内最多3笔</td></tr>
+    <tr style="background:#fafafa;"><td>439420******6375</td><td>MADA Visa</td><td>95</td><td class="tag-green">98.9%</td><td>908.10</td><td>9.56</td><td>8/5-8/26（16天，单日峰值17笔）</td><td>14时（11笔）<br>最短间隔93秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>444494******8278</td><td>MADA Visa</td><td>90</td><td class="tag-green">90.0%</td><td>1,061.24</td><td>11.79</td><td>8/4-8/26（13天，单日峰值25笔）</td><td>19时（10笔）<br>最短间隔18秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td>444494******5314</td><td>MADA Visa</td><td>90</td><td class="tag-green">81.1%</td><td>4,628.89</td><td>51.43</td><td>8/8-8/22（15天，单日峰值17笔）</td><td>00时（12笔）<br>最短间隔21秒，10分钟内最多4笔</td></tr>
+    <tr style="background:#fafafa;"><td colspan="9" style="font-size:13px;text-align:left;">1、<b>合计成功率：</b>535张合计 <b class="tag-green">90.2%</b>（18,083/20,044）；Top15代表卡合计 91.1%<br>2、<b>失败原因分布：</b>1,961笔失败中——3DS认证类47.8%（937笔）｜余额不足36.9%（724笔）｜发卡行拒绝10.1%（199笔）｜过期卡2.7%（53笔）｜其他2.4%（48笔）；Top15失败中余额不足占<b>44.5%</b>（真实持卡人偶发余额不足、重试后成功，与异常卡以3DS认证失败为主形成对照）<br>3、<b>短时重试：</b>Top15最短间隔13-139秒、10分钟内最多3-5笔，存在分钟级重试但强度低于异常卡Top15<br>4、<b>逐日形态：</b>以多日分散消费为主——535张中298张活跃8-14天、168张活跃1-7天、69张活跃15天以上；无单日爆发形态，单日峰值最高48笔（529415******1997，未超50笔关注线）</td></tr>
+  </table>
+
+  <div class="note">
+    <b>结论：存在问题，规模可控。</b>① 1.2%的卡（211张）以高频失败方式试卡（笔数多、成功率不足两三成、短周期密集尝试），贡献了全通道14.3%的失败笔数，符合盗卡测试特征，建议落地"单卡单日失败≥10次拦截、累计失败≥15次拦截"（跨两MID合并计算）；② 262张关注卡规模小，人工核实3张单日超50笔的卡即可；③ 其余97.4%的卡行为正常，无需要干预的群体性问题。
+  </div>
+
+  <h3>4.4 高频交易卡明细（同卡交易笔数Top10）</h3>
+  <table>
+    <tr><th>卡号（脱敏）</th><th>卡组</th><th>交易笔数</th><th>成功</th><th>失败</th><th>占比最高的失败原因</th><th>成功率</th><th>交易金额(USD)</th><th>笔均金额(USD)</th><th>单日笔均（笔/活跃天）</th><th>活跃区间</th><th>跨MID</th><th>行为判定（见4.3.1）</th></tr>
+    <tr><td>432328******3400</td><td>MADA Visa</td><td>295</td><td>28</td><td>267</td><td>3DS认证类 91.0%（243/267）</td><td class="tag-red">9.5%</td><td>15,612.46</td><td>52.92</td><td>59.0（295笔/5天）</td><td>8/22-8/26（5天）</td><td>是</td><td class="tag-red">异常：疑似盗卡测试</td></tr>
+    <tr><td>445309******4092</td><td>MADA Visa</td><td>251</td><td>235</td><td>16</td><td>余额不足 100.0%（16/16）</td><td class="tag-green">93.6%</td><td>9,134.03</td><td>36.39</td><td>13.9（251笔/18天）</td><td>8/5-8/25</td><td>是</td><td class="tag-green">正常：高活跃高成功率卡</td></tr>
+    <tr><td>529415******1997</td><td>MADA MC</td><td>245</td><td>228</td><td>17</td><td>3DS认证类 52.9%（9/17）</td><td class="tag-green">93.1%</td><td>5,695.16</td><td>23.25</td><td>12.3（245笔/20天）</td><td>8/3-8/26</td><td>是</td><td class="tag-green">正常：高活跃高成功率卡</td></tr>
+    <tr><td>476215******0685</td><td>VISA</td><td>222</td><td>49</td><td>173</td><td>3DS认证类 48.6%（84/173）</td><td class="tag-red">22.1%</td><td>12,622.44</td><td>56.86</td><td>10.6（222笔/21天）</td><td>8/1-8/22</td><td>是</td><td class="tag-red">异常：疑似盗卡测试</td></tr>
+    <tr><td>484783******5686</td><td>MADA Visa</td><td>218</td><td>39</td><td>179</td><td>3DS认证类 84.4%（151/179）</td><td class="tag-red">17.9%</td><td>13,535.54</td><td>62.09</td><td>12.1（218笔/18天）</td><td>8/4-8/26</td><td>是</td><td class="tag-red">异常：疑似盗卡测试</td></tr>
+    <tr><td>484783******3913</td><td>MADA Visa</td><td>208</td><td>64</td><td>144</td><td>3DS认证类 98.6%（142/144）</td><td class="tag-red">30.8%</td><td>14,438.14</td><td>69.41</td><td>8.7（208笔/24天）</td><td>8/1-8/25</td><td>是</td><td>正常：常规交易</td></tr>
+    <tr><td>484783******9689</td><td>MADA Visa</td><td>208</td><td>116</td><td>92</td><td>3DS认证类 87.0%（80/92）</td><td>55.8%</td><td>1,546.95</td><td>7.44</td><td>11.6（208笔/18天）</td><td>8/3-8/25</td><td>是</td><td>正常：常规交易</td></tr>
+    <tr><td>484783******4454</td><td>MADA Visa</td><td>181</td><td>80</td><td>101</td><td>3DS认证类 71.3%（72/101）</td><td>44.2%</td><td>1,868.92</td><td>10.33</td><td>8.6（181笔/21天）</td><td>8/1-8/21</td><td>否</td><td>正常：常规交易</td></tr>
+    <tr><td>454887******4670</td><td>MADA Visa</td><td>164</td><td>147</td><td>17</td><td>3DS认证类 70.6%（12/17）</td><td class="tag-green">89.6%</td><td>5,238.65</td><td>31.94</td><td>23.4（164笔/7天）</td><td>8/20-8/26（7天）</td><td>是</td><td class="tag-green">正常：高活跃高成功率卡</td></tr>
+    <tr><td>484783******3280</td><td>MADA Visa</td><td>163</td><td>94</td><td>69</td><td>3DS认证类 71.0%（49/69）</td><td>57.7%</td><td>6,872.10</td><td>42.16</td><td>12.5（163笔/13天）</td><td>8/14-8/26</td><td>是</td><td>正常：常规交易</td></tr>
+  </table>
+  <div class="note">
+    <b>高频卡三类行为模式：</b><br>
+    1、<b>高成功率型（3张）</b>：445309******4092、529415******1997、454887******4670，成功率89%-94%，持续多日成功交易，判定"正常：高活跃高成功率卡"<br>
+    2、<b>低成功率型（3张）</b>：432328******3400、476215******0685、484783******5686，成功率9%-22%、失败占比80%以上，判定"异常：疑似盗卡测试"；Top1卡432328******3400单日峰值79笔，建议纳入同卡失败限频与金额累计监控<br>
+    3、<b>中间形态（4张）</b>：484783******3913等，成功率30.8%-57.7%，未触及异常阈值，判定"正常：常规交易"，暂不拦截、纳入观察<br>
+    <b>建议监控规则落地点（拦截=实时阻断交易；标记=交易正常放行、进观察名单供人工核实）：</b><br>
+    1、<b>拦截类</b>：① 单卡日失败≥10次拦截——盗卡测试核心特征为反复失败重试（211张异常卡5,398笔中4,609笔失败、占85%），失败维度可精准命中且本期零误伤；② 同卡日笔数&gt;50笔拦截——本期仅7个卡-日组合触发，兜底防极端高频<br>
+    2、<b>标记类</b>：① 同卡日笔数21笔以上、同卡累计失败≥20次——标记观察不做拦截；② 单卡周期累计金额≥5,000 USD标记——正常高价值客户也会累计大金额，先人工核实再决定处置<br>
+    3、<b>口径要求</b>：跨MID同卡合并监控（3,665张卡跨两MID，需合并口径防止单MID视角漏判）<br>
+    <b>笔数限频口径测算结论：</b>按单卡号总笔数限频（日≤3笔、月≤5笔）将拦截全渠道54.0%交易（其中成功交易占56.8%）；按单卡号成功笔数限频（日成功≤3笔、月成功≤5笔）对异常卡覆盖率仅5.5%（失败笔不计数、全部放行）。笔数维度难以区分盗卡测试与正常高频消费（如482406******4924单日74笔、成功率92.1%），两类口径均不建议直接落地拦截，限频应以失败维度为主。
+  </div>
+</div>
+
+<!-- 五、发卡行分析 -->
+<div class="section">
+  <h2>五、发卡行维度分析（用户行为/金额/时段）</h2>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="label">主力发卡行 AL RAJHI</div><div class="value">32.4%</div><div class="sub">31,998笔，占全量交易三分之一</div></div>
+    <div class="kpi red"><div class="label">发卡行信息缺失交易</div><div class="value">59,614笔</div><div class="sub">占60.3%，多为3DS认证中断交易</div></div>
+    <div class="kpi green"><div class="label">阿联酋发卡行成功率</div><div class="value">93%+</div><div class="sub">ADCB/ADIB/FAB均超93%</div></div>
+  </div>
+  <h3>5.1 发卡行交易明细Top10（按笔数）</h3>
+  <table>
+    <tr><th>发卡行</th><th>国家</th><th>总笔数</th><th>成功笔数</th><th>成功率</th><th>总金额(USD)</th><th>成功金额(USD)</th><th>平均单笔金额(USD)</th></tr>
+    <tr><td>（发卡行信息缺失）</td><td>—</td><td>59,614</td><td>36,646</td><td>61.47%</td><td>1,448,221.44</td><td>869,960.73</td><td>24.29</td></tr>
+    <tr><td>AL RAJHI BANKING AND INVESTMENT CORP.</td><td>沙特</td><td>31,998</td><td>23,762</td><td>74.26%</td><td>653,856.36</td><td>469,760.52</td><td>20.43</td></tr>
+    <tr><td>THE SAUDI NATIONAL BANK</td><td>沙特</td><td>3,896</td><td>3,055</td><td>78.41%</td><td>103,277.19</td><td>81,662.05</td><td>26.51</td></tr>
+    <tr><td>ARAB NATIONAL BANK</td><td>沙特</td><td>943</td><td>694</td><td>73.59%</td><td>34,720.52</td><td>27,634.34</td><td>36.82</td></tr>
+    <tr><td>RIYAD BANK</td><td>沙特</td><td>784</td><td>474</td><td class="tag-red">60.46%</td><td>56,177.91</td><td>38,047.43</td><td class="tag-orange">71.66</td></tr>
+    <tr><td>AL BILAD BANK</td><td>沙特</td><td>600</td><td>368</td><td class="tag-red">61.33%</td><td>9,449.14</td><td>5,257.84</td><td>15.75</td></tr>
+    <tr><td>ABU DHABI COMMERCIAL BANK</td><td>阿联酋</td><td>338</td><td>320</td><td class="tag-green">94.67%</td><td>8,536.27</td><td>7,452.48</td><td>25.26</td></tr>
+    <tr><td>EMIRATES NBD BANK (P.J.S.C.)</td><td>阿联酋</td><td>217</td><td>158</td><td>72.81%</td><td>7,024.72</td><td>4,572.50</td><td>32.37</td></tr>
+    <tr><td>ABU DHABI ISLAMIC BANK</td><td>阿联酋</td><td>132</td><td>129</td><td class="tag-green">97.73%</td><td>3,127.40</td><td>2,520.80</td><td>23.69</td></tr>
+    <tr><td>FIRST ABU DHABI BANK PJSC</td><td>阿联酋</td><td>79</td><td>74</td><td class="tag-green">93.67%</td><td>4,664.08</td><td>4,577.81</td><td>59.04</td></tr>
+  </table>
+  <div class="charts-2col">
+    <div id="chartIssuer" class="chart-sm"></div>
+    <div id="chartIssuerAvg" class="chart-sm"></div>
+  </div>
+  <div class="note">
+    <b>分析结论：</b>① AL RAJHI为绝对主力发卡行（占有发卡行名称交易的93.3%），成功率74.26%，平均单笔20.43 USD，其成功率变化对整体影响最大，建议单独监控；② RIYAD BANK平均单笔71.66 USD为沙特发卡行最高（整体均值23.70 USD的3倍），但成功率60.46%最低——大额交易被发卡行拒绝的概率高，可作为大额交易成功率专项优化对象；③ 阿联酋各行（ADCB 94.67%、ADIB 97.73%、FAB 93.67%）成功率均在93%以上，验证该行用户资质与风控策略良好；④ 发卡行信息缺失的59,614笔成功率61.47%，低于有发卡行名称交易的70.65%，缺失部分集中在3DS认证中断交易（通道在认证未完成时不返回发卡行信息），属数据完整性问题而非独立风险。
+  </div>
+  <h3>5.2 发卡行用户交易时段分布（主要发卡行）</h3>
+  <div id="chartIssuerHour" class="chart-sm"></div>
+  <table>
+    <tr><th>发卡行</th><th>00-06时</th><th>06-12时</th><th>12-18时</th><th>18-24时</th><th>高峰时段</th></tr>
+    <tr><td>AL RAJHI（沙特）</td><td>35%</td><td>19%</td><td>20%</td><td>27%</td><td>00-06时（沙特本地凌晨）</td></tr>
+    <tr><td>THE SAUDI NATIONAL BANK</td><td>32%</td><td>20%</td><td>20%</td><td>28%</td><td>00-06时</td></tr>
+    <tr><td>ARAB NATIONAL BANK</td><td>31%</td><td>20%</td><td>21%</td><td>29%</td><td>00-06时</td></tr>
+    <tr><td>RIYAD BANK</td><td>33%</td><td>24%</td><td>22%</td><td>22%</td><td>00-06时</td></tr>
+    <tr><td>AL BILAD BANK</td><td>36%</td><td>12%</td><td>19%</td><td>33%</td><td>00-06时 / 18-24时双峰</td></tr>
+    <tr><td>ABU DHABI COMMERCIAL（阿联酋）</td><td>35%</td><td>10%</td><td>22%</td><td>33%</td><td>00-06时 / 18-24时</td></tr>
+  </table>
+  <div class="note">沙特主要发卡行的持卡人交易集中在系统时间00-06时（占比31%-36%）。系统时间（东八区）00-06时对应沙特本地时间（UTC+3）19-24时前后的晚间活跃时段，符合本地用户晚间消费习惯；18-24时系统时间对应沙特午后时段为次高峰。该时段分布可作为风控规则的时间基线，偏离该分布的账户/卡交易可标记核查。</div>
+</div>
+
+<!-- 六、失败原因 -->
+<div class="section">
+  <h2>六、失败原因分析</h2>
+  <div class="note">已剔除744笔"处理中"悬挂交易（3DS认证未完成、通道未返回最终结果），以下统计仅针对最终状态为"失败"的32,222笔交易。</div>
+  <h3>6.1 失败大类归因</h3>
+  <div class="charts-2col">
+    <div id="chartFailPie" class="chart-sm"></div>
+    <div id="chartFailBar" class="chart-sm"></div>
+  </div>
+  <table>
+    <tr><th>大类</th><th>笔数</th><th>占失败比</th><th>说明</th></tr>
+    <tr><td>3DS认证相关</td><td>16,055</td><td>49.8%</td><td>认证失败/超时/被拒/不可用/未完成</td></tr>
+    <tr><td>余额不足</td><td>9,524</td><td>29.6%</td><td>INSUFFICIENT_FUNDS</td></tr>
+    <tr><td>交易拒绝</td><td>5,515</td><td>17.1%</td><td>发卡行综合拒绝（DECLINED）</td></tr>
+    <tr><td>过期卡</td><td>903</td><td>2.8%</td><td>EXPIRED_CARD</td></tr>
+    <tr><td>其他</td><td>225</td><td>0.7%</td><td>未分类失败</td></tr>
+  </table>
+  <h3>6.2 失败响应明细Top10</h3>
+  <table>
+    <tr><th>排名</th><th>响应信息</th><th>笔数</th><th>占失败比</th></tr>
+    <tr><td>1</td><td>FAILED;INSUFFICIENT_FUNDS（余额不足）</td><td>9,524</td><td>29.56%</td></tr>
+    <tr><td>2</td><td>PENDING;AUTHENTICATION_PENDING;U（3DS认证未完成挂起）</td><td>8,436</td><td>26.18%</td></tr>
+    <tr><td>3</td><td>FAILED;DECLINED（发卡行拒绝）</td><td>5,469</td><td>16.97%</td></tr>
+    <tr><td>4</td><td>DECLINED;AUTHENTICATION_REJECTED;R;01（3DS认证被拒）</td><td>2,246</td><td>6.97%</td></tr>
+    <tr><td>5</td><td>DECLINED;AUTHENTICATION_FAILED;N;01（3DS认证失败）</td><td>1,707</td><td>5.30%</td></tr>
+    <tr><td>6</td><td>FAILED;EXPIRED_CARD（过期卡）</td><td>903</td><td>2.80%</td></tr>
+    <tr><td>7</td><td>AUTHENTICATION_IN_PROGRESS;AUTHENTICATION_AVAILABLE;U（认证中断）</td><td>821</td><td>2.55%</td></tr>
+    <tr><td>8</td><td>DECLINED;AUTHENTICATION_FAILED;N;08</td><td>670</td><td>2.08%</td></tr>
+    <tr><td>9</td><td>DECLINED;AUTHENTICATION_FAILED;N;12</td><td>528</td><td>1.64%</td></tr>
+    <tr><td>10</td><td>DECLINED;AUTHENTICATION_FAILED;N;14</td><td>519</td><td>1.61%</td></tr>
+  </table>
+  <div class="note">
+    <b>分析结论：</b>① 失败的一半（49.8%）发生在3DS认证环节，其中"认证挂起"8,436笔（26.18%）为用户进入发卡行认证页后未完成即退出，并非发卡行拒绝——这部分用户有支付意愿，是最大可挽回空间；认证页本身属发卡行ACS界面、我方无法干预，收单侧可做的为对低风险小额交易申请3DS豁免（exemptions）减少进入认证页的机会；② 余额不足9,524笔（29.6%）为用户侧因素，通道无法优化，但高频重复尝试余额不足的卡可纳入提醒；③ 发卡行综合拒绝5,469笔（17.0%）与过期卡903笔（2.8%）属持卡人卡片状态问题，建议在支付前端增加卡片有效期校验前置提示，可提前拦截约900笔无效请求；④ 与7月对比成功率下降2.49pct，对应失败增加主要来自3DS认证挂起类，与交易量放量（部分新用户首次认证流失）相关。
+  </div>
+</div>
+
+<!-- 七、用户行为 -->
+<div class="section">
+  <h2>七、用户交易行为分析（时段/金额）</h2>
+  <h3>7.1 24小时交易分布</h3>
+  <div id="chartHour" class="chart"></div>
+  <table>
+    <tr><th>时段（系统时间）</th><th>笔数</th><th>占比</th><th>对应沙特本地时间</th><th>说明</th></tr>
+    <tr><td>00-06时</td><td>32,942</td><td>33.3%</td><td>19-24时（晚高峰）</td><td>全天最高峰，05时达峰6,189笔</td></tr>
+    <tr><td>18-24时</td><td>25,865</td><td>26.2%</td><td>12-17时（午后）</td><td>次高峰</td></tr>
+    <tr><td>06-12时</td><td>20,391</td><td>20.6%</td><td>00-05时（凌晨）</td><td>低位区，09-11时最低</td></tr>
+    <tr><td>12-18时</td><td>19,645</td><td>19.9%</td><td>06-11时（早晨）</td><td>低谷，12时成功率61.5%为全天最低</td></tr>
+  </table>
+  <p style="font-size:13px;color:#666;line-height:1.8;">成功率全天稳定在61.5%-68.7%区间，未出现某时段断崖式失败，说明失败主要与卡/认证方式相关而非时段性系统问题。两MID时段分布形态一致，PRECLOT晚间（18-24时）成功率71%-73%略高于日间。</p>
+  <div class="note"><b>分析结论（时段）：</b>交易高峰为系统时间00-06时（33.3%，对应沙特本地19-24时晚间），低谷为系统时间09-13时——系统维护、版本发布应安排在系统时间09-13时执行，对交易影响最小；营销/运营活动投放按沙特本地晚间（系统时间00-06时）节奏安排。</div>
+  <h3>7.2 成功交易金额分布</h3>
+  <div id="chartAmtBucket" class="chart-sm"></div>
+  <table>
+    <tr><th>金额区间(USD)</th><th>成功笔数</th><th>占成功比</th><th>成功金额(USD)</th><th>金额占比</th></tr>
+    <tr><td>&lt;10</td><td>32,672</td><td>49.6%</td><td>203,611.47</td><td>13.4%</td></tr>
+    <tr><td>10-30</td><td>25,212</td><td>38.3%</td><td>472,829.38</td><td>31.1%</td></tr>
+    <tr><td>30-50</td><td>0</td><td>0%</td><td>0.00</td><td>0%</td></tr>
+    <tr><td>50-100</td><td>5,526</td><td>8.4%</td><td>342,415.85</td><td>22.5%</td></tr>
+    <tr><td>100-200</td><td>1,597</td><td>2.4%</td><td>210,972.10</td><td>13.9%</td></tr>
+    <tr><td>200-500</td><td>636</td><td>1.0%</td><td>168,159.60</td><td>11.1%</td></tr>
+    <tr><td>≥500</td><td>234</td><td>0.4%</td><td>123,744.60</td><td>8.1%</td></tr>
+  </table>
+  <div class="note">
+    <b>分析结论（金额）：</b>① 金额分布呈明显价格点特征：30-50 USD区间0笔，成功交易集中在&lt;30 USD（87.9%），呈现5.28/7.92/13.20/26.39/52.78/131.95/263.90等固定档位，为典型虚拟商品/会员订阅定价结构；② 笔数看是小额业务，但金额贡献呈长尾——单笔≥200 USD仅870笔（1.4%）贡献19.2%成功金额（29.2万USD），大额交易的失败对营收影响放大，建议对≥200 USD交易单独监控失败原因；③ 单笔金额上限263.90 USD，无异常超大额交易，当前交易金额与商户业务类型匹配。
+  </div>
+</div>
+
+<!-- 八、结论 -->
+<div class="section">
+  <h2>八、数据结论</h2>
+  <table class="conclusion-table">
+    <tr><th>维度</th><th>结论</th></tr>
+    <tr><td>交易规模</td><td>8月1-26日合计98,843笔、成功金额1,521,733 USD；日均成功金额58,528 USD为7月的6.1倍，8月10日后日均环比上旬增长135%，来源为原MID放量+新MID PRECLOT（8/11启用，贡献21,122笔/358,576 USD；两MID同属一个业务主体）</td></tr>
+    <tr><td>形态判断</td><td>8月放量符合业务正常形态：卡BIN结构与7月基本一致，金额档位、时段分布在放量前后几乎重合（30-50 USD区间持续0笔的固定定价特征、沙特晚间高峰均保持），成功率仅缓降2.49pct；需关注卡均笔数由3.4升至5.4笔/卡及343张全失败卡的盗卡测试行为</td></tr>
+    <tr><td>成功率</td><td>整体66.65%，较7月（69.14%）下降2.49pct；主因MADA Visa成功率由71.74%降至67.72%（-4.02pct），其占全量84.7%为结构性主因</td></tr>
+    <tr><td>卡组结构</td><td>MADA合计92.5%（Visa 84.7%/MC 7.5%），VISA 4.5%、MasterCard 3.1%；VISA/MC成功率环比大幅提升（+35.09/+41.34pct），归因：主因为卡号支付自身改善（占提升72%/90%），Apple Pay放量次要拉动，Google Pay小幅拖累</td></tr>
+    <tr><td>手机钱包</td><td>Apple Pay/Google Pay合计16,596笔（占卡支付16.79%），贡献成功金额26.95%（410,106 USD），成功均单32.45 USD为纯卡支付的1.55倍；Apple Pay成功率86.20%为全渠道最高，Google Pay仅50.08%（其中国际VISA/MC近乎全失败），建议排查Google Pay国际卡限制并引导用户使用Apple Pay</td></tr>
+    <tr><td>卡BIN归属地</td><td>92.5%为沙特MADA卡；非沙特卡以UAE为主（3.8%，成功率88.33%）；20,267笔发卡行信息缺失（3DS认证中断所致，成功率27.88%），剔除后MADA卡实际成功率79.20%</td></tr>
+    <tr><td>商户行为</td><td>两MID同属一个业务主体，3,665张卡跨MID交易（占20.9%）属正常分流；343张卡≥5笔全部失败（合计2,827笔）；Top10高频卡中3张成功率低于23%、单卡累计尝试金额超1.2万USD，符合盗卡测试特征，建议落地同卡日失败限频规则（跨MID合并口径）</td></tr>
+    <tr><td>发卡行</td><td>AL RAJHI为绝对主力（占有发卡行名称交易的93.3%，成功率74.26%）；RIYAD BANK均单71.66 USD最高但成功率60.46%最低（大额被拒多）；阿联酋各行成功率93%以上；发卡行信息缺失交易占60.3%（3DS认证中断所致）</td></tr>
+    <tr><td>用户时段</td><td>系统时间00-06时为高峰（33.3%，对应沙特晚间），全天成功率稳定61.5%-68.7%，无时段性异常</td></tr>
+    <tr><td>金额结构</td><td>固定价格档位特征明显（30-50区间0笔），&lt;30 USD占成功笔数87.9%，≥200 USD占笔数1.4%贡献金额19.2%</td></tr>
+    <tr><td>失败原因</td><td>3DS认证相关49.8%（16,055笔）为最大因素，余额不足29.6%，发卡行拒绝17.1%</td></tr>
+    <tr><td>欺诈情况</td><td>8月全月拒付19笔/992.29 USD（本期新增14笔/438.10 + 上期已标记8507的5笔/554.19），涉及5张卡（均为MADA Visa），拒付率0.029%（金额占比0.065%）；另收到7月订单拒付3笔/52.79 USD（卡484783******1555，7月拒付累计7笔/250.72 USD）。7-8月累计7张欺诈卡中6张属484783 BIN段，疑似该发卡行卡片存在泄露源头，建议列入BIN段重点监控；重点关注484783******4390（65笔跨MID、成功1,596.66 USD，已拒付仅303.49 USD，其余34笔成功存在后续拒付风险）；历史欺诈卡484783******8507本期8月3日后全部失败，已失去成功通过能力，其未拒付的1笔成功（13.20 USD）存在滞后拒付可能</td></tr>
+  </table>
+</div>
+
+</div>
+
+<script>
+const days=['8/1','8/2','8/3','8/4','8/5','8/6','8/7','8/8','8/9','8/10','8/11','8/12','8/13','8/14','8/15','8/16','8/17','8/18','8/19','8/20','8/21','8/22','8/23','8/24','8/25','8/26'];
+const dayAmt=[25555.77,28514.10,25909.55,32727.19,51537.39,40459.93,66165.21,66573.16,83327.06,95111.76,86882.37,67116.50,69125.65,97499.99,116195.30,82576.14,106531.54,111387.77,113888.85,168031.65,140513.33,101118.00,94025.34,137149.26,176139.84,158442.49];
+const dayOkAmt=[16532.28,18102.54,17289.82,23661.22,35092.52,27899.56,43201.29,44974.22,53217.71,63680.98,57022.66,45452.26,48901.95,59976.09,69396.22,58388.28,68733.32,68363.12,68385.48,104540.04,97564.84,61460.20,59317.98,87858.26,112984.79,109735.37];
+const dayRate=[66.4,67.2,68.6,70.2,68.8,65.4,65.8,68.7,68.3,69.9,69.3,69.9,68.5,64.8,58.2,66.1,66.5,65.1,64.5,64.8,67.4,65.8,64.3,67.8,68.0,70.5];
+
+function mk(id,opt){ const c=echarts.init(document.getElementById(id)); c.setOption(opt); window.addEventListener('resize',()=>c.resize()); }
+
+mk('chartDay',{
+  tooltip:{trigger:'axis'}, legend:{data:['总交易金额','成功交易金额','成功率']},
+  grid:{left:70,right:70,bottom:60,top:50}, dataZoom:[{type:'slider',height:20,bottom:8}],
+  xAxis:{type:'category',data:days},
+  yAxis:[{type:'value',name:'金额(USD)'},{type:'value',name:'成功率%',min:50,max:75}],
+  series:[
+    {name:'总交易金额',type:'bar',data:dayAmt,itemStyle:{color:'#1E88E5'}},
+    {name:'成功交易金额',type:'bar',data:dayOkAmt,itemStyle:{color:'#43A047'}},
+    {name:'成功率',type:'line',yAxisIndex:1,data:dayRate,itemStyle:{color:'#FF8F00'},lineStyle:{width:2}}
+  ]});
+
+mk('chartHistAmt',{
+  title:{text:'日均成功金额趋势（USD/日）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, grid:{left:80,right:30,bottom:40,top:50},
+  xAxis:{type:'category',data:['6月','7月','8月上旬(1-9)','8月下旬(10-26)']},
+  yAxis:{type:'value'},
+  series:[{type:'bar',data:[28,9624,31108,73045],itemStyle:{color:'#1E88E5'},label:{show:true,position:'top'}}]});
+
+mk('chartHistRate',{
+  title:{text:'成功率趋势',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, grid:{left:60,right:40,bottom:40,top:50},
+  xAxis:{type:'category',data:['6月','7月','8月上旬(1-9)','8月下旬(10-26)']},
+  yAxis:{type:'value',min:50,max:75,axisLabel:{formatter:'{value}%'}},
+  series:[{type:'line',data:[53.97,69.14,67.76,66.41],itemStyle:{color:'#FF8F00'},lineStyle:{width:3},label:{show:true,position:'bottom'}}]});
+
+mk('chartGrpAmt',{
+  title:{text:'各卡组交易金额对比（USD）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, legend:{data:['总金额','成功金额'],bottom:0}, grid:{left:90,right:30,bottom:60,top:50},
+  xAxis:{type:'value'},
+  yAxis:{type:'category',data:['MasterCard','VISA','MADA Other','MADA MC','MADA Visa']},
+  series:[
+    {name:'总金额',type:'bar',data:[80499.07,137009.96,13609.63,242960.79,1868425.69],itemStyle:{color:'#1E88E5'},label:{show:true,position:'right'}},
+    {name:'成功金额',type:'bar',data:[49258.52,60250.44,11408.54,172592.01,1228223.49],itemStyle:{color:'#43A047'}}
+  ]});
+
+mk('chartGrpPie',{
+  title:{text:'卡组交易笔数占比',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'item',formatter:'{b}: {c}笔 ({d}%)'},
+  series:[{type:'pie',radius:['35%','65%'],center:['50%','55%'],
+    data:[{value:83753,name:'MADA Visa',itemStyle:{color:'#1E88E5'}},{value:7438,name:'MADA MC',itemStyle:{color:'#43A047'}},{value:4420,name:'VISA',itemStyle:{color:'#FF8F00'}},{value:3028,name:'MasterCard',itemStyle:{color:'#8E24AA'}},{value:204,name:'MADA Other',itemStyle:{color:'#90A4AE'}}],
+    label:{formatter:'{b}\n{d}%'}}]});
+
+mk('chartGrpRate',{
+  title:{text:'各卡组成功率（%）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, grid:{left:90,right:60,bottom:30,top:50},
+  xAxis:{type:'value',max:80,axisLabel:{formatter:'{value}%'}},
+  yAxis:{type:'category',data:['VISA','MADA Other','MADA MC','MasterCard','MADA Visa']},
+  series:[{type:'bar',data:[
+    {value:39.71,itemStyle:{color:'#e53935'}},
+    {value:69.61,itemStyle:{color:'#43A047'}},
+    {value:68.88,itemStyle:{color:'#43A047'}},
+    {value:70.67,itemStyle:{color:'#43A047'}},
+    {value:67.72,itemStyle:{color:'#FF8F00'}}],label:{show:true,position:'right',formatter:'{c}%'}}]});
+
+mk('chartMerch',{
+  title:{text:'商户交易对比（笔数 / 成功金额）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, legend:{bottom:0}, grid:{left:70,right:70,bottom:50,top:50},
+  xAxis:{type:'category',data:['BEACLOT','PRECLOT']},
+  yAxis:[{type:'value',name:'笔数'},{type:'value',name:'成功金额(USD)'}],
+  series:[
+    {name:'总笔数',type:'bar',data:[77721,21122],itemStyle:{color:'#1E88E5'},label:{show:true,position:'top'}},
+    {name:'成功笔数',type:'bar',data:[51309,14568],itemStyle:{color:'#43A047'},label:{show:true,position:'top'}},
+    {name:'成功金额(USD)',type:'bar',yAxisIndex:1,data:[1163156.89,358576.11],itemStyle:{color:'#8E24AA'}}
+  ]});
+
+mk('chartCountry',{
+  title:{text:'卡BIN归属地交易分布（笔数）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, grid:{left:90,right:60,bottom:30,top:50},
+  xAxis:{type:'value'},
+  yAxis:{type:'category',data:['其他25国','印度','美国','巴基斯坦','日本','阿联酋','沙特阿拉伯']},
+  series:[{type:'bar',data:[766,47,98,194,281,3761,91395],itemStyle:{color:'#1E88E5'},label:{show:true,position:'right'}}]});
+
+mk('chartIssuer',{
+  title:{text:'主要发卡行交易笔数与成功率',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, legend:{bottom:0}, grid:{left:60,right:60,bottom:50,top:50},
+  xAxis:{type:'category',data:['AL RAJHI','SAUDI NB','ARAB NB','RIYAD','AL BILAD','ADCB','EMIRATES NBD','ADIB'],axisLabel:{interval:0,rotate:20}},
+  yAxis:[{type:'value',name:'笔数'},{type:'value',name:'成功率%',max:100}],
+  series:[
+    {name:'笔数',type:'bar',data:[31998,3896,943,784,600,338,217,132],itemStyle:{color:'#1E88E5'}},
+    {name:'成功率',type:'line',yAxisIndex:1,data:[74.26,78.41,73.59,60.46,61.33,94.67,72.81,97.73],itemStyle:{color:'#FF8F00'},lineStyle:{width:3},label:{show:true,formatter:'{c}%'}}
+  ]});
+
+mk('chartIssuerAvg',{
+  title:{text:'主要发卡行平均单笔金额（USD）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, grid:{left:60,right:30,bottom:60,top:50},
+  xAxis:{type:'category',data:['AL RAJHI','SAUDI NB','ARAB NB','RIYAD','AL BILAD','ADCB','EMIRATES NBD','ADIB'],axisLabel:{interval:0,rotate:20}},
+  yAxis:{type:'value'},
+  series:[{type:'bar',data:[20.43,26.51,36.82,71.66,15.75,25.26,32.37,23.69],
+    itemStyle:{color:function(p){return p.value>50?'#e53935':'#43A047';}},label:{show:true,position:'top'}}]});
+
+mk('chartIssuerHour',{
+  title:{text:'主要发卡行持卡人交易时段分布（占比%）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, legend:{bottom:0}, grid:{left:60,right:30,bottom:50,top:50},
+  xAxis:{type:'category',data:['00-06时','06-12时','12-18时','18-24时']},
+  yAxis:{type:'value',axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'AL RAJHI',type:'bar',data:[35,19,20,27],itemStyle:{color:'#1E88E5'}},
+    {name:'SAUDI NB',type:'bar',data:[32,20,20,28],itemStyle:{color:'#43A047'}},
+    {name:'RIYAD',type:'bar',data:[33,24,22,22],itemStyle:{color:'#FF8F00'}},
+    {name:'AL BILAD',type:'bar',data:[36,12,19,33],itemStyle:{color:'#8E24AA'}},
+    {name:'ADCB(UAE)',type:'bar',data:[35,10,22,33],itemStyle:{color:'#00897B'}}
+  ]});
+
+mk('chartFailPie',{
+  title:{text:'失败大类归因分布',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'item',formatter:'{b}: {c}笔 ({d}%)'},
+  series:[{type:'pie',radius:['35%','65%'],center:['50%','55%'],
+    data:[{value:16055,name:'3DS认证相关',itemStyle:{color:'#e53935'}},{value:9524,name:'余额不足',itemStyle:{color:'#FF8F00'}},{value:5515,name:'交易拒绝',itemStyle:{color:'#1E88E5'}},{value:903,name:'过期卡',itemStyle:{color:'#8E24AA'}},{value:225,name:'其他',itemStyle:{color:'#90A4AE'}}],
+    label:{formatter:'{b}\n{d}%'}}]});
+
+mk('chartFailBar',{
+  title:{text:'失败响应Top7明细（笔数）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, grid:{left:140,right:50,bottom:30,top:50},
+  xAxis:{type:'value'},
+  yAxis:{type:'category',data:['N;14认证失败','N;12认证失败','过期卡','N;01认证失败','R;01认证被拒','发卡行拒绝','认证挂起','余额不足'].reverse()},
+  series:[{type:'bar',data:[519,528,903,1707,2246,5469,8436,9524].reverse(),itemStyle:{color:'#e53935'},label:{show:true,position:'right'}}]});
+
+const hours=[];for(let i=0;i<24;i++)hours.push(String(i).padStart(2,'0'));
+const hourAll=[4563,5171,5641,5829,5549,6189,5323,4207,3554,2713,2393,2355,2566,2703,3095,3221,3600,4006,4305,4478,4321,4174,4407,4480];
+const hourOk=[3042,3451,3712,3896,3747,4125,3565,2699,2441,1804,1538,1540,1578,1752,2068,2200,2391,2658,2914,3054,2911,2835,2941,3015];
+mk('chartHour',{
+  title:{text:'24小时交易分布（笔数与成功率）',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, legend:{data:['总笔数','成功笔数','成功率'],bottom:0}, grid:{left:70,right:70,bottom:50,top:50},
+  xAxis:{type:'category',data:hours},
+  yAxis:[{type:'value',name:'笔数'},{type:'value',name:'成功率%',min:55,max:75}],
+  series:[
+    {name:'总笔数',type:'bar',data:hourAll,itemStyle:{color:'#1E88E5'}},
+    {name:'成功笔数',type:'bar',data:hourOk,itemStyle:{color:'#43A047'}},
+    {name:'成功率',type:'line',yAxisIndex:1,data:hourAll.map((v,i)=>+(hourOk[i]/v*100).toFixed(1)),itemStyle:{color:'#FF8F00'},lineStyle:{width:2}}
+  ]});
+
+mk('chartAmtBucket',{
+  title:{text:'成功交易金额区间分布',left:'center',textStyle:{fontSize:14}},
+  tooltip:{trigger:'axis'}, legend:{data:['成功笔数','成功金额'],bottom:0}, grid:{left:70,right:70,bottom:50,top:50},
+  xAxis:{type:'category',data:['<10','10-30','30-50','50-100','100-200','200-500','≥500']},
+  yAxis:[{type:'value',name:'笔数'},{type:'value',name:'金额(USD)'}],
+  series:[
+    {name:'成功笔数',type:'bar',data:[32672,25212,0,5526,1597,636,234],itemStyle:{color:'#1E88E5'},label:{show:true,position:'top'}},
+    {name:'成功金额',type:'bar',yAxisIndex:1,data:[203611.47,472829.38,0,342415.85,210972.10,168159.60,123744.60],itemStyle:{color:'#43A047'}}
+  ]});
+</script>
+</body>
+</html>

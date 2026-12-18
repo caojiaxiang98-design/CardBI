@@ -1,0 +1,27 @@
+.env
+.env.app
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+dist/
+build/
+*.egg-info/
+raw/
+*.csv
+*.tmp
+/.superpowers/archive/2026-10-19-local-nonformal-console/
+
+# Local runtime, credentials, and generated dependencies
+.env.*
+!.env*.example
+.superpowers/
+.tmp/
+.uv-cache/
+*.log
+frontend/node_modules/
+frontend/dist/
+frontend/.qa/
+!tests/fixtures/raw_package_v1/data.csv

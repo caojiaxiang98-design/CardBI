@@ -1,0 +1,27 @@
+{% extends "local_validation/base.html" %}
+{% block content %}
+<section class="page-head"><div><h1>新建本机任务</h1><p>机构日期 → 覆盖 → 筛选 → 零来源预览 → 明确确认</p></div></section>
+<section class="local-panel">
+<form id="plan-form">
+  <fieldset><legend>1 · 完整日期与授权机构</legend>
+    <div class="local-fields"><label>开始日期<input name="start" type="date" value="{{ yesterday }}" max="{{ yesterday }}" required></label><label>结束日期<input name="end" type="date" value="{{ yesterday }}" max="{{ yesterday }}" required></label></div>
+    <p>自然日按 Asia/Shanghai 解释；日期并集最多 7 天 / 14 个机构日期单元。2026-08-01 至 08-07 禁止采集；历史失败须另行申请单元重试。</p>
+    {% for identity in actor.institution_ids %}<label class="local-check"><input type="checkbox" name="institution_ids" value="{{ identity }}">{{ 'AUB' if identity == '100570000001' else 'SwiftPass' if identity == '101590000109' else '机构' }} · {{ identity }}</label>{% endfor %}
+    <label class="local-check"><input id="comparison-enabled" type="checkbox">显式选择对比期（等长、早于当前期、不重叠）</label>
+    <div class="local-fields"><label>对比开始日期<input name="comparison_start" type="date" max="{{ yesterday }}" disabled></label><label>对比结束日期<input name="comparison_end" type="date" max="{{ yesterday }}" disabled></label></div>
+  </fieldset>
+  <fieldset><legend>2 · 固定输入覆盖</legend><p id="coverage-summary">先生成机构日期预览；覆盖查询和选项发现均不会启动来源。</p></fieldset>
+  <fieldset id="filter-fields"><legend>3 · 报告筛选（空选为全部）</legend><p id="dimensions-note">采集后可选。仅完整本地输入提供选项，不能输入任意 ID。</p>
+    <div class="local-fields">
+    {% for name, label in [('payment_channel_ids','支付通道'),('owning_channel_ids','所属渠道'),('merchant_keys','商户（机构 + MID）'),('currencies','币种'),('card_types','卡类型'),('payment_type_ids','支付类型'),('three_ds_tags','3DS 标签')] %}<label>{{ label }}<select name="{{ name }}" multiple disabled aria-label="{{ label }}"><option disabled>采集后可选</option></select></label>{% endfor %}
+    </div><button type="button" id="more-dimensions" hidden>加载更多选项</button>
+    <p>同维度 OR，不同维度 AND。更改筛选需重新预览；只生成新报告，复用已验证输入。3DS 标签不代表认证结果，支付类型不推断钱包。</p>
+  </fieldset>
+  <button class="button" id="preview-plan" type="submit" data-write disabled>零来源预览</button>
+</form>
+</section>
+<section class="local-panel" aria-labelledby="preview-heading"><h2 id="preview-heading">4 · 冻结预览与确认</h2><div id="plan-summary" aria-live="polite">尚未生成计划。预览来源启动数恒为 0。</div>
+  <label class="local-check"><input id="consent" type="checkbox" disabled>为列出的缺失单元各授权 1 次来源启动；失败停止，不自动重采。只生成报告时复用固定输入。</label>
+  <button class="button" id="confirm-plan" type="button" disabled>确认并创建任务</button>
+</section>
+{% endblock %}

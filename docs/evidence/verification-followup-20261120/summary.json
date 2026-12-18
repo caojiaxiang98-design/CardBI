@@ -1,0 +1,39 @@
+{
+  "schema": "cardbi.source-verification-followup.v1",
+  "date": "2026-11-20",
+  "business_queries": 1,
+  "business_exports": 1,
+  "failed_business_retries": 0,
+  "bi_writes": 0,
+  "mysql_writes": 0,
+  "additional_failure_response": {
+    "view_id": "Iff8080810196434843481cd30197c50541ab6742",
+    "status": "full_view_range_join_verified",
+    "institution_id": "101590000109",
+    "payment_channel_id": "1261",
+    "business_date": "2026-10-29",
+    "comparison_days": 1,
+    "query_totalRows": 54,
+    "csv_rows": 54,
+    "uniquely_matched_failed_orders": 54,
+    "duplicates": 0,
+    "blank_order_keys": 0,
+    "blank_responses": 0,
+    "consumption_USD": 53,
+    "preauthorization_HKD": 1,
+    "all_channel_failure_coverage_claim": false,
+    "ingested": false
+  },
+  "cached_json_samples": {
+    "files": 8,
+    "rows": 5081,
+    "json_objects": 4480,
+    "issuer_name_nonempty": 1728,
+    "issuer_country_code_nonempty": 3444,
+    "wallet_whitelist_hits": 0,
+    "authentication_or_protocol_key_hits": 0,
+    "complete_population_verified": false
+  },
+  "runtime_configuration_changed": false,
+  "raw_evidence": "raw/verification-followup-20261120"
+}

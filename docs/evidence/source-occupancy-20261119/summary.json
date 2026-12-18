@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-19",
+  "business_queries": 0,
+  "exports": 0,
+  "source_sql_executions": 0,
+  "database_writes": 0,
+  "idle_confirmed": false,
+  "prior_query_terminal_confirmed": false,
+  "source_actions": "paused_pending_authoritative_state",
+  "metadata_and_log_responses": [
+    {
+      "name": "fraud-base.json",
+      "ok": true,
+      "sha256": "a52181bdcd69bd0c0bec35a127ac9fe346b10bdd025a9f5c088d33afa5aa7249"
+    },
+    {
+      "name": "fraud-EXECUTE_SQL.json",
+      "ok": true,
+      "sha256": "e94f26db7dcfc361584dc9c691b6a68045b30291e5562bbf5403b9fba592edf2"
+    },
+    {
+      "name": "fraud-node.json",
+      "ok": true,
+      "sha256": "24687d778bc1765cd35e8bcb8d739cfb623c99f034b4e1fd77690849d45cd606"
+    },
+    {
+      "name": "fraud-original-EXECUTE_SQL.json",
+      "ok": true,
+      "sha256": "684af33a13e3602c97ce745409681ac584f320c43a044aedb974487b55b85332"
+    },
+    {
+      "name": "fraud-original-RAWSQL_BUSINESS_VIEW_SEARCH.json",
+      "ok": true,
+      "sha256": "ca3e3fb51811d31ac1677142215ac9a525d18fc762eef719dd46baa516b9fb68"
+    },
+    {
+      "name": "fraud-RAWSQL_BUSINESS_VIEW_SEARCH.json",
+      "ok": true,
+      "sha256": "9dd23642b3c96188dd2bc7b84443cc37bc85e8ee8b5fd356df9d9cc79e7f7d5b"
+    },
+    {
+      "name": "log-types.json",
+      "ok": true,
+      "sha256": "991144e305095368634eda8ab4d84912b1c73f058e54f1c8ab1a371b6ba7a5ce"
+    },
+    {
+      "name": "wallet-base.json",
+      "ok": true,
+      "sha256": "3deb4606a522d132e1f0c2e6768c9104d0250f6199e85ea94cd979e440840098"
+    },
+    {
+      "name": "wallet-EXECUTE_SQL.json",
+      "ok": true,
+      "sha256": "7f374cf11b6e87bee29e01f9293276a5d2596948162f85eea93660b9c454034f"
+    },
+    {
+      "name": "wallet-node.json",
+      "ok": true,
+      "sha256": "89513b02809dfbf0418ce624480fb77a783cfd6deda9b6e62fbff55e0d3935b2"
+    },
+    {
+      "name": "wallet-RAWSQL_BUSINESS_VIEW_SEARCH.json",
+      "ok": true,
+      "sha256": "9f1b2c379ba1f8e133cbda2f85a2993118ad6f69448b3bd5312008f050fc19df"
+    }
+  ],
+  "field_followup_manifest_sha256": "da7b5c78a15d07b11e644771c67eae66720e29a0e00c64b77573fb783f639abc"
+}

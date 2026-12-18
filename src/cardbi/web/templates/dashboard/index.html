@@ -1,0 +1,110 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<section class="section" id="local-runs-panel" hidden aria-labelledby="local-runs-heading">
+  <h2 id="local-runs-heading">本次采集与内嵌报告</h2>
+  <p>非正式 / 全天完整性未核实。新运行失败时保留上次已就绪报告，不代表本次采集成功。</p>
+  <button type="button" id="local-runs-refresh">刷新最近运行（只读）</button>
+  <p id="local-runs-status" role="status" aria-live="polite">等待明确提交；不会自动采集。</p>
+  <ul id="local-runs-units"></ul><ul id="local-runs-history"></ul>
+  <div id="local-runs-report"></div>
+</section>
+<section class="section" id="dashboard-legacy-analysis" aria-labelledby="analysis-heading">
+  <h2 id="analysis-heading">分析范围与筛选</h2>
+  <p id="analysis-note" class="note">分析数据集尚未接入。筛选暂不可用；不会自动补采，不展示样品数值或模拟曲线。分析范围独立于采集授权。</p>
+  <form id="dashboard-analysis-form" aria-describedby="analysis-note">
+    <fieldset disabled><legend>固定快照分析条件（当前与对比期并集最多31天）</legend><div class="dashboard-primary-filters">
+      <label>分析开始日期<input name="start" type="date"></label><label>分析结束日期<input name="end" type="date"></label>
+      {% for name, label in [('institution_ids','分析机构'),('currencies','币种'),('payment_channel_ids','支付通道')] %}
+      <div class="dashboard-filter"><label>{{ label }}<select name="{{ name }}" multiple data-search-select>{% if name == 'institution_ids' %}{% for identity in actor.institution_ids %}<option value="{{ identity }}"{% if actor.institution_ids|length == 1 %} selected{% endif %}>{{ identity }}</option>{% endfor %}{% else %}<option disabled>数据集接入后可选</option>{% endif %}</select></label>
+      {% set dimension = {'currencies':'currency','payment_channel_ids':'payment_channel_id','owning_channel_ids':'owning_channel_id','merchant_keys':'merchant','card_types':'card_type','payment_type_ids':'payment_type_id','three_ds_tags':'three_ds_tag'}.get(name) %}{% if dimension %}<button type="button" id="dashboard-more-{{ dimension }}" disabled>更多{{ label }}选项</button>{% endif %}</div>
+      {% endfor %}
+    </div><details id="dashboard-advanced-filters"><summary>更多筛选</summary><div class="control-grid">
+      <label>对比期<input type="checkbox" name="comparison_enabled">启用等长、更早且不重叠的对比期</label>
+      <label>对比开始日期<input type="date" name="comparison_start"></label><label>对比结束日期<input type="date" name="comparison_end"></label>
+      {% for name, label in [('owning_channel_ids','所属渠道'),('merchant_keys','商户（机构 + MID）'),('card_types','卡类型'),('payment_type_ids','原始支付类型'),('three_ds_tags','3DS 标签')] %}
+      <div class="dashboard-filter"><label>{{ label }}<select name="{{ name }}" multiple data-search-select>{% if name == 'institution_ids' %}{% for identity in actor.institution_ids %}<option value="{{ identity }}"{% if actor.institution_ids|length == 1 %} selected{% endif %}>{{ identity }}</option>{% endfor %}{% else %}<option disabled>数据集接入后可选</option>{% endif %}</select></label>
+      {% set dimension = {'currencies':'currency','payment_channel_ids':'payment_channel_id','owning_channel_ids':'owning_channel_id','merchant_keys':'merchant','card_types':'card_type','payment_type_ids':'payment_type_id','three_ds_tags':'three_ds_tag'}.get(name) %}{% if dimension %}<button type="button" id="dashboard-more-{{ dimension }}" disabled>更多{{ label }}选项</button>{% endif %}</div>
+      {% endfor %}
+    </div></details><div class="dashboard-filter-actions"><button type="submit" id="dashboard-query" disabled>查询当前分析条件</button><button type="reset">重置分析条件</button></div></fieldset>
+  </form>
+  <button type="button" id="dashboard-refresh-status">检查固定快照状态</button>
+  <button type="button" id="dashboard-accept-snapshot" disabled>接受新快照（保留当前筛选）</button>
+  <p id="dashboard-snapshot-note" role="status" aria-live="polite"></p>
+</section>
+<section class="section" aria-labelledby="observed-reports-heading">
+  <h2 id="observed-reports-heading">已导出数据报告</h2>
+  <p class="note">非正式 / 全天完整性未核实。仅查看保留文件生成的报告，不代表完整输入或正式发布；不会发起新的来源请求。只读登录会话也可查看。</p>
+  <button type="button" id="observed-reports-load">查看已导出数据报告</button>
+  <p id="observed-reports-status" role="status" aria-live="polite">点击后读取列表；再次点击可手动刷新。</p>
+  <ul id="observed-reports-list"></ul>
+</section>
+<div id="dashboard-report" class="accepted-report-layout">
+<header class="section accepted-report-header">
+  <h2>已接受的分析范围</h2>
+  <p id="dashboard-accepted-selection">固定快照：暂不可用 · 数据更新时间：暂不可用 · 金额按币种独立展示</p>
+</header>
+<nav class="chapter-nav" aria-label="分析章节">{% for title, slots in chapters %}<a href="#chapter-{{ loop.index }}">{{ '一二三四五六七八'[loop.index0] }}、{{ title }}</a>{% endfor %}</nav>
+{% for title, slots in chapters %}{% set chapter_number = loop.index %}{% include "dashboard/_chapter.html" %}{% endfor %}
+</div>
+<details id="dashboard-actions-panel" class="dashboard-actions-panel">
+<summary>使用已有数据构建 / 保存当前看板为HTML</summary>
+<section class="section" aria-labelledby="dashboard-build-heading">
+  <h2 id="dashboard-build-heading">使用已有数据构建看板</h2>
+  <p class="note">仅使用已保留的完整输入，不申请来源预算。当前与对比期合计最多31天、62个机构日期单元；缺失输入失败停止。与来源采集授权无关。</p>
+  <form id="dashboard-build-form">
+    <fieldset disabled><legend>独立的已有数据范围</legend><div class="control-grid">
+      <label>构建机构<select name="institution_ids" multiple data-search-select>{% for identity in actor.institution_ids %}<option value="{{ identity }}"{% if actor.institution_ids|length == 1 %} selected{% endif %}>{{ identity }}</option>{% endfor %}</select></label>
+      <label>构建开始日期<input name="start" type="date"></label><label>构建结束日期<input name="end" type="date"></label>
+      <label><input name="comparison_enabled" type="checkbox">构建等长、更早且不重叠的对比期</label>
+      <label>构建对比开始日期<input name="comparison_start" type="date"></label><label>构建对比结束日期<input name="comparison_end" type="date"></label>
+    </div></fieldset>
+    <button type="button" id="dashboard-build" disabled>使用已有数据构建看板</button>
+    <button type="button" id="dashboard-build-recover" disabled hidden>核对原构建请求</button>
+    <button type="button" id="dashboard-build-new" disabled hidden>准备新的已有数据构建</button>
+    <button type="button" id="dashboard-build-accept" disabled hidden>查看此快照</button>
+  </form>
+  <p id="dashboard-build-status" role="status" aria-live="polite">{% if dashboard_actions_capabilities.analysis_build %}仅在本次登录后明确提交已有数据构建。{% else %}已有数据构建服务未配置，当前不可用。{% endif %}</p>
+</section>
+<section class="section" aria-labelledby="dashboard-archive-heading">
+  <h2 id="dashboard-archive-heading">当前看板归档</h2>
+  <p class="note">只保存最后完整接受的分析范围与固定快照；尚未应用的筛选不会进入本次归档。</p>
+  <button type="button" id="dashboard-archive" disabled>保存当前看板为HTML</button>
+  <button type="button" id="dashboard-archive-recover" disabled hidden>核对原归档请求</button>
+  <button type="button" id="dashboard-archive-new" disabled hidden>准备新的看板归档</button>
+  <a id="dashboard-archive-download" hidden download>下载已保存的HTML</a>
+  <p id="dashboard-archive-status" role="status" aria-live="polite">{% if dashboard_actions_capabilities.archives %}等待完整接受的看板；请明确点击保存。{% else %}看板归档服务未配置，当前不可用。{% endif %}</p>
+</section>
+</details>
+<dialog id="dashboard-collection-drawer" aria-labelledby="collection-heading"><button type="button" data-close-collection aria-label="关闭采集面板">{{ '关闭采集面板（已提交任务继续）' if dashboard_local_runs|default(false) else '关闭' }}</button><section class="section" aria-labelledby="collection-heading">
+  <h2 id="collection-heading">一键采集</h2>
+  <p id="collection-note" class="note">来源就绪状态未知 · Worker 状态未知。采集能力尚未接入，不能提交来源请求。缺失单元各一次，失败停止；完整输入复用。单次最多7天、14个机构日期单元。</p>
+  <form id="dashboard-collection-form" aria-describedby="collection-note">
+    <fieldset disabled><legend>独立采集范围</legend><div class="control-grid">
+      <label>授权机构<select name="collection_institution_ids" multiple data-search-select>{% for identity in actor.institution_ids %}<option{% if actor.institution_ids|length == 1 %} selected{% endif %}>{{ identity }}</option>{% endfor %}</select></label>
+      <label>采集开始日期<input name="collection_start" type="date"></label>
+      <label>采集结束日期<input name="collection_end" type="date"></label>
+    </div><label><input name="collection_consent" type="checkbox">同意当前机构、日期内缺失单元的一次性来源预算</label></fieldset>
+    <button type="button" id="collect-dashboard" disabled>一键采集（暂不可用）</button>
+    <button type="button" id="dashboard-recover-collection" disabled hidden>核对原采集请求（不新增预算）</button>
+    <button type="button" id="dashboard-new-collection" disabled hidden>选择新的独立采集请求</button>
+    <button type="button" id="formal-collection" disabled>正式采集（未开放）</button>
+  </form>
+  <div id="local-runs-controls" hidden>
+    <p id="local-runs-retry-scope" class="note" hidden></p>
+    <p>本次采集与报告均为非正式验证，全天完整性未核实。失败单元仅在明确确认后重试。</p>
+    <label><input type="checkbox" id="local-runs-consent">同意本次所选范围的一次性采集；重试时须重新勾选</label>
+    <button type="button" id="local-runs-retry" hidden disabled>确认重试失败单元</button>
+    <button type="button" id="local-runs-recover" hidden disabled>核对原提交（不新增预算）</button>
+  </div>
+  <div class="dashboard-drawer-footer">
+  <p id="dashboard-collection-status" role="status" aria-live="polite">任务状态：暂不可用 · 尚未提交采集授权</p>
+  <p id="dashboard-previous-collection"></p>
+  </div>
+</section>
+<button type="button" data-close-collection>{{ '关闭采集面板（已提交任务继续）' if dashboard_local_runs|default(false) else '取消' }}</button></dialog>
+
+<script type="application/json" id="dashboard-chart-models">{{ charts|tojson }}</script>
+<script type="application/json" id="dashboard-labels">{{ dashboard_labels|tojson }}</script>
+<script type="application/json" id="dashboard-actions-capabilities">{{ dashboard_actions_capabilities|tojson }}</script>
+<script type="application/json" id="dashboard-read-capabilities">{{ dashboard_read_capabilities|tojson }}</script>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>交易数据分析 · CardBI 本机看板</title>
+  <link rel="stylesheet" href="/local-validation/assets/vendor/tabler.min.css">
+  <link rel="stylesheet" href="/local-validation/assets/vendor/tom-select.min.css">
+  <link rel="stylesheet" href="/local-validation/assets/dashboard.css">
+  <script src="/local-validation/assets/vendor/tom-select.min.js" defer></script>
+  <script src="/local-validation/assets/dashboard-shell.js" defer></script>
+  <script src="/local-validation/assets/vendor/echarts.min.js" defer></script>
+  <script src="/local-validation/assets/dashboard-charts.js" defer></script>
+  <script src="/local-validation/assets/dashboard-controller.js" defer></script>
+  <script src="/local-validation/assets/dashboard-renderer.js" defer></script>
+  <script src="/local-validation/assets/dashboard-local-runs.js" defer></script>
+  <script src="/local-validation/assets/dashboard.js" defer></script>
+  <script src="/local-validation/assets/dashboard-actions.js" defer></script>
+  <script src="/local-validation/assets/observed-reports.js" defer></script>
+  <script src="/local-validation/assets/local-validation.js" defer></script>
+</head>
+<body>
+<main class="container dashboard-report-host" id="local-main" data-view="dashboard" data-local-runs="{{ 'true' if dashboard_local_runs|default(false) else 'false' }}">
+  <aside id="dashboard-sidebar" class="dashboard-sidebar">
+    <button type="button" id="dashboard-close-nav">关闭菜单</button>
+    <a class="dashboard-brand" href="/local-validation/dashboard"><span class="dashboard-brand-mark" aria-hidden="true">▦</span> CardBI</a>
+    <nav aria-label="主导航"><a aria-current="page" href="/local-validation/dashboard">交易分析</a><a href="#dashboard-actions-panel">报告中心</a><a href="/local-validation">采集管理</a></nav>
+    <nav aria-label="报告章节"><p>报告章节</p>{% for title, slots in chapters %}<a href="#chapter-{{ loop.index }}"><span>{{ '%02d'|format(loop.index) }}</span> {{ ['总体汇总','历史对比','卡组分析','商户分析','发卡行','失败原因','时段与金额','分析结论'][loop.index0] }}</a>{% endfor %}</nav>
+    <p class="dashboard-validation-note">非正式验证 · 正式入口未开放</p>
+  </aside>
+  <div class="dashboard-workspace">
+  <header class="header">
+    <button type="button" id="dashboard-toggle-nav" aria-controls="dashboard-sidebar" aria-expanded="false">菜单</button>
+    <h1>交易数据分析看板</h1>
+    <span id="dashboard-worker-indicator" class="dashboard-worker-state" role="status">Worker 状态待核对</span>
+    <button type="button" id="dashboard-open-collection" aria-haspopup="dialog" aria-controls="dashboard-collection-drawer">＋ 一键采集</button>
+    <p>非正式验证 / 本机个人 CLI · 账号 cardbi-v220 · 不证明正式 P0 或生产就绪</p>
+    <button type="button" id="logout" data-write disabled>退出本机会话</button>
+  </header>
+  <p id="session-note">刷新或新标签页仅可读取；写操作需在本次登录页面中进行。</p>
+  <p id="local-status" role="status" aria-live="polite"></p>
+  {% block content %}{% endblock %}
+  <footer>来源时间仅按 Asia/Shanghai 作本地解释，未证明受管时区资格。无批准汇率，不合并币种金额。</footer>
+  </div>
+</main>
+<noscript>请启用 JavaScript 完成本机登录。页面读取不提交采集任务。</noscript>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>交易数据分析 · 非正式离线归档</title>
+<style>
+/* cardbi.dashboard-archive.css.v1 — fixed sample-derived tokens */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei","Segoe UI",sans-serif; background:#f0f2f5; color:#333; padding:24px; }
+.container { max-width:1400px; margin:0 auto; }
+.header { background:linear-gradient(135deg,#1565C0,#1E88E5); color:#fff; border-radius:12px; padding:32px 40px; margin-bottom:24px; }
+h1 { font-size:26px; margin-bottom:10px; }
+p { line-height:1.8; overflow-wrap:anywhere; }
+.section { background:#fff; border-radius:12px; padding:28px 32px; margin-bottom:24px; box-shadow:0 2px 8px rgba(0,0,0,.06); min-width:0; }
+h2 { font-size:20px; color:#1565C0; border-left:4px solid #1E88E5; padding-left:12px; margin-bottom:20px; overflow-wrap:anywhere; }
+h3 { font-size:16px; color:#333; margin:22px 0 12px; padding-bottom:8px; border-bottom:1px solid #e8e8e8; overflow-wrap:anywhere; }
+.kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:20px; }
+.kpi { border-radius:10px; padding:20px; color:#fff; overflow-wrap:anywhere; }
+.kpi .label { font-size:13px; opacity:.85; margin-bottom:8px; }
+.kpi .value { font-size:26px; font-weight:700; }
+.kpi .sub { font-size:12px; margin-top:6px; }
+.blue { background:linear-gradient(135deg,#1565C0,#1E88E5); }
+.green { background:linear-gradient(135deg,#2E7D32,#43A047); }
+.orange { background:linear-gradient(135deg,#EF6C00,#FF8F00); }
+.purple { background:linear-gradient(135deg,#6A1B9A,#8E24AA); }
+table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; table-layout:fixed; }
+th { background:#E3F2FD; color:#1565C0; padding:10px 8px; text-align:center; border:1px solid #bbdefb; font-weight:600; }
+td { padding:9px 8px; border:1px solid #e0e0e0; text-align:center; }
+td,th { overflow-wrap:anywhere; }
+tr:nth-child(even) td { background:#fafafa; }
+.note { background:#FFF8E1; border-left:4px solid #FF8F00; padding:12px 16px; border-radius:6px; font-size:13px; color:#795548; margin:12px 0; line-height:1.8; }
+.charts-2col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.chart-panel { min-width:0; }
+.chart-panel svg { width:100%; height:auto; display:block; background:#fafafa; margin:16px 0; }
+.chapter-nav { display:flex; flex-wrap:wrap; gap:12px 20px; margin:24px 0; }
+a { color:#1565C0; overflow-wrap:anywhere; }
+details { margin:12px 0; }
+footer { font-size:13px; line-height:1.8; }
+@media(max-width:900px) { .charts-2col { grid-template-columns:1fr; } }
+@media(max-width:600px) { body { padding:12px; } .header { padding:24px; } .section { padding:20px 16px; } }
+@media print { body { padding:0; } .section { box-shadow:none; } }
+</style>
+</head>
+<body><main class="container">
+<header class="header"><h1>交易数据分析 · 离线归档</h1>
+<p>非正式验证 / 本机个人 CLI · 账号 cardbi-v220 · local_nonformal</p>
+<p>不证明正式 P0 或生产就绪。来源时间仅按 Asia/Shanghai 作本地解释，未证明受管时区资格。</p>
+<p>分析范围 {{ view.scope.window.start }} — {{ view.scope.window.end }} · 机构 {{ view.scope.institution_ids|join(' / ') }}</p>
+{% if view.scope.comparison_window %}<p>对比范围 {{ view.scope.comparison_window.start }} — {{ view.scope.comparison_window.end }}</p>{% endif %}
+<p>数据截止时间（UTC）{{ view.cutoff_utc.isoformat() }}</p>
+</header>
+<section class="section" aria-label="指标与覆盖"><h2>固定快照指标</h2>
+<div class="kpi-row">{% for metric in view.kpis %}<article class="kpi {{ ['blue','green','orange','purple'][loop.index0 % 4] }}">
+<p class="label">{{ metric_label(metric.metric_id) }}{% if metric.currency %} · {{ metric.currency }}{% endif %}</p>
+<p class="value">{{ metric|metric }}</p><p class="sub">{{ capability_label(metric.state) }} · {{ metric.version }}</p>
+{% for reason in metric.reason_codes %}<p>{{ reason_label(reason) }} · {{ reason }}</p>{% endfor %}
+</article>{% else %}<p class="note">指标暂不可用：当前模型未提供 KPI，不以零代替缺失。</p>{% endfor %}</div>
+<p>覆盖：当前期{{ '完整' if view.coverage.current_complete else '不完整' }} · 对比期{{ '完整' if view.coverage.comparison_complete else '不完整或未请求' }} · 连续覆盖{{ '是' if view.coverage.continuous else '尚未确认' }}</p>
+{% for reason in view.coverage.reason_codes %}<p class="note">{{ reason_label(reason) }} · {{ reason }}</p>{% endfor %}
+<details><summary>范围、快照与版本 lineage</summary>
+<p>快照 {{ view.snapshot_id }}</p><p>数据集 SHA256 {{ view.dataset_sha256 }}</p><p>查询 SHA256 {{ view.query_sha256 }}</p>
+<p>模型版本 {{ view.version }} · 渲染器 {{ renderer_version }} · 样式 cardbi.dashboard-archive.css.v1</p>
+{% for dep in view.metric_versions %}<p>{{ dep.kind }} · {{ dep.version }} · {{ dep.sha256 }}</p>{% endfor %}
+{% for table in view.tables %}<p>表格标识 {{ table.table_id }} · 模块 {{ table.module_id }} · 字段 {{ table.label_fields|join(' / ') }}</p>{% endfor %}
+<table><thead><tr><th scope="col">来源 / 机构 / 日期</th><th scope="col">输入版本</th><th scope="col">覆盖与限制</th></tr></thead><tbody>
+{% for cell in view.coverage.cells %}<tr><td>{{ cell.batch_identity.source_resource_id }} / {{ cell.batch_identity.institution_id }} / {{ cell.batch_identity.business_date }}</td><td>{{ cell.input_version_id or '暂不可用' }}</td><td>{{ capability_label(cell.state) }} · {{ cell.reason_codes|join(' / ') }}</td></tr>{% else %}<tr><td colspan="3">尚无覆盖单元证据</td></tr>{% endfor %}
+</tbody></table></details></section>
+<nav class="chapter-nav" aria-label="报告章节">{% for chapter in view.chapters %}<a href="#chapter-{{ chapter.chapter_id }}">{{ chapter.chapter_id }}、{{ chapter.title }}</a>{% endfor %}</nav>
+{% for chapter in view.chapters %}<section class="section" id="chapter-{{ chapter.chapter_id }}" data-chapter="{{ chapter.chapter_id }}">
+<h2>{{ '一二三四五六七八'[chapter.chapter_id - 1] }}、{{ chapter.title }}</h2>
+{% for module in chapter.modules %}<h3>{{ module_label(module.module_id) }}</h3><p>{{ capability_label(module.capability.state) }}</p>
+{% for reason in module.capability.reason_codes %}<p class="note">{{ reason_label(reason) }} · {{ reason }}</p>{% endfor %}
+{% if module.capability.required_fields %}<p>所需字段：{{ module.capability.required_fields|join(' / ') }}</p>{% endif %}
+<table><caption>统计指标</caption><thead><tr><th scope="col">范围</th><th scope="col">指标</th><th scope="col">币种</th><th scope="col">值</th><th scope="col">状态与限制</th></tr></thead><tbody>
+{% for row in module.rows %}{% for metric in row.metrics %}<tr><td>{{ row.window.start }} — {{ row.window.end }}</td><td>{{ metric_label(metric.metric_id) }}</td><td>{{ metric.currency or '不适用' }}</td><td>{{ metric|metric }}</td><td>{{ capability_label(metric.state) }} · {{ metric.reason_codes|join(' / ') }}</td></tr>{% endfor %}{% else %}<tr><td colspan="5">暂不可用：尚无指标数据</td></tr>{% endfor %}
+</tbody></table>
+{% for table in view.tables if table.module_id == module.module_id %}
+<h3>{{ module_label(table.module_id) }} · 分组统计</h3>
+<table><caption>所选范围内的分组指标</caption><thead><tr><th scope="col">范围</th>{% for field in table.label_fields %}<th scope="col">{{ field_label(field) }}</th>{% endfor %}<th scope="col">指标</th><th scope="col">币种</th><th scope="col">值</th><th scope="col">状态与限制</th></tr></thead><tbody>
+{% for row in table.rows %}{% for metric in row.metrics %}<tr><td>{{ row.window.start }} — {{ row.window.end }}</td>{% for label in row.labels %}<td>{{ label }}</td>{% endfor %}<td>{{ metric_label(metric.metric_id) }}</td><td>{{ metric.currency or '不适用' }}</td><td>{{ metric|metric }}</td><td>{{ capability_label(metric.state) }} · {{ metric.reason_codes|join(' / ') }}</td></tr>{% endfor %}{% else %}<tr><td colspan="{{ table.label_fields|length + 5 }}">所选范围内暂无分组数据。</td></tr>{% endfor %}
+</tbody></table>{% endfor %}
+{% endfor %}
+<div class="charts-2col">{% for identity in slots[chapter.chapter_id - 1] %}{% set chart = charts[identity] %}<article class="chart-panel" data-chart-id="{{ identity }}"><h3>{{ chart_label(identity) }}</h3><p>{{ capability_label(chart.state) }}</p>
+{% for reason in chart.reasons %}<p class="note">{{ reason_label(reason) }} · {{ reason }}</p>{% endfor %}
+{% if chart.state.value != 'unavailable' %}{{ chart|svg }}
+<table><caption>类别序号及完整系列值（各币种独立，不换算、不合并）</caption><thead><tr><th scope="col">类别</th>{% for series in chart.series %}<th scope="col">{{ metric_label(series.metric_id) if series.label == series.metric_id else series.label }}{% if series.currency %} · {{ series.currency }}{% endif %}<br>{{ metric_label(series.metric_id) }}</th>{% endfor %}</tr></thead><tbody>
+{% for category in chart.categories %}{% set index = loop.index0 %}<tr><td>{{ loop.index }} · {{ category }}</td>{% for series in chart.series %}<td>{{ series.points[index] if series.points[index] is not none else '缺失（非零）' }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table>{% endif %}</article>{% endfor %}</div>
+{% if chapter.chapter_id == 8 %}{% for conclusion in view.conclusions %}<h3>{{ conclusion.conclusion_id }}</h3><p>{{ '事实引用' if conclusion.kind.value == 'fact' else '需复核' }} · {{ conclusion.window.start }} — {{ conclusion.window.end }}</p><p>证据指标：{% for reference in conclusion.metric_references %}{{ reference.metric_id }} / {{ reference.version }} {% endfor %}</p>{% for reason in conclusion.limitations %}<p class="note">{{ reason_label(reason) }} · {{ reason }}</p>{% endfor %}{% else %}<p class="note">模型尚无证据关联结论；不生成因果、欺诈或正常业务判断。</p>{% endfor %}{% endif %}
+</section>{% endfor %}
+<footer>金额按币种独立展示，无批准汇率不合并。BIN6 不代表国家或发卡行；原始支付类型不推断为钱包；脱敏卡组不代表物理卡。此文件仅包含已提供模型的静态展示，不授予采集权限。</footer>
+</main></body></html>

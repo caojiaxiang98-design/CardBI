@@ -1,0 +1,23 @@
+{
+  "contract_version": 1,
+  "run_id": "01K5N7PYN6H0W7M4G3N9C3D2AA",
+  "source_resource_id": "resource-synthetic-card-order-2",
+  "source_name": "synthetic-card-order-2",
+  "institution_id": "institution-invented-001",
+  "business_date": "2026-08-01",
+  "extractor_type": "synthetic-test",
+  "extractor_version": "1.0.0",
+  "source_tool_version": "test-only",
+  "started_at": "2026-08-01T01:00:00Z",
+  "finished_at": "2026-08-01T01:01:00Z",
+  "raw_row_count": 2,
+  "data_file": "data.csv",
+  "data_file_size": 113,
+  "data_file_sha256": "a398f096c248ee96105d672043cdd53b9fbfcbbee7dd0cdacb313e99e85dfb4c",
+  "columns": ["transaction_id", "amount", "masked_pan"],
+  "status": "success",
+  "safe_error_code": null,
+  "attempt": 1,
+  "source_node_id": "synthetic-node",
+  "classification": "sensitive"
+}

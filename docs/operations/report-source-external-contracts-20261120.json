@@ -1,0 +1,116 @@
+{
+  "schema": "cardbi.external-source-contracts.v1",
+  "reported_date": "2026-11-20",
+  "evidence_origin": "user_supplied_results_from_other_project",
+  "reported_original_access_method": "database_readonly_connection_or_sql_script",
+  "original_connection_or_script_available_to_cardbi": false,
+  "cardbi_local_verification": "pending_except_previously_recorded_local_samples",
+  "executable_collection_configuration": false,
+  "bi_resource_writes_allowed": false,
+  "contracts": {
+    "mpgs_authentication": {
+      "source_table": "PAY_CARD_TDS",
+      "field_mapping": {
+        "merchant_key": "MERCHANT_NO",
+        "platform_order_group_key": "PLATFORM_ORDER_ID",
+        "authentication_payload": "THREEDS_PARAMS",
+        "context_created_time": "ADD_TIME"
+      },
+      "reported_monitor_rule": {
+        "window_field": "ADD_TIME",
+        "timezone": "Asia/Shanghai",
+        "group_keys": ["MERCHANT_NO", "PLATFORM_ORDER_ID"],
+        "selection": "latest_ADD_TIME_among_records_inside_window"
+      },
+      "direct_transaction_order_join_verified_in_cardbi": false,
+      "pending": ["existing_output_resource", "group_to_transaction_order_mapping", "authentication_result_json_paths_and_enums", "equal_timestamp_selection", "independent_authentication_completion_time", "unfinished_reason"]
+    },
+    "order_wallet_brand": {
+      "source_table": "PAY_ORDER_SEQ",
+      "field_mapping": {
+        "wallet_brand": "MOBILE_PAY_TYPE", "order_key": "PLATFORM_ORDER_ID",
+        "raw_card_brand": "CARD_TYPE", "payment_method_key": "CENTER_ID",
+        "local_trade_state": "TRADE_STATE", "trade_time": "TRADE_TIME"
+      },
+      "reported_values": ["ApplePay", "GooglePay"],
+      "center_id_is_assumed_payment_channel_id": false,
+      "pending": ["existing_view_output", "payment_method_to_channel_mapping", "per_channel_complete_order_population", "null_and_unknown_brand_semantics"]
+    },
+    "worldpay_chargeback": {
+      "source_table": "TRA_REFUSE_ORDER",
+      "physical_record_key": "ID",
+      "original_order_key": "PLATFORM_ORDER_ID",
+      "event_key_candidate": "CHARGEBACK_REFERENCE_ID",
+      "reported_original_order_join": {
+        "left": "TRA_REFUSE_ORDER.PLATFORM_ORDER_ID", "right": "PAY_ORDER_SEQ.PLATFORM_ORDER_ID"
+      },
+      "separate_reference_fields": {
+        "third_party_reference_candidate": "PAY_ORDER_SEQ.THIRD_ORDER_ID",
+        "card_network_retrieval_reference": "PAY_ORDER_SEQ.SEARCH_REFER_NUM",
+        "acquirer_reference": "PAY_ORDER_SEQ.ACQUIRER_REF_NO",
+        "chargeback_arn_candidate_from_local_catalog": "ods.payinfo_tra_refuse_order.arn"
+      },
+      "reported_duplicate_example": {
+        "same_original_order_reference_and_import_batch": true,
+        "physical_rows": 5,
+        "mixed_valid_and_discarded_records": true
+      },
+      "business_count_rule": "verify_validity_then_deduplicate_by_verified_event_identity",
+      "validity_field": "physics_flag",
+      "validity_enums": {"1": "normal", "2": "discarded"},
+      "validity_verification": {
+        "level": "cardbi_cli_metadata_confirmed",
+        "field_resource_ids": [
+          "FIELD.payment.ods.payinfo_tra_refuse_order.physics_flag",
+          "FIELD.payment_hw.ods.payinfo_tra_refuse_order.physics_flag"
+        ],
+        "actual_row_values_verified": false,
+        "existing_view_outputs_validity": false,
+        "evidence": "external-contract-verification-20261120.md"
+      },
+      "verified_event_key": null,
+      "forbidden_count_rules": ["raw_COUNT_star_as_event_count", "deduplicate_only_by_original_order", "assume_reference_fields_interchangeable"],
+      "pending": ["existing_output_resource", "validity_value_coverage", "event_key_nulls_and_uniqueness", "event_updates_vs_multiple_events", "channel_attribution", "cross_source_deduplication"]
+    },
+    "wp_rdr": {
+      "source_table": "ACC_SINO_ORDER_MCHBILL_DETAIL",
+      "flag_column": "EXTRA_FEE_INFO",
+      "flag_json_path": "$.rdrRefundFlag",
+      "reported_flag_value": true,
+      "reported_join_chain": [
+        {"left": "ACC_SINO_ORDER_MCHBILL_DETAIL.REFUND_NO", "right": "refund_PAY_ORDER_SEQ.PLATFORM_ORDER_ID"},
+        {"left": "refund_PAY_ORDER_SEQ.ORIGINAL_PLATFORM_ORDER_ID", "right": "original_payment_PAY_ORDER_SEQ.PLATFORM_ORDER_ID"}
+      ],
+      "required_refund_checks": ["verified_refund_type", "verified_success_state", "original_payment_consistency"],
+      "billing_row_count_is_refund_count": false,
+      "automatic_chargeback_exclusion_enabled": false,
+      "ethoca_inferred_from_rdr_flag": false,
+      "pending": ["existing_bill_output_resource", "successful_refund_event_identity", "multiple_bills_per_refund_deduplication", "flag_presence_and_value_coverage", "event_matched_chargeback_exclusion"]
+    },
+    "bin_dictionary_candidate": {
+      "source_table": "CMS_BANK_CARD",
+      "reported_fields": ["CARD_BIN", "BANK_NAME", "COUNTRY", "CARD_TYPE"],
+      "range_start_field": null,
+      "range_end_field": null,
+      "card_type_semantics": "card_network_not_credit_or_debit_product",
+      "pending": ["existing_output_resource", "range_column_names", "range_and_BIN_matching_policy", "overlaps_and_unmatched_rates", "effective_date_and_version", "MADA_dictionary", "card_product", "other_channels"]
+    },
+    "mts_protocol": {
+      "query_response_status_path": "$.payStatus.status",
+      "callback_status_path": "$.status",
+      "qr_reference": "qrcId",
+      "upstream_transaction_reference": "trxId",
+      "reported_query_logs_include_local_platform_order": true,
+      "sql_readable_response_event_table": null,
+      "verified_cardbi_channels": [],
+      "pending": ["existing_response_event_output", "local_order_field_name", "query_and_callback_event_correlation", "1371_vs_1377_mapping", "event_time_order_and_finality"]
+    },
+    "card_identity": {
+      "field": "DESENSITIZED_PAN",
+      "semantics": "first6_last4_masked_card_group",
+      "physical_unique_card_claim_allowed": false,
+      "stable_token_source": null
+    }
+  },
+  "no_additional_verified_findings": ["fraud_order_linkage", "Sipay_1389_final_state", "QR_1371_coverage", "unified_response_code_dictionary"]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "cardbi.new-source-field-test.v1",
+  "date": "2026-11-20",
+  "status": "partial_success",
+  "bi_resource_writes": 0,
+  "automatic_source_retries": 0,
+  "global_configuration_changed_by_test": false,
+  "migration_applied": "20261120_23",
+  "merchant_activation": {
+    "status": "committed_and_reconciled",
+    "batch_id": 221,
+    "source_count_basis": "single_key_preview_and_export",
+    "csv_rows": 1,
+    "database_rows": 1,
+    "nonempty_activation_rows": 1,
+    "source_text_exact_match": true,
+    "repeat_local_file_import_inserted": 0,
+    "repeat_local_file_import_existing": 1
+  },
+  "issuer_fields": {
+    "status": "failed_before_full_export_and_import",
+    "error_code": "source_count_invalid",
+    "native_rpc_error": true,
+    "native_total": null,
+    "preview_rows": 1,
+    "database_rows_in_test_scope": 0,
+    "null_counts": null,
+    "zero_counts": null,
+    "no_records": null,
+    "cli_elapsed_ms": 35456,
+    "same_session_bi_sql_elapsed_ms": [4129, 41953],
+    "likely_cause": "count_request_exceeded_current_30_second_http_budget",
+    "cause_status": "inference_supported_by_rpc_and_same_session_timing_not_full_error_body"
+  },
+  "verification": {"targeted_offline_tests_passed": 107, "ruff": "passed"},
+  "raw_evidence": "raw/new-field-collection-20261120"
+}

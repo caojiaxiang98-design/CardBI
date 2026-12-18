@@ -1,0 +1,160 @@
+{
+  "schema": "cardbi.source-field-verification.v1",
+  "verification_date": "2026-11-20",
+  "purpose": "Offline verification registry; not a runtime collection configuration",
+  "bi_writes_allowed": false,
+  "runtime_configuration_changed": false,
+  "external_contracts_registry": "report-source-external-contracts-20261120.json",
+  "verification_closure": {
+    "date": "2026-11-20",
+    "scope": ["existing_failure_response_vs_codes", "all_existing_merchant_observations_and_local_coverage", "configured_runtime_new_column_permissions"],
+    "status": "checks_completed_with_data_gaps",
+    "response_orders_compared": 213,
+    "one_to_one_response_code_dictionary_verified": false,
+    "merchant_source_observations_matched": 3,
+    "merchant_channel_keys_in_store": 2,
+    "source_activation_present_but_not_stored_observations": 2,
+    "merchant_keys_without_mcc_dictionary_match": 1,
+    "configured_ingestion_new_field_permissions": "allowed_zero_row_DML_rolled_back",
+    "configured_report_new_field_permissions": "select_allowed_writes_denied",
+    "runtime_health_http_status": 200,
+    "persistent_business_changes": 0,
+    "new_bi_requests": 0,
+    "evidence": "verification-closure-20261120.md"
+  },
+  "items": {
+    "wp_additional_failure_response": {
+      "status": "full_view_range_join_verified",
+      "view_id": "Iff8080810196434843481cd30197c50541ab6742",
+      "name": "刷卡失败交易新增原因统计",
+      "cli_params": {"start_date_yesterday": "start_date", "end_date_yesterday": "end_date", "nday": "comparison_days"},
+      "field_mapping": {
+        "merchant_name": "merchant_name", "merchant_id": "merchant_id", "business_date": "biz_date",
+        "additional_failure_response": "new_trade_msg", "system_reference_no": "platform_order_id"
+      },
+      "join_keys": ["merchant_id", "system_reference_no"],
+      "verified_scope": {"institution_id": "101590000109", "payment_channel_id": "1261",
+                         "business_date": "2026-10-29", "comparison_days": 1},
+      "source_payment_type_ids": ["10002571", "10002526"],
+      "source_total_rows": 54,
+      "csv_rows": 54,
+      "unique_matched_local_orders": 54,
+      "duplicates": 0,
+      "blank_order_keys": 0,
+      "blank_responses": 0,
+      "matched_population": [
+        {"trade_type": "PAY", "currency": "USD", "rows": 53},
+        {"trade_type": "PREAUTH", "currency": "HKD", "rows": 1}
+      ],
+      "population_rule": "failed non-reversed orders with a response absent for the same merchant in the configured preceding comparison window",
+      "complete_coverage_claim": "only_this_view_filter_and_verified_date_not_all_failed_orders",
+      "general_failure_category_mapping_verified": false,
+      "authentication_result_mapping_verified": false,
+      "ingestion_enabled": false,
+      "ingestion_status": "verified_output_and_order_join_pending_storage_integration",
+      "evidence": "verification-followup-20261120.md",
+      "verification_receipt": "raw/verification-followup-20261120/failure-full-reconciliation.json",
+      "cross_day_verification": [
+        {"business_date": "2026-10-28", "comparison_days": 1, "source_rows": 57, "csv_rows": 57, "unique_order_matches": 57,
+         "population": [{"trade_type": "PAY", "currency": "USD", "rows": 52}, {"trade_type": "PAY", "currency": "HKD", "rows": 2}, {"trade_type": "PREAUTH", "currency": "HKD", "rows": 3}]},
+        {"business_date": "2026-10-22", "comparison_days": 1, "source_rows": 102, "csv_rows": 102, "unique_order_matches": 102,
+         "population": [{"trade_type": "PAY", "currency": "USD", "rows": 96}, {"trade_type": "PAY", "currency": "HKD", "rows": 6}]}
+      ],
+      "cross_day_evidence": "cross-day-verification-20261120.md"
+    },
+    "mpgs_authentication": {
+      "status": "outlet_pending",
+      "external_lead": "PAY_CARD_TDS.THREEDS_PARAMS",
+      "external_contract": "mpgs_authentication",
+      "platform_order_id_semantics": "platform_order_group_key_not_verified_transaction_order_key",
+      "add_time_semantics": "context_creation_not_independent_authentication_completion",
+      "local_sample_verified": false,
+      "needed": ["existing_executable_output", "merchant_order_group_key", "authentication_result", "add_time", "cutoff_and_tie_policy"]
+    },
+    "order_wallet_brand": {
+      "status": "outlet_pending",
+      "external_lead": "PAY_ORDER_SEQ.MOBILE_PAY_TYPE",
+      "external_contract": "order_wallet_brand",
+      "local_sample_verified": false,
+      "checked_ods_column_count": 98,
+      "needed": ["existing_executable_output", "verified_wallet_values", "same_population_card_brand_status_and_currency"]
+    },
+    "worldpay_chargeback_link": {
+      "status": "metadata_only",
+      "external_contract": "worldpay_chargeback",
+      "requires_validity_and_event_deduplication": true,
+      "validity_field_and_enums_verified_in_cardbi": true,
+      "validity_verification_level": "metadata_only_not_row_values",
+      "validity_field": "physics_flag",
+      "validity_enums": {"1": "normal", "2": "discarded"},
+      "validity_actual_values_verified_in_cardbi": false,
+      "original_order_only_deduplication_allowed": false,
+      "table_resource_id": "TAB.payment.ods.payinfo_tra_refuse_order",
+      "candidate_fields": ["id", "platform_order_id", "search_refer_num", "chargeback_reference_id"],
+      "existing_view_id": "Iff8080810182d4c6d4c68a31018364d4606c50ec",
+      "existing_view_outputs_required_keys": false,
+      "needed": ["existing_executable_output", "original_order_join_validation", "validity_value_coverage", "business_event_deduplication"]
+    },
+    "wp_rdr": {
+      "status": "outlet_pending",
+      "external_lead": "ACC_SINO_ORDER_MCHBILL_DETAIL.EXTRA_FEE_INFO.rdrRefundFlag",
+      "external_contract": "wp_rdr",
+      "local_sample_verified": false,
+      "needed": ["existing_executable_bill_output", "successful_refund_id", "original_order_join", "event_identity"]
+    },
+    "mpgs_issuer": {
+      "status": "sample_verified_partial",
+      "view_id": "Iff80808101a17d377d371c6c01a1bf6c45e23c1e",
+      "output_field": "optional_info",
+      "approved_extraction_candidates": {
+        "issuer_name": "$.issuerCardInfo.issuer",
+        "issuer_country_code": "$.issuerCardInfo.issuerCountryCode"
+      },
+      "sample_scope": {"institution_id": "101560001122", "payment_channel_id": "1388", "business_date": "2026-10-29"},
+      "rows_checked": 1000,
+      "scope_mismatches": 0,
+      "issuer_nonempty": 351,
+      "issuer_country_nonempty": 836,
+      "historical_file_temporary_mysql_verification": {
+        "business_date": "2026-10-16",
+        "source_total_and_csv_rows": 14403,
+        "temporary_database_rows": 14403,
+        "issuer_nonempty": 6196,
+        "issuer_country_code_nonempty": 12386,
+        "repeat_import_inserted": 0,
+        "temporary_tables_cleaned": true,
+        "persistent_business_rows_written": 0,
+        "new_cli_query_performed": false,
+        "status": "actual_importer_mysql_temporary_tables_verified",
+        "evidence": "cross-day-verification-20261120.md"
+      },
+      "full_coverage_verified": false,
+      "ingested_by_this_verification": false,
+      "needed": ["field_allowlist_extraction", "historical_coverage", "country_code_validation", "issuer_normalization"]
+    },
+    "merchant_activation": {
+      "status": "sample_verified_partial",
+      "view_id": "Iff80808101a17d377d371c6c01a1bf6c479b3c27",
+      "output_field": "activate_time",
+      "existing_files_checked": 2,
+      "distinct_merchants_checked": 1,
+      "nonempty_observations": 2,
+      "needed": ["first_activation_vs_reactivation", "new_merchant_definition", "historical_observation_policy"]
+    },
+    "qr_1371": {
+      "status": "target_coverage_pending",
+      "new_business_query_count": 0,
+      "needed": ["target_channel_coverage", "source_specific_state_mapping", "merchant_and_failure_output_values"]
+    },
+    "mts_protocol": {
+      "status": "mapping_pending",
+      "external_contract": "mts_protocol",
+      "new_business_query_count": 0,
+      "needed": ["protocol_output", "verified_channel_mapping", "original_order_key", "event_order_and_finality"]
+    }
+  },
+  "evidence": {
+    "raw_metadata_manifest": "raw/field-source-verification-20261120/manifest.jsonl",
+    "cached_sample_receipt": "raw/field-source-verification-20261120/cached-sample-receipt.json"
+  }
+}
